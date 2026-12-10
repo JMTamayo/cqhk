@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+/* Tokens de diseño de CQHK: se usan como clases (bg-marca, text-tinta…). */
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --color-marca: #0f766e;
+  --color-marca-oscura: #115e59;
+  --color-senal: #f59e0b;
+  --color-tinta: #0f172a;
+  --color-tenue: #475569;
+  --color-fondo: #f8fafc;
+}
+
+html,
+body {
+  @apply bg-fondo text-tinta antialiased;
+}
