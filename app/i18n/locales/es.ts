@@ -15,6 +15,9 @@ export const es = {
     home: "Inicio",
     languageLabel: "Idioma",
     skipToContent: "Saltar al contenido",
+    mainLabel: "Navegación principal",
+    expand: "Expandir menú",
+    collapse: "Contraer menú",
   },
   home: {
     kicker: "CQ CQ CQ · HK",
@@ -22,20 +25,32 @@ export const es = {
     intro:
       "CQ es el llamado general en radio: «¿alguien me escucha?». HK es el prefijo de Colombia. Este sitio es un llamado para quienes quieren empezar.",
     modulesTitle: "Módulos",
+    start: "Empezar el módulo 1",
   },
   modules: {
     moduleNumber: "Módulo {{number}}",
-    backToModules: "Volver a los módulos",
     previous: "Anterior",
     next: "Siguiente",
+    navLabel: "Navegación entre módulos",
   },
   phoneticAlphabet: {
     letter: "Letra",
     word: "Palabra",
     pronunciation: "Pronunciación",
   },
-  footer: {
-    sourceCode: "Código en GitHub",
+  speller: {
+    title: "Deletrea tu indicativo",
+    intro:
+      "Escribe un indicativo y míralo en alfabeto fonético, como se dice al aire.",
+    label: "Indicativo",
+    hint: "Solo letras y números, por ejemplo HK4ABC.",
+    empty: "Escribe un indicativo para verlo deletreado.",
+  },
+  theme: {
+    label: "Tema",
+    system: "Sistema",
+    light: "Claro",
+    dark: "Oscuro",
   },
   errors: {
     notFoundTitle: "404 · Sin señal",

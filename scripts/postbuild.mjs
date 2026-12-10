@@ -95,12 +95,16 @@ if (!css) {
 
 const redirectOrLocalize = `(function(){var b=${JSON.stringify(basePath)},p=location.pathname;if(p.indexOf(b)!==0)return;var r=p.slice(b.length),m=r.match(/^(${locales.join("|")})(\\/|$)/);if(!m){${preferredLocale}location.replace(b+l+"/"+r+location.search+location.hash);return}document.documentElement.lang=m[1];document.addEventListener("DOMContentLoaded",function(){var s=document.querySelectorAll("[data-locale]");for(var i=0;i<s.length;i++)s[i].hidden=s[i].getAttribute("data-locale")!==m[1]})})()`;
 
+// Same as themeInitScript in app/features/theme/theme.ts: honors a stored
+// light/dark choice before first paint.
+const themeInit = `try{var t=localStorage.getItem("cqhk.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}`;
+
 const messages = locales
   .map(
     (l) => `<div data-locale="${l}"${l === defaultLocale ? "" : " hidden"}>
-<h1 class="text-3xl font-bold">${notFound[l].title}</h1>
+<h1 class="text-3xl font-bold tracking-tight text-heading">${notFound[l].title}</h1>
 <p class="mt-2 text-muted">${notFound[l].detail}</p>
-<a class="mt-6 inline-block text-brand hover:underline" href="${basePath}${l}/">${notFound[l].home}</a>
+<a class="mt-6 inline-flex h-11 items-center bg-accent px-5 text-sm font-bold text-on-accent hover:brightness-110" href="${basePath}${l}/">${notFound[l].home}</a>
 </div>`,
   )
   .join("\n");
@@ -116,13 +120,15 @@ writeFileSync(
 <title>404 · CQHK</title>
 <link rel="icon" href="${basePath}favicon.ico">
 <link rel="stylesheet" href="${basePath}assets/${css}">
+<meta name="color-scheme" content="light dark">
+<script>${themeInit}</script>
 <script>${redirectOrLocalize}</script>
 </head>
-<body class="flex min-h-screen flex-col">
-<header class="border-b border-slate-200 bg-white">
-<div class="mx-auto max-w-5xl px-4 py-4"><a href="${basePath}" class="font-mono text-2xl font-bold text-brand">CQHK</a></div>
+<body>
+<header class="border-b border-border bg-surface">
+<div class="mx-auto max-w-5xl px-5 py-4"><a href="${basePath}" class="text-2xl font-bold tracking-tight text-heading">CQ<span class="text-accent-text">HK</span></a></div>
 </header>
-<main class="mx-auto w-full max-w-5xl px-4 pt-16">
+<main class="mx-auto w-full max-w-5xl px-5 pt-16">
 ${messages}
 </main>
 </body>

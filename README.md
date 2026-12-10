@@ -10,7 +10,7 @@ Published with GitHub Pages at https://jmtamayo.github.io/cqhk/.
 
 - **React 19 + TypeScript** with **React Router 8** in framework mode, prerendered with no server.
 - **Vite 8** to build.
-- **Tailwind CSS v4** for styling, with `@tailwindcss/typography` for module content. Design tokens live in `app/app.css`.
+- **Tailwind CSS v4** for styling, with `@tailwindcss/typography` for module content. Design tokens live in `app/app.css`: colors from Bearded Theme "Arc" (dark) and "Arc claro" (light), each defined once with `light-dark()`. The theme follows the system by default; the sidebar switcher can pin light or dark.
 - **i18next + react-i18next** for interface text, with type-checked keys.
 - **MDX** for module content: Markdown that can embed React components.
 - **Biome** for linting and formatting.

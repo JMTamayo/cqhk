@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router";
+import { segmentedGroup, segmentedItem } from "~/components/ui/Segmented";
 import { localeNames, locales } from "~/i18n/config";
 import { storeLocale, switchLocaleInPath, useLocale } from "~/i18n/locale";
 
@@ -13,29 +14,22 @@ export function LanguageSwitcher() {
   const { pathname } = useLocation();
 
   return (
-    <nav aria-label={t("nav.languageLabel")} className="flex gap-1 text-sm">
-      {locales.map((locale) =>
-        locale === current ? (
-          <span
-            key={locale}
-            aria-current="true"
-            className="rounded px-2 py-1 font-semibold text-brand"
-          >
-            {localeNames[locale]}
-          </span>
-        ) : (
-          <Link
-            key={locale}
-            to={switchLocaleInPath(pathname, locale)}
-            lang={locale}
-            hrefLang={locale}
-            onClick={() => storeLocale(locale)}
-            className="rounded px-2 py-1 text-muted hover:text-brand"
-          >
-            {localeNames[locale]}
-          </Link>
-        ),
-      )}
+    <nav aria-label={t("nav.languageLabel")} className={segmentedGroup}>
+      {locales.map((locale) => (
+        <Link
+          key={locale}
+          to={switchLocaleInPath(pathname, locale)}
+          lang={locale}
+          hrefLang={locale}
+          aria-label={localeNames[locale]}
+          title={localeNames[locale]}
+          aria-current={locale === current ? "true" : undefined}
+          onClick={() => storeLocale(locale)}
+          className={segmentedItem(locale === current)}
+        >
+          {locale.toUpperCase()}
+        </Link>
+      ))}
     </nav>
   );
 }

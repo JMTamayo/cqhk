@@ -11,6 +11,9 @@ export const en = {
     home: "Home",
     languageLabel: "Language",
     skipToContent: "Skip to content",
+    mainLabel: "Main navigation",
+    expand: "Expand menu",
+    collapse: "Collapse menu",
   },
   home: {
     kicker: "CQ CQ CQ · HK",
@@ -18,20 +21,32 @@ export const en = {
     intro:
       "CQ is the general call on the air: “is anyone listening?”. HK is Colombia's prefix. This site is a call to everyone who wants to get started.",
     modulesTitle: "Modules",
+    start: "Start module 1",
   },
   modules: {
     moduleNumber: "Module {{number}}",
-    backToModules: "Back to modules",
     previous: "Previous",
     next: "Next",
+    navLabel: "Module navigation",
   },
   phoneticAlphabet: {
     letter: "Letter",
     word: "Word",
     pronunciation: "Pronunciation",
   },
-  footer: {
-    sourceCode: "Source on GitHub",
+  speller: {
+    title: "Spell your call sign",
+    intro:
+      "Type a call sign and see it in the phonetic alphabet, the way it is said on the air.",
+    label: "Call sign",
+    hint: "Letters and numbers only, for example HK4ABC.",
+    empty: "Type a call sign to see it spelled out.",
+  },
+  theme: {
+    label: "Theme",
+    system: "System",
+    light: "Light",
+    dark: "Dark",
   },
   errors: {
     notFoundTitle: "404 · No signal",
