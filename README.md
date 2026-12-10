@@ -13,6 +13,7 @@ Published with GitHub Pages at https://jmtamayo.github.io/cqhk/.
 - **Tailwind CSS v4** for styling, with `@tailwindcss/typography` for module content. Design tokens live in `app/app.css`: colors from Bearded Theme "Arc" (dark) and "Arc claro" (light), each defined once with `light-dark()`. The theme follows the system by default; the sidebar switcher can pin light or dark.
 - **i18next + react-i18next** for interface text, with type-checked keys.
 - **MDX** for module content: Markdown that can embed React components.
+- **Lucide** (`lucide-react`) for icons. The few it lacks (the handheld radio logo, the GitHub mark) are drawn in the same style in `app/components/ui/icons.tsx`.
 - **Biome** for linting and formatting.
 
 ## Development
@@ -48,8 +49,8 @@ app/
 ├── root.tsx                  HTML document and error page
 ├── routes.ts                 route list
 ├── routes/                   one file per page
-├── components/               shared components (layout, language switcher)
-├── features/                 one folder per feature (modules, phonetic alphabet)
+├── components/               shared components (layout, switchers, UI pieces)
+├── features/                 one folder per feature (home, clock, modules, phonetic alphabet)
 ├── content/modules/          module content, one MDX file per language
 ├── i18n/                     languages, UI strings and per-page SEO tags
 └── config/site.ts            site-wide constants
@@ -59,10 +60,12 @@ scripts/postbuild.mjs         adapts the build output to GitHub Pages
 
 ## Adding a module
 
-1. Add `{ number, slug }` to `app/features/modules/catalog.ts`.
+1. Add `{ number, slug, ready: false }` to `app/features/modules/catalog.ts`.
 2. Create `app/content/modules/<slug>/es.mdx` and `en.mdx`, each exporting `meta = { title, summary }`.
+3. Give it a sidebar icon in `app/features/modules/icons.ts`.
+4. Set `ready: true` once the content is done; until then the page shows an "under construction" notice.
 
-The home page, navigation and prerendering pick it up automatically.
+The sidebar and prerendering pick it up automatically.
 
 ## Contributing
 

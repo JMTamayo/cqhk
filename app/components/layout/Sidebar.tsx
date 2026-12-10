@@ -1,17 +1,13 @@
+import { House, Languages, PanelLeftClose, SunMoon } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, NavLink } from "react-router";
-import {
-  AntennaIcon,
-  GithubIcon,
-  GlobeIcon,
-  GridIcon,
-  SidebarIcon,
-  ThemeIcon,
-} from "~/components/ui/icons";
+import { GithubIcon, HandheldRadioIcon } from "~/components/ui/icons";
 import { site } from "~/config/site";
-import { moduleAccent, moduleBadge } from "~/features/modules/accent";
+import { UtcWidget } from "~/features/clock/UtcWidget";
+import { moduleAccent } from "~/features/modules/accent";
 import { getModules } from "~/features/modules/content";
+import { moduleIcons } from "~/features/modules/icons";
 import { useLocale } from "~/i18n/locale";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ThemeSwitcher } from "./ThemeSwitcher";
@@ -46,11 +42,11 @@ export function Sidebar() {
           aria-label={`${site.name}, ${t("nav.home")}`}
           className="flex items-center gap-2.5"
         >
-          <span className="grid size-10 flex-none place-items-center bg-primary text-accent-on-primary">
-            <AntennaIcon size={22} />
+          <span className="grid size-12 flex-none place-items-center bg-primary text-accent-on-primary">
+            <HandheldRadioIcon size={30} />
           </span>
           <span
-            className={`text-2xl font-bold tracking-tight text-heading ${label}`}
+            className={`text-[40px] leading-none font-bold tracking-tighter text-heading ${label}`}
           >
             CQ<span className="text-accent-text">HK</span>
           </span>
@@ -63,7 +59,7 @@ export function Sidebar() {
           title={collapsed ? t("nav.expand") : t("nav.collapse")}
           className="grid size-10 flex-none place-items-center border border-border text-heading hover:border-border-strong focus-visible:outline-2 focus-visible:outline-accent max-md:hidden"
         >
-          <SidebarIcon
+          <PanelLeftClose
             size={18}
             className="transition-transform group-data-[collapsed=true]/side:rotate-180"
           />
@@ -77,52 +73,86 @@ export function Sidebar() {
           title={t("nav.home")}
           badge={
             <span className="grid size-8 flex-none place-items-center bg-primary text-on-primary">
-              <GridIcon size={16} />
+              <House size={16} />
             </span>
           }
         />
-        {modules.map(({ number, slug, meta }) => (
-          <NavItem
-            key={slug}
-            to={`/${locale}/modules/${slug}`}
-            title={meta.title}
-            badge={
-              <span
-                className={`grid size-8 flex-none place-items-center font-mono text-xs font-bold ${moduleAccent(number).solid}`}
-              >
-                {moduleBadge(number)}
-              </span>
-            }
-          />
-        ))}
+        {modules.map(({ number, slug, meta }) => {
+          const ModuleIcon = moduleIcons[slug];
+          return (
+            <NavItem
+              key={slug}
+              to={`/${locale}/modules/${slug}`}
+              title={meta.title}
+              badge={
+                <span
+                  className={`grid size-8 flex-none place-items-center ${moduleAccent(number).solid}`}
+                >
+                  <ModuleIcon size={18} />
+                </span>
+              }
+            />
+          );
+        })}
       </nav>
 
-      <div className="mt-auto flex flex-col gap-0.5 border-t border-border pt-3">
-        <SettingRow icon={<ThemeIcon size={18} />} label={t("theme.label")}>
-          <ThemeSwitcher />
-        </SettingRow>
-        <SettingRow
-          icon={<GlobeIcon size={18} />}
-          label={t("nav.languageLabel")}
-        >
-          <LanguageSwitcher />
-        </SettingRow>
-        <a
-          href={site.repository}
-          aria-label={repository}
-          title={repository}
-          className={`flex items-center gap-3 px-3 py-2.5 text-muted-strong hover:text-heading ${center}`}
-        >
-          <GithubIcon size={22} className="flex-none" />
-          <span className={`flex min-w-0 flex-col leading-tight ${label}`}>
-            <span className="text-xs text-muted">github.com/</span>
-            <span className="truncate text-sm font-bold text-heading">
-              {repository.replace("github.com/", "")}
+      <div className="mt-auto flex flex-col gap-3.5">
+        <SidebarGroup title={t("sidebar.clock")}>
+          <UtcWidget />
+        </SidebarGroup>
+        <SidebarGroup title={t("sidebar.preferences")}>
+          <SettingRow icon={<SunMoon size={18} />} label={t("theme.label")}>
+            <ThemeSwitcher />
+          </SettingRow>
+          <SettingRow
+            icon={<Languages size={18} />}
+            label={t("nav.languageLabel")}
+          >
+            <LanguageSwitcher />
+          </SettingRow>
+        </SidebarGroup>
+        <SidebarGroup title={t("sidebar.links")}>
+          <a
+            href={site.repository}
+            aria-label={repository}
+            title={repository}
+            className={`flex items-center gap-3 px-3 py-2.5 text-muted-strong hover:text-heading ${center}`}
+          >
+            <GithubIcon size={22} className="flex-none" />
+            <span className={`flex min-w-0 flex-col leading-tight ${label}`}>
+              <span className="text-xs text-muted">github.com/</span>
+              <span className="truncate text-sm font-bold text-heading">
+                {repository.replace("github.com/", "")}
+              </span>
             </span>
-          </span>
-        </a>
+          </a>
+        </SidebarGroup>
       </div>
     </aside>
+  );
+}
+
+/** A titled block in the sidebar footer: clock, preferences or links. */
+function SidebarGroup({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section
+      aria-label={title}
+      className="flex flex-col gap-0.5 border-t border-border pt-3"
+    >
+      <p
+        aria-hidden="true"
+        className={`mb-1.5 px-3 font-mono text-[10px] font-bold tracking-[0.15em] text-muted uppercase ${label}`}
+      >
+        {title}
+      </p>
+      {children}
+    </section>
   );
 }
 

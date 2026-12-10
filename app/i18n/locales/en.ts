@@ -16,18 +16,14 @@ export const en = {
     collapse: "Collapse menu",
   },
   home: {
-    kicker: "CQ CQ CQ · HK",
-    title: "Learn amateur radio in Colombia",
-    intro:
-      "CQ is the general call on the air: “is anyone listening?”. HK is Colombia's prefix. This site is a call to everyone who wants to get started.",
-    modulesTitle: "Modules",
-    start: "Start module 1",
+    titleLead: "Amateur radio",
+    titleIn: "in",
+    place: "Colombia",
+    call: "CQ CQ CQ, this is HK4ABC. Over.",
+    answer: "HK4ABC, this is HK3XYZ. You are 5-9.",
   },
   modules: {
     moduleNumber: "Module {{number}}",
-    previous: "Previous",
-    next: "Next",
-    navLabel: "Module navigation",
   },
   phoneticAlphabet: {
     letter: "Letter",
@@ -35,12 +31,22 @@ export const en = {
     pronunciation: "Pronunciation",
   },
   speller: {
-    title: "Spell your call sign",
-    intro:
-      "Type a call sign and see it in the phonetic alphabet, the way it is said on the air.",
     label: "Call sign",
     hint: "Letters and numbers only, for example HK4ABC.",
     empty: "Type a call sign to see it spelled out.",
+  },
+  clock: {
+    utc: "UTC time",
+  },
+  construction: {
+    title: "Under construction",
+    module: "We are preparing the content of this module. Check back soon.",
+    page: "We are preparing more content for this page. Check back soon.",
+  },
+  sidebar: {
+    clock: "Date and time",
+    preferences: "Preferences",
+    links: "Links",
   },
   theme: {
     label: "Theme",

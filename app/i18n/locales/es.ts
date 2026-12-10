@@ -20,18 +20,14 @@ export const es = {
     collapse: "Contraer menú",
   },
   home: {
-    kicker: "CQ CQ CQ · HK",
-    title: "Aprende radioafición en Colombia",
-    intro:
-      "CQ es el llamado general en radio: «¿alguien me escucha?». HK es el prefijo de Colombia. Este sitio es un llamado para quienes quieren empezar.",
-    modulesTitle: "Módulos",
-    start: "Empezar el módulo 1",
+    titleLead: "Radioafición",
+    titleIn: "en",
+    place: "Colombia",
+    call: "CQ CQ CQ, aquí HK4ABC. Cambio.",
+    answer: "HK4ABC, aquí HK3XYZ. Lo copio 5-9.",
   },
   modules: {
     moduleNumber: "Módulo {{number}}",
-    previous: "Anterior",
-    next: "Siguiente",
-    navLabel: "Navegación entre módulos",
   },
   phoneticAlphabet: {
     letter: "Letra",
@@ -39,12 +35,22 @@ export const es = {
     pronunciation: "Pronunciación",
   },
   speller: {
-    title: "Deletrea tu indicativo",
-    intro:
-      "Escribe un indicativo y míralo en alfabeto fonético, como se dice al aire.",
     label: "Indicativo",
     hint: "Solo letras y números, por ejemplo HK4ABC.",
     empty: "Escribe un indicativo para verlo deletreado.",
+  },
+  clock: {
+    utc: "Hora UTC",
+  },
+  construction: {
+    title: "En construcción",
+    module: "Estamos preparando el contenido de este módulo. Vuelve pronto.",
+    page: "Estamos preparando más contenido para esta página. Vuelve pronto.",
+  },
+  sidebar: {
+    clock: "Fecha y hora",
+    preferences: "Preferencias",
+    links: "Enlaces",
   },
   theme: {
     label: "Tema",
