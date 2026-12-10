@@ -20,19 +20,19 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="flex flex-wrap items-center gap-x-10 gap-y-7 overflow-hidden bg-primary px-6 py-8 text-on-primary sm:px-12 sm:py-11"
+      className="flex flex-wrap items-center gap-x-10 gap-y-7 overflow-hidden bg-primary px-[clamp(1.5rem,3.6vw,5rem)] py-[clamp(2rem,3.4vw,4.5rem)] text-on-primary"
     >
       <div className="min-w-0 flex-[1_1_360px]">
         <h2
           id="hero-title"
-          className="text-5xl leading-[1.02] font-extrabold tracking-tight sm:text-6xl"
+          className="text-[clamp(2.5rem,4.6vw,6rem)] leading-[1.02] font-extrabold tracking-tight"
         >
           {t("home.titleLead")}
           <br />
           {t("home.titleIn")}{" "}
           <span className="text-accent-on-primary">{t("home.place")}</span>
         </h2>
-        <div className="mt-6 flex min-h-[52px] flex-col gap-2 border border-on-primary/20 px-4 py-3.5 font-mono text-sm leading-normal">
+        <div className="mt-6 flex min-h-[52px] flex-col gap-2 border border-on-primary/20 px-4 py-3.5 font-mono text-[clamp(0.875rem,0.95vw,1.125rem)] leading-normal">
           <LogLine
             className="qso-l1"
             typeClass="qso-t1"
@@ -87,7 +87,7 @@ function QsoScene() {
     <svg
       viewBox="0 0 640 260"
       aria-hidden="true"
-      className="h-auto max-w-[700px] min-w-0 flex-[1.3_1_420px] overflow-visible"
+      className="h-auto max-w-[960px] min-w-0 flex-[1.3_1_420px] overflow-visible max-md:order-first"
     >
       <g fill="none" strokeLinecap="round" strokeLinejoin="round">
         <path

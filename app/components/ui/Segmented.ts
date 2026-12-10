@@ -3,7 +3,7 @@
  * (theme and language). Stacked vertically when the sidebar is a narrow rail.
  */
 export const segmentedGroup =
-  "inline-flex flex-none border border-border group-data-[collapsed=true]/side:flex-col max-md:flex-col";
+  "inline-flex flex-none border border-border group-data-[collapsed=true]/side:flex-col";
 
 export function segmentedItem(active: boolean): string {
   return [
