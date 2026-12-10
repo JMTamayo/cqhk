@@ -14,6 +14,8 @@
     "format": "biome check --write ."
   },
   "dependencies": {
+    "@fontsource/b612": "^5.3.1",
+    "@fontsource/b612-mono": "^5.3.1",
     "@react-router/node": "^8.5.4",
     "i18next": "^27.2.11",
     "react": "^19.3.1",

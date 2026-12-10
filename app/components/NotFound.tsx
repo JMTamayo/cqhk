@@ -1,21 +1,24 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { useLocale } from "~/i18n/locale";
+import { PageHeader } from "./layout/PageHeader";
+import { ArrowLeftIcon } from "./ui/icons";
 
 export function NotFound() {
   const { t } = useTranslation();
   const locale = useLocale();
 
   return (
-    <main className="mx-auto max-w-5xl px-4 pt-16">
-      <h1 className="text-3xl font-bold">{t("errors.notFoundTitle")}</h1>
-      <p className="mt-2 text-muted">{t("errors.notFoundDetail")}</p>
+    <>
+      <PageHeader title={t("errors.notFoundTitle")} />
+      <p className="text-muted">{t("errors.notFoundDetail")}</p>
       <Link
         to={`/${locale}`}
-        className="mt-6 inline-block text-brand hover:underline"
+        className="inline-flex h-11 w-fit items-center gap-2 bg-accent px-5 text-sm font-bold text-on-accent hover:brightness-110"
       >
+        <ArrowLeftIcon size={16} />
         {t("nav.home")}
       </Link>
-    </main>
+    </>
   );
 }

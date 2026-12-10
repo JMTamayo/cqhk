@@ -9,8 +9,10 @@ import {
 
 import type { Route } from "./+types/root";
 import "./app.css";
+import { PageHeader } from "~/components/layout/PageHeader";
 import { SiteShell } from "~/components/layout/SiteShell";
 import { NotFound } from "~/components/NotFound";
+import { themeInitScript } from "~/features/theme/theme";
 import { getI18n } from "~/i18n/i18n";
 import { useLocale } from "~/i18n/locale";
 
@@ -18,15 +20,22 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const locale = useLocale();
 
   return (
-    <html lang={locale}>
+    // The theme script may set data-theme before React hydrates.
+    <html lang={locale} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light dark" />
+        <script
+          // Runs before first paint to avoid a flash of the wrong theme.
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: static, built from constants.
+          dangerouslySetInnerHTML={{ __html: themeInitScript }}
+        />
         <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.ico`} />
         <Meta />
         <Links />
       </head>
-      <body className="flex min-h-screen flex-col">
+      <body>
         {children}
         <ScrollRestoration />
         <Scripts />
@@ -60,15 +69,13 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 
   return (
     <SiteShell locale={locale}>
-      <main className="mx-auto max-w-5xl px-4 pt-16">
-        <h1 className="text-3xl font-bold">{t("errors.genericTitle")}</h1>
-        <p className="mt-2 text-muted">{detail}</p>
-        {stack && (
-          <pre className="mt-4 w-full overflow-x-auto rounded bg-slate-100 p-4">
-            <code>{stack}</code>
-          </pre>
-        )}
-      </main>
+      <PageHeader title={t("errors.genericTitle")} />
+      <p className="text-muted">{detail}</p>
+      {stack && (
+        <pre className="w-full overflow-x-auto border border-border bg-surface p-4 text-sm">
+          <code>{stack}</code>
+        </pre>
+      )}
     </SiteShell>
   );
 }

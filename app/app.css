@@ -1,22 +1,87 @@
 @import "tailwindcss";
+@import "@fontsource/b612/400.css";
+@import "@fontsource/b612/700.css";
+@import "@fontsource/b612-mono/400.css";
+@import "@fontsource/b612-mono/700.css";
 @plugin "@tailwindcss/typography";
 
-/* CQHK design tokens. Each one becomes a utility: bg-brand, text-ink, etc. */
+/*
+ * CQHK design tokens, based on Bearded Theme "Arc" (dark) and "Arc claro", a
+ * light sibling made for this site. Every color holds both values through
+ * light-dark(); the browser picks one from `color-scheme` (see below), so the
+ * theme switches without JavaScript. Each token becomes a utility: bg-surface,
+ * text-muted, border-border, etc.
+ */
 @theme {
-  --font-sans:
-    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-sans: "B612", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "B612 Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  --color-brand: #0f766e;
-  --color-brand-dark: #115e59;
-  --color-signal: #f59e0b;
-  --color-ink: #0f172a;
-  --color-muted: #475569;
-  --color-background: #f8fafc;
+  --color-bg: light-dark(#e6eaf0, #181f2c);
+  --color-surface: light-dark(#f3f5f8, #1c2433);
+  --color-text: light-dark(#1c2433, #d0d7e4);
+  --color-heading: light-dark(#141924, #e0e5ed);
+  --color-muted: light-dark(#596983, #8196b5);
+  --color-muted-strong: light-dark(#2f394b, #b4c0d4);
+  --color-border: light-dark(#d2d9e3, #11161f);
+  --color-border-strong: light-dark(#b7bec9, #2e333d);
+
+  /* Highlighted blocks, such as the home page hero. */
+  --color-primary: light-dark(#1c2433, #253043);
+  --color-on-primary: #e0e5ed;
+  --color-on-primary-soft: light-dark(#a5abb5, #869ab8);
+  --color-accent-on-primary: #ff955c;
+
+  /* Main accent: buttons, active navigation, highlighted letters. */
+  --color-accent: light-dark(#0076c5, #69c3ff);
+  --color-on-accent: light-dark(#ffffff, #181f2c);
+  --color-accent-text: light-dark(#006bb3, #69c3ff);
+  --color-accent-soft: light-dark(#d6e6f2, #283d54);
+
+  /* Secondary accents, used to tell modules apart. */
+  --color-orange: light-dark(#b96000, #ff955c);
+  --color-orange-soft: light-dark(#ece3da, #40363a);
+  --color-orange-text: light-dark(#9b5100, #ff955c);
+  --color-purple: light-dark(#7522d3, #b78aff);
+  --color-purple-soft: light-dark(#e4dcf4, #353454);
+  --color-purple-text: light-dark(#7522d3, #b88bff);
+}
+
+/*
+ * Theme selection. By default the page follows the operating system. A choice
+ * made in the theme switcher sets data-theme on <html> (see
+ * app/features/theme), which pins the scheme.
+ */
+:root {
+  color-scheme: light dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 html,
 body {
-  @apply bg-background text-ink antialiased;
+  @apply bg-bg font-sans text-text antialiased;
+}
+
+/* Long-form module content (MDX) drawn with the site tokens. */
+@utility prose-cqhk {
+  --tw-prose-body: var(--color-text);
+  --tw-prose-headings: var(--color-heading);
+  --tw-prose-lead: var(--color-muted-strong);
+  --tw-prose-links: var(--color-accent-text);
+  --tw-prose-bold: var(--color-heading);
+  --tw-prose-counters: var(--color-muted);
+  --tw-prose-bullets: var(--color-accent);
+  --tw-prose-hr: var(--color-border-strong);
+  --tw-prose-quotes: var(--color-heading);
+  --tw-prose-quote-borders: var(--color-accent);
+  --tw-prose-captions: var(--color-muted);
+  --tw-prose-code: var(--color-heading);
+  --tw-prose-th-borders: var(--color-border-strong);
+  --tw-prose-td-borders: var(--color-border-strong);
 }

@@ -18,9 +18,11 @@ export function PhoneticAlphabetTable() {
       <tbody>
         {phoneticAlphabet.map(({ letter, word, pronunciation }) => (
           <tr key={letter}>
-            <td className="font-mono font-bold">{letter}</td>
+            <td className="font-mono font-bold text-accent-text">{letter}</td>
             <td>{word}</td>
-            <td className="font-mono text-sm">{pronunciation[locale]}</td>
+            <td className="font-mono text-sm text-muted-strong">
+              {pronunciation[locale]}
+            </td>
           </tr>
         ))}
       </tbody>
