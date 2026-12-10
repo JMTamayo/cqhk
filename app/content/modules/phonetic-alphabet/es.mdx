@@ -1,26 +1,15 @@
-import { PhoneticAlphabetTable } from "~/features/phonetic-alphabet/PhoneticAlphabetTable";
-import { CallSignSpeller } from "~/features/phonetic-alphabet/CallSignSpeller";
+import { PhoneticAlphabet } from "~/features/phonetic-alphabet/PhoneticAlphabet";
 
 export const meta = {
   title: "Alfabeto fonético",
   summary: "Las 26 palabras que se usan para deletrear al aire sin confusiones.",
 };
 
-Por radio, letras como **B**, **D**, **P** y **T** suenan casi igual, sobre todo con ruido o señal débil. Para evitar errores, cada letra se dice con una palabra que la representa.
+Por radio, letras como **B**, **D**, **P** y **T** suenan casi igual, sobre todo con ruido o señal débil. Por eso cada letra se dice con una palabra: el **alfabeto fonético** de la UIT y la OACI, el mismo que usan radioaficionados, pilotos, marinos y servicios de emergencia en todo el mundo.
 
-Este es el **alfabeto fonético internacional** de la UIT y la OACI. Lo usan radioaficionados, pilotos, marinos y servicios de emergencia en todo el mundo, en cualquier idioma.
-
-## Las 26 palabras
-
-<PhoneticAlphabetTable />
+<PhoneticAlphabet />
 
 La pronunciación marca en mayúsculas la sílaba con más fuerza. Las palabras se escriben siempre igual, sin traducir: **Alfa** con *f* y **Juliett** con doble *t*.
-
-## Deletrear un indicativo
-
-Al identificarte o al pedir que repitan un indicativo, lo deletreas con el alfabeto. Los números se dicen normalmente:
-
-<CallSignSpeller initialCallSign="HK4ABC" />
 
 ## Consejos para practicar
 
