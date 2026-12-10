@@ -1,0 +1,29 @@
+import { PhoneticAlphabetTable } from "~/features/phonetic-alphabet/PhoneticAlphabetTable";
+import { SpelledCallSign } from "~/features/phonetic-alphabet/SpelledCallSign";
+
+export const meta = {
+  title: "Phonetic alphabet",
+  summary: "The 26 words used to spell things out on the air without confusion.",
+};
+
+Over the radio, letters like **B**, **D**, **P** and **T** sound almost the same, especially with noise or a weak signal. To avoid mistakes, each letter is said as a word that stands for it.
+
+This is the **international phonetic alphabet** from the ITU and ICAO. Ham operators, pilots, sailors and emergency services use it worldwide, in any language.
+
+## The 26 words
+
+<PhoneticAlphabetTable />
+
+The pronunciation shows the stressed syllable in capitals. The words are always spelled the same way, never translated: **Alfa** with an *f* and **Juliett** with a double *t*.
+
+## Spelling a call sign
+
+When you identify yourself or ask someone to repeat a call sign, you spell it with the alphabet. Numbers are said normally:
+
+<SpelledCallSign callSign="HK4ABC" />
+
+## Practice tips
+
+- Spell license plates, names or signs as you walk around.
+- Start with the letters of your own call sign, or the one you would like to have.
+- Listen to active frequencies: you will hear the alphabet all the time.
