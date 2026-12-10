@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 import type { Locale } from "~/i18n/config";
-import { moduleCatalog } from "./catalog";
+import { type ModuleSlug, moduleCatalog } from "./catalog";
 
 /** Metadata each module MDX file exports as `export const meta = {...}`. */
 export type ModuleMeta = {
@@ -15,7 +15,9 @@ type MdxModule = {
 
 export type ModuleEntry = {
   number: number;
-  slug: string;
+  slug: ModuleSlug;
+  /** False while the module is being written: its page shows a notice. */
+  ready: boolean;
   meta: ModuleMeta;
   Content: ComponentType;
 };
@@ -34,9 +36,9 @@ function load(slug: string, locale: Locale): MdxModule {
 }
 
 export function getModules(locale: Locale): ModuleEntry[] {
-  return moduleCatalog.map(({ number, slug }) => {
+  return moduleCatalog.map(({ number, slug, ready }) => {
     const file = load(slug, locale);
-    return { number, slug, meta: file.meta, Content: file.default };
+    return { number, slug, ready, meta: file.meta, Content: file.default };
   });
 }
 

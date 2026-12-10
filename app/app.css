@@ -30,6 +30,8 @@
   --color-on-primary: #e0e5ed;
   --color-on-primary-soft: light-dark(#a5abb5, #869ab8);
   --color-accent-on-primary: #ff955c;
+  /* Second signal colour on the dark hero (the answering station). */
+  --color-sky-on-primary: #69c3ff;
 
   /* Main accent: buttons, active navigation, highlighted letters. */
   --color-accent: light-dark(#0076c5, #69c3ff);

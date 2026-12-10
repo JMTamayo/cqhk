@@ -23,8 +23,3 @@ export type ModuleAccent = (typeof accents)[number];
 export function moduleAccent(number: number): ModuleAccent {
   return accents[(number - 1) % accents.length];
 }
-
-/** Two-digit badge label, e.g. 1 -> "01". */
-export function moduleBadge(number: number): string {
-  return String(number).padStart(2, "0");
-}

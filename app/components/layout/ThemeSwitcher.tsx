@@ -1,6 +1,6 @@
+import { Monitor, Moon, Sun } from "lucide-react";
 import type { ComponentType } from "react";
 import { useTranslation } from "react-i18next";
-import { MonitorIcon, MoonIcon, SunIcon } from "~/components/ui/icons";
 import { segmentedGroup, segmentedItem } from "~/components/ui/Segmented";
 import { type ThemePreference, useTheme } from "~/features/theme/theme";
 
@@ -8,9 +8,9 @@ const options: {
   value: ThemePreference;
   Icon: ComponentType<{ size?: number }>;
 }[] = [
-  { value: "system", Icon: MonitorIcon },
-  { value: "light", Icon: SunIcon },
-  { value: "dark", Icon: MoonIcon },
+  { value: "system", Icon: Monitor },
+  { value: "light", Icon: Sun },
+  { value: "dark", Icon: Moon },
 ];
 
 /** System / light / dark. "System" is the default and follows the OS. */

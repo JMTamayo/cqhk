@@ -1,0 +1,415 @@
+/*
+ * Home hero animation: a short QSO on a 12 s loop. Station A (orange) calls,
+ * the repeater relays it, station B (sky) answers and the reply travels back,
+ * while the log types each line. Every `qso-*` animation shares the same
+ * duration so the pieces stay in step; percentages are points on that loop.
+ */
+@keyframes qso-l1 {
+  0% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  99%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes qso-t1 {
+  0%,
+  2% {
+    width: 0;
+    animation-timing-function: steps(var(--n), end);
+  }
+  18%,
+  100% {
+    width: calc(var(--n) * 1ch);
+  }
+}
+@keyframes qso-l2 {
+  0%,
+  43.99% {
+    opacity: 0;
+  }
+  44%,
+  93% {
+    opacity: 1;
+  }
+  99%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes qso-t2 {
+  0%,
+  45% {
+    width: 0;
+    animation-timing-function: steps(var(--n), end);
+  }
+  63%,
+  100% {
+    width: calc(var(--n) * 1ch);
+  }
+}
+@keyframes qso-sa {
+  0%,
+  0.99% {
+    opacity: 0;
+  }
+  1%,
+  20% {
+    opacity: 1;
+  }
+  20.8%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes qso-va {
+  0%,
+  0.99% {
+    opacity: 0;
+  }
+  1%,
+  20% {
+    opacity: 1;
+  }
+  20.8%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes qso-ea {
+  0%,
+  2% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  3.2% {
+    opacity: 0.95;
+  }
+  11%,
+  100% {
+    opacity: 0;
+    transform: scale(2.3);
+  }
+}
+@keyframes qso-a1 {
+  0%,
+  6% {
+    opacity: 0;
+    stroke-dashoffset: 22;
+  }
+  6.01% {
+    opacity: 1;
+    stroke-dashoffset: 22;
+  }
+  20% {
+    opacity: 1;
+    stroke-dashoffset: -100;
+  }
+  20.3%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes qso-ta {
+  0%,
+  20% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  21.2% {
+    opacity: 0.95;
+  }
+  29%,
+  100% {
+    opacity: 0;
+    transform: scale(2.3);
+  }
+}
+@keyframes qso-a2 {
+  0%,
+  21% {
+    opacity: 0;
+    stroke-dashoffset: 22;
+  }
+  21.01% {
+    opacity: 1;
+    stroke-dashoffset: 22;
+  }
+  35% {
+    opacity: 1;
+    stroke-dashoffset: -100;
+  }
+  35.3%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes qso-rb {
+  0%,
+  35% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  36.2% {
+    opacity: 0.95;
+  }
+  44%,
+  100% {
+    opacity: 0;
+    transform: scale(2.3);
+  }
+}
+@keyframes qso-sb2 {
+  0%,
+  34.99% {
+    opacity: 0;
+  }
+  35%,
+  43% {
+    opacity: 1;
+  }
+  43.8%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes qso-sb {
+  0%,
+  44.99% {
+    opacity: 0;
+  }
+  45%,
+  64% {
+    opacity: 1;
+  }
+  64.8%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes qso-vb {
+  0%,
+  44.99% {
+    opacity: 0;
+  }
+  45%,
+  64% {
+    opacity: 1;
+  }
+  64.8%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes qso-eb {
+  0%,
+  46% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  47.2% {
+    opacity: 0.95;
+  }
+  55%,
+  100% {
+    opacity: 0;
+    transform: scale(2.3);
+  }
+}
+@keyframes qso-b2 {
+  0%,
+  50% {
+    opacity: 0;
+    stroke-dashoffset: -100;
+  }
+  50.01% {
+    opacity: 1;
+    stroke-dashoffset: -100;
+  }
+  63% {
+    opacity: 1;
+    stroke-dashoffset: 22;
+  }
+  63.3%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 22;
+  }
+}
+@keyframes qso-tb {
+  0%,
+  63% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  64.2% {
+    opacity: 0.95;
+  }
+  72%,
+  100% {
+    opacity: 0;
+    transform: scale(2.3);
+  }
+}
+@keyframes qso-b1 {
+  0%,
+  64% {
+    opacity: 0;
+    stroke-dashoffset: -100;
+  }
+  64.01% {
+    opacity: 1;
+    stroke-dashoffset: -100;
+  }
+  77% {
+    opacity: 1;
+    stroke-dashoffset: 22;
+  }
+  77.3%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 22;
+  }
+}
+@keyframes qso-ra {
+  0%,
+  77% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  78.2% {
+    opacity: 0.95;
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: scale(2.3);
+  }
+}
+@keyframes qso-sa2 {
+  0%,
+  76.99% {
+    opacity: 0;
+  }
+  77%,
+  86% {
+    opacity: 1;
+  }
+  86.8%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes qso-bounce {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.qso-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.qso-ring,
+.qso-glow,
+.qso-vu,
+.qso-pulse {
+  opacity: 0;
+}
+.qso-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+.qso-type {
+  display: inline-block;
+  vertical-align: bottom;
+  overflow: hidden;
+  white-space: pre;
+  width: calc(var(--n) * 1ch);
+}
+/* Motion only for visitors who have not asked to reduce it; otherwise the final frame stays. */
+@media (prefers-reduced-motion: no-preference) {
+  .qso-l1 {
+    animation: qso-l1 12s infinite;
+  }
+  .qso-t1 {
+    animation: qso-t1 12s infinite;
+  }
+  .qso-l2 {
+    animation: qso-l2 12s infinite;
+  }
+  .qso-t2 {
+    animation: qso-t2 12s infinite;
+  }
+  .qso-sa {
+    animation: qso-sa 12s infinite;
+  }
+  .qso-va {
+    animation: qso-va 12s infinite;
+  }
+  .qso-ea {
+    animation: qso-ea 12s infinite;
+  }
+  .qso-a1 {
+    animation: qso-a1 12s linear infinite;
+  }
+  .qso-ta {
+    animation: qso-ta 12s infinite;
+  }
+  .qso-a2 {
+    animation: qso-a2 12s linear infinite;
+  }
+  .qso-rb {
+    animation: qso-rb 12s infinite;
+  }
+  .qso-sb2 {
+    animation: qso-sb2 12s infinite;
+  }
+  .qso-sb {
+    animation: qso-sb 12s infinite;
+  }
+  .qso-vb {
+    animation: qso-vb 12s infinite;
+  }
+  .qso-eb {
+    animation: qso-eb 12s infinite;
+  }
+  .qso-b2 {
+    animation: qso-b2 12s linear infinite;
+  }
+  .qso-tb {
+    animation: qso-tb 12s infinite;
+  }
+  .qso-b1 {
+    animation: qso-b1 12s linear infinite;
+  }
+  .qso-ra {
+    animation: qso-ra 12s infinite;
+  }
+  .qso-sa2 {
+    animation: qso-sa2 12s infinite;
+  }
+  .qso-bar {
+    animation: qso-bounce 0.42s ease-in-out infinite alternate;
+  }
+  .qso-bar:nth-child(2) {
+    animation-delay: -0.12s;
+  }
+  .qso-bar:nth-child(3) {
+    animation-delay: -0.3s;
+  }
+  .qso-bar:nth-child(4) {
+    animation-delay: -0.2s;
+  }
+  .qso-bar:nth-child(5) {
+    animation-delay: -0.36s;
+  }
+}
