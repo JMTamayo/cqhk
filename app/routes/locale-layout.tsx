@@ -1,0 +1,23 @@
+import { Outlet, useParams } from "react-router";
+import { SiteShell } from "~/components/layout/SiteShell";
+import { NotFound } from "~/components/NotFound";
+import { defaultLocale, isLocale } from "~/i18n/config";
+
+/** Wraps every page under /:lang/ with that language's translations. */
+export default function LocaleLayout() {
+  const { lang } = useParams();
+
+  if (!isLocale(lang)) {
+    return (
+      <SiteShell locale={defaultLocale}>
+        <NotFound />
+      </SiteShell>
+    );
+  }
+
+  return (
+    <SiteShell locale={lang}>
+      <Outlet />
+    </SiteShell>
+  );
+}

@@ -1,58 +1,69 @@
-# CQHK · Radioafición en Colombia
+# CQHK · Amateur radio in Colombia
 
-Sitio educativo y modular sobre radioafición en Colombia, pensado para quienes empiezan.
+A modular educational site about amateur radio in Colombia, for people who are just getting started. The site is available in Spanish (default) and English.
 
-**CQ** es el llamado general en radio ("¿alguien me escucha?") y **HK** es el prefijo de Colombia. _CQ HK_ es un llamado a las estaciones colombianas.
+**CQ** is the general call on the air ("is anyone listening?") and **HK** is Colombia's prefix. _CQ HK_ is a call to Colombian stations.
 
-## Módulos (en construcción)
-
-1. ¿Qué es la radioafición?
-2. Indicativos
-3. Licencia en Colombia
-4. Lenguaje de radio
-5. Bandas y frecuencias
-6. Tu primer equipo
-7. Tu primer QSO
-8. Emergencias
-
-Sitio estático publicado con GitHub Pages en https://jmtamayo.github.io/cqhk/.
+Published with GitHub Pages at https://jmtamayo.github.io/cqhk/.
 
 ## Stack
 
-- **React 19 + TypeScript** con **React Router 8** en modo framework, pre-renderizado (sin servidor).
-- **Vite 8** para compilar.
-- **Tailwind CSS v4** para estilos. Los tokens de diseño están en `app/app.css`.
-- **Biome** para lint y formato.
+- **React 19 + TypeScript** with **React Router 8** in framework mode, prerendered with no server.
+- **Vite 8** to build.
+- **Tailwind CSS v4** for styling, with `@tailwindcss/typography` for module content. Design tokens live in `app/app.css`.
+- **i18next + react-i18next** for interface text, with type-checked keys.
+- **MDX** for module content: Markdown that can embed React components.
+- **Biome** for linting and formatting.
 
-## Desarrollo
+## Development
 
-Requiere Node 22 o superior (ver `.nvmrc`).
+Requires Node 22 or later (see `.nvmrc`). Run `make` to list the shortcuts:
 
 ```bash
-npm install
-npm run dev        # servidor local con recarga en vivo
-npm run lint       # revisar estilo y errores
-npm run format     # corregir formato automáticamente
-npm run typecheck  # revisar tipos
-npm run build      # compilar a build/client
-npm run preview    # ver la versión compilada en http://localhost:4173/cqhk/
+make install    # install dependencies
+make dev        # dev server with live reload
+make check      # lint, types and build (what CI runs)
+make preview    # build and serve the production site at http://localhost:4173/cqhk/
+make format     # fix formatting
 ```
 
-## Estructura
+## Languages and URLs
+
+Every page exists once per language:
+
+```
+/cqhk/                       -> redirects to the last chosen language, or /cqhk/es/
+/cqhk/es/                    Spanish home
+/cqhk/en/modules/<slug>/     English module page
+```
+
+- **Interface text** (menus, buttons, labels) lives in `app/i18n/locales/es.ts` and `en.ts`. Spanish is the reference: if `en.ts` misses a key, the type check fails.
+- **Module content** lives in `app/content/modules/<slug>/es.mdx` and `en.mdx`.
+- The language switcher links to the same page in the other language and remembers the choice in `localStorage`.
+
+## Project structure
 
 ```
 app/
-├── root.tsx            layout general (encabezado, pie, página de error)
-├── routes.ts           lista de rutas
-├── routes/             una página por ruta
-├── components/         componentes compartidos
-└── config/             datos del sitio y lista de módulos
-scripts/postbuild.mjs   ajusta la salida para GitHub Pages
-.github/workflows/      CI en cada PR y publicación al mezclar a main
+├── root.tsx                  HTML document and error page
+├── routes.ts                 route list
+├── routes/                   one file per page
+├── components/               shared components (layout, language switcher)
+├── features/                 one folder per feature (modules, phonetic alphabet)
+├── content/modules/          module content, one MDX file per language
+├── i18n/                     languages, UI strings and per-page SEO tags
+└── config/site.ts            site-wide constants
+scripts/postbuild.mjs         adapts the build output to GitHub Pages
+.github/workflows/            CI on every PR, deploy on merge to main
 ```
 
-## Cómo contribuir
+## Adding a module
 
-`main` está protegida: todo cambio entra por pull request, con squash merge.
+1. Add `{ number, slug }` to `app/features/modules/catalog.ts`.
+2. Create `app/content/modules/<slug>/es.mdx` and `en.mdx`, each exporting `meta = { title, summary }`.
 
-73
+The home page, navigation and prerendering pick it up automatically.
+
+## Contributing
+
+`main` is protected: every change goes through a pull request that must pass CI, and merges are squashed. Code, comments, commits and pull requests are written in English.
