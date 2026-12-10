@@ -8,10 +8,10 @@ import {
   useNow,
 } from "./clock";
 
-/** Hidden on the narrow rail (collapsed sidebar or small screen). */
-const wide = "group-data-[collapsed=true]/side:hidden max-md:hidden";
+/** Hidden on the narrow rail (collapsed sidebar). */
+const wide = "group-data-[collapsed=true]/side:hidden";
 /** Shown only on the narrow rail. */
-const narrow = "hidden group-data-[collapsed=true]/side:inline max-md:inline";
+const narrow = "hidden group-data-[collapsed=true]/side:inline";
 
 /**
  * Small UTC clock and date for the sidebar. On the narrow rail it shows
@@ -26,18 +26,18 @@ export function UtcWidget() {
   return (
     <div
       title={t("clock.utc")}
-      className="flex items-center gap-2.5 border border-border bg-bg px-3 py-2.5 group-data-[collapsed=true]/side:flex-col group-data-[collapsed=true]/side:gap-0.5 group-data-[collapsed=true]/side:px-1 max-md:flex-col max-md:gap-0.5 max-md:px-1"
+      className="flex items-center gap-2.5 border border-border bg-bg px-3 py-2.5 group-data-[collapsed=true]/side:flex-col group-data-[collapsed=true]/side:gap-0.5 group-data-[collapsed=true]/side:px-1"
     >
       <span className="font-mono text-[11px] font-bold tracking-wider text-accent-text">
         UTC
       </span>
-      <span className="flex flex-col items-start leading-tight group-data-[collapsed=true]/side:items-center max-md:items-center">
+      <span className="flex flex-col items-start leading-tight group-data-[collapsed=true]/side:items-center">
         <time className="font-mono font-bold text-heading tabular-nums">
           <span className={`text-lg ${wide}`}>{time}</span>
           <span className={`text-[13px] ${narrow}`}>{time.slice(0, 5)}</span>
         </time>
         {/* Reserve the line so the widget doesn't grow when the date arrives. */}
-        <time className="min-h-4 font-mono text-[11px] text-muted tabular-nums">
+        <time className="min-h-4 font-mono text-[11px] whitespace-nowrap text-muted tabular-nums">
           <span className={wide}>{now ? formatUtcIsoDate(now) : ""}</span>
           <span className={narrow}>
             {now ? formatShortDate(now, locale, "UTC") : ""}

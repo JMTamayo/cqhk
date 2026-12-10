@@ -413,3 +413,14 @@
     animation-delay: -0.36s;
   }
 }
+
+/* Phones: the log is too narrow for a one-line typewriter, so lines wrap
+   and appear whole instead of being typed. */
+@media (max-width: 639px) {
+  .qso-type.qso-t1,
+  .qso-type.qso-t2 {
+    width: auto;
+    white-space: normal;
+    animation: none;
+  }
+}

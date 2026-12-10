@@ -48,7 +48,7 @@ export default function ModulePage() {
       />
 
       {entry.ready ? (
-        <article className="prose prose-cqhk max-w-3xl">
+        <article className="prose prose-cqhk max-w-none">
           <Content />
         </article>
       ) : (
