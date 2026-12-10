@@ -9,7 +9,7 @@
  * it to prerender every module page.
  */
 export const moduleCatalog = [
-  { number: 1, slug: "phonetic-alphabet", ready: false },
+  { number: 1, slug: "phonetic-alphabet", ready: true },
 ] as const;
 
 export type ModuleSlug = (typeof moduleCatalog)[number]["slug"];
