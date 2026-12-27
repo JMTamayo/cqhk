@@ -28,7 +28,7 @@ export const es = {
     titleIn: "en",
     place: "Colombia",
     call: "CQ CQ CQ, aquí HK4ABC. Adelante.",
-    answer: "HK4ABC, aquí HK3XYZ. Lo copio 5-9.",
+    answer: "HK4ABC, aquí HK3XYZ. Lo copio 5-9. Adelante.",
   },
   modules: {
     moduleNumber: "Módulo {{number}}",

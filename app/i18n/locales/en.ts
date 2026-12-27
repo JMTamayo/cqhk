@@ -23,7 +23,7 @@ export const en = {
     titleIn: "in",
     place: "Colombia",
     call: "CQ CQ CQ, this is HK4ABC. Over.",
-    answer: "HK4ABC, this is HK3XYZ. You are 5-9.",
+    answer: "HK4ABC, this is HK3XYZ. You are 5-9. Over.",
   },
   modules: {
     moduleNumber: "Module {{number}}",
