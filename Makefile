@@ -1,10 +1,10 @@
 # Common CQHK tasks. Run `make` to list them.
 
 .DEFAULT_GOAL := help
-.PHONY: help install ci-install dev build preview lint format typecheck test check clean reinstall
+.PHONY: help install ci-install dev build preview lint format typecheck test e2e check clean reinstall
 
 help: ## Show this help
-	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | \
+	@grep -E '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | \
 		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
 
 install: ## Install dependencies
@@ -34,7 +34,10 @@ typecheck: ## Check TypeScript types
 test: ## Run the unit tests
 	npm test
 
-check: lint typecheck test build ## Run what CI runs: lint, types, tests and build
+e2e: build ## Build the site and test it in Chrome, on desktop and phone sizes
+	npm run test:e2e
+
+check: lint typecheck test build ## Run the quick checks: lint, types, unit tests and build
 
 clean: ## Remove generated files (build output and React Router types)
 	rm -rf build .react-router

@@ -14,7 +14,7 @@ Published with GitHub Pages at https://jmtamayo.github.io/cqhk/.
 - **i18next + react-i18next** for interface text, with type-checked keys.
 - **MDX** for module content: Markdown that can embed React components.
 - **Lucide** (`lucide-react`) for icons. The few it lacks (the handheld radio logo, the GitHub mark) are drawn in the same style in `app/components/ui/icons.tsx`.
-- **Biome** for linting and formatting, and **Vitest** for unit tests.
+- **Biome** for linting and formatting, **Vitest** for unit tests and **Playwright** for tests in the browser.
 
 ## Development
 
@@ -24,7 +24,8 @@ Requires Node 22.18 or later (see `.nvmrc`). Run `make` to list the shortcuts:
 make install    # install dependencies
 make dev        # dev server with live reload
 make test       # unit tests
-make check      # lint, types, tests and build (what CI runs)
+make check      # lint, types, unit tests and build
+make e2e        # build the site and test it in Chrome
 make preview    # build and serve the production site at http://localhost:4173/cqhk/
 make format     # fix formatting
 ```
@@ -56,10 +57,13 @@ app/
 ├── i18n/                     languages, UI strings and per-page SEO tags
 └── config/site.ts            site-wide constants
 scripts/postbuild.mjs         adapts the build output to GitHub Pages
+e2e/                          browser tests, and a server that imitates GitHub Pages
 .github/workflows/            CI on every PR, deploy on merge to main
 ```
 
-Shared styles (buttons, segmented controls) live in `app/components/ui/classes.ts`; reuse them instead of copying classes. Links to other sites use `ExternalLink`, which opens a new tab; links in MDX content get it on their own. Tests sit next to the code they check, as `*.test.ts` or `*.test.tsx`.
+Shared styles (buttons, segmented controls) live in `app/components/ui/classes.ts`; reuse them instead of copying classes. Links to other sites use `ExternalLink`, which opens a new tab; links in MDX content get it on their own. Unit tests sit next to the code they check, as `*.test.ts` or `*.test.tsx`.
+
+The browser tests in `e2e/` run against the built site, on desktop and phone sizes. `make e2e` uses the Chrome installed on your computer; CI also runs them in WebKit, the engine of Safari. Every page of every module is opened there without adding anything.
 
 ## Adding a module
 
