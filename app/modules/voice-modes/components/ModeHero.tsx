@@ -6,9 +6,9 @@ import { type Mode, modes } from "../signal";
 import { Scene } from "./Scene";
 
 const selected: Record<Mode, string> = {
-  am: "border-accent-on-primary bg-accent-on-primary",
-  fm: "border-[#b78aff] bg-[#b78aff]",
-  digital: "border-sky-on-primary bg-sky-on-primary",
+  am: "border-orange-text bg-orange-text",
+  fm: "border-purple bg-purple",
+  digital: "border-accent bg-accent",
 };
 
 /** The opening: one voice crossing the air in the mode the visitor picks. */
@@ -27,7 +27,7 @@ export function ModeHero() {
   return (
     <section
       aria-labelledby={id}
-      className="flex flex-col gap-5 bg-primary p-5 text-on-primary sm:p-[clamp(1.75rem,3vw,3rem)]"
+      className="flex flex-col gap-5 border border-border bg-panel p-5 text-heading sm:p-[clamp(1.75rem,3vw,3rem)]"
     >
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
         <h2
@@ -44,10 +44,10 @@ export function ModeHero() {
               type="button"
               aria-pressed={each === mode}
               onClick={() => setMode(each)}
-              className={`-ml-px min-h-12 border px-[clamp(1rem,3vw,1.75rem)] text-base font-bold focus-visible:relative focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary ${
+              className={`-ml-px min-h-12 border px-[clamp(1rem,3vw,1.75rem)] text-base font-bold focus-visible:relative focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heading ${
                 each === mode
-                  ? `text-[#181f2c] ${selected[each]}`
-                  : "border-on-primary/30 hover:border-on-primary/60 hover:bg-on-primary/10"
+                  ? `text-on-accent ${selected[each]}`
+                  : "border-heading/30 hover:border-heading/60 hover:bg-heading/10"
               }`}
             >
               {t(`modes.${each}`)}

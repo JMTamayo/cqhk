@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { locales } from "~/i18n/config";
 import { siteModules } from "./registry";
@@ -18,6 +18,8 @@ describe("module registry", () => {
           import.meta.url,
         );
         expect(existsSync(file), file.pathname).toBe(true);
+        // The home page needs it, and types do not reach the MDX files.
+        expect(readFileSync(file, "utf8"), file.pathname).toContain("step: {");
       }
     },
   );
