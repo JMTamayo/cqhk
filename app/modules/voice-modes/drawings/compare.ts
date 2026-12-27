@@ -31,7 +31,7 @@ export function drawRange(
       bottom: ground,
       scale: 0.4,
       side,
-      color: colors.digital,
+      sending: side === "left",
       back: colors.surface,
     });
   // The waves leave from the antenna and pass behind your radio.

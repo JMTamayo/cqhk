@@ -14,8 +14,8 @@ type Options = {
   scale: number;
   /** Side of the antenna and the button. */
   side: "left" | "right";
-  /** Color of the lit screen. */
-  color: string;
+  /** The screen is orange on the radio that sends and blue on the other. */
+  sending: boolean;
   /** Color behind the radio, also used for the bars on the screen. */
   back: string;
   /** Height from 0 to 1 of each of the five bars; without it there are none. */
@@ -25,7 +25,7 @@ type Options = {
 /** Draws the radio and returns the tip of its antenna. */
 export function drawHandheld(
   { context: c, colors }: Pen,
-  { x, bottom, scale, side, color, back, level }: Options,
+  { x, bottom, scale, side, sending, back, level }: Options,
 ): { x: number; y: number } {
   const { width, height, antenna, button } = handheld;
   const half = width / 2;
@@ -66,7 +66,7 @@ export function drawHandheld(
   c.stroke();
 
   line(2.5);
-  c.fillStyle = color;
+  c.fillStyle = sending ? colors.am : colors.digital;
   c.beginPath();
   c.roundRect(-25, 12, 50, 30, 3);
   c.fill();

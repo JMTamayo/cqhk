@@ -1,4 +1,5 @@
 import {
+  clamp,
   type Mode,
   position,
   voice,
@@ -9,6 +10,9 @@ import {
 } from "../signal";
 import { drawHandheld, handheld } from "./handheld";
 import type { Pen } from "./pen";
+
+/** Of the labels, in pixels: they use a monospaced type. */
+const letterWidth = 7.9;
 
 type Labels = { voice: string; air: string; output: string };
 
@@ -36,7 +40,7 @@ export function drawHero(pen: Pen, time: number, mode: Mode, labels: Labels) {
       bottom: middle + radio.h / 2,
       scale,
       side,
-      color,
+      sending: side === "left",
       back: colors.panel,
       level: (bar) => 0.18 + 0.82 * Math.abs(voice(from - bar * 0.5)),
     });
@@ -62,10 +66,20 @@ export function drawHero(pen: Pen, time: number, mode: Mode, labels: Labels) {
       colors.ink,
       { from: resume },
     );
-    pen.text(labels.voice, stop / 2, middle + 72, colors.panelMuted);
+    // Centred under their waves, unless they would be cut at the edge.
+    const inside = (label: string, x: number) => {
+      const half = (label.length * letterWidth) / 2;
+      return clamp(x, half, width - half);
+    };
+    pen.text(
+      labels.voice,
+      inside(labels.voice, stop / 2),
+      middle + 72,
+      colors.panelMuted,
+    );
     pen.text(
       labels.output,
-      (resume + width) / 2,
+      inside(labels.output, (resume + width) / 2),
       middle + 72,
       colors.panelMuted,
     );
