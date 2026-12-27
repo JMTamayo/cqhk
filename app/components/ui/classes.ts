@@ -12,7 +12,7 @@ export const primaryButton = `inline-flex h-11 w-fit items-center gap-2 bg-accen
 
 /** Square, outlined button holding only an icon; add a size such as `size-10`. */
 export const iconButton =
-  "grid flex-none place-items-center border border-border bg-surface text-heading hover:border-border-strong focus-visible:outline-2 focus-visible:outline-accent";
+  "grid flex-none place-items-center border border-border bg-surface text-heading hover:border-border-strong hover:bg-bg hover:text-accent-text focus-visible:outline-2 focus-visible:outline-accent";
 
 /**
  * Small segmented controls (theme and language). Stacked vertically when the

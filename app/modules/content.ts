@@ -9,8 +9,11 @@ export type ModuleMeta = {
   summary: string;
 };
 
+/** MDX content; `components` replaces the elements it renders, such as `a`. */
+type MdxContent = ComponentType<{ components?: Record<string, unknown> }>;
+
 type MdxModule = {
-  default: ComponentType;
+  default: MdxContent;
   meta: ModuleMeta;
 };
 
@@ -18,7 +21,7 @@ export type ModuleEntry = Pick<AnyModule, "slug" | "icon" | "ready"> & {
   /** Position in the registry, starting at 1. */
   number: number;
   meta: ModuleMeta;
-  Content: ComponentType;
+  Content: MdxContent;
 };
 
 // Eager so module content is in the prerendered HTML, not loaded later.

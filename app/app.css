@@ -70,6 +70,11 @@ body {
   @apply bg-bg font-sans text-text antialiased;
 }
 
+/* Tailwind leaves the arrow cursor on buttons; links already have the hand. */
+button:not(:disabled) {
+  cursor: pointer;
+}
+
 /* Long-form module content (MDX) drawn with the site tokens. */
 @utility prose-cqhk {
   --tw-prose-body: var(--color-text);

@@ -46,6 +46,9 @@ export const es = {
     preferences: "Preferencias",
     links: "Enlaces",
   },
+  links: {
+    newTab: "se abre en una pestaña nueva",
+  },
   theme: {
     label: "Tema",
     system: "Sistema",

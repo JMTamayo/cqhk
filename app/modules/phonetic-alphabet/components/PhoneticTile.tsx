@@ -52,7 +52,7 @@ export function PhoneticTile({
       type="button"
       onClick={onPlay}
       aria-label={label}
-      className={`${box} cursor-pointer hover:border-accent focus-visible:outline-2 focus-visible:outline-accent`}
+      className={`${box} hover:border-accent ${active ? "" : "hover:bg-bg"} focus-visible:outline-2 focus-visible:outline-accent`}
     >
       {body}
     </button>

@@ -41,6 +41,9 @@ export const en = {
     preferences: "Preferences",
     links: "Links",
   },
+  links: {
+    newTab: "opens in a new tab",
+  },
   theme: {
     label: "Theme",
     system: "System",

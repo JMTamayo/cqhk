@@ -2,6 +2,7 @@ import { House, Languages, SunMoon } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { NavLink } from "react-router";
+import { ExternalLink } from "~/components/ui/ExternalLink";
 import { GithubIcon } from "~/components/ui/icons";
 import { site } from "~/config/site";
 import { UtcWidget } from "~/features/clock/UtcWidget";
@@ -76,11 +77,11 @@ export function SiteSettings() {
         </SettingRow>
       </SettingsGroup>
       <SettingsGroup title={t("sidebar.links")}>
-        <a
+        <ExternalLink
           href={site.repository}
-          aria-label={repository}
+          label={repository}
           title={repository}
-          className={`flex items-center gap-3 px-3 py-2.5 text-muted-strong hover:text-heading ${railCenter}`}
+          className={`flex items-center gap-3 px-3 py-2.5 text-muted-strong hover:bg-bg hover:text-heading ${railCenter}`}
         >
           <GithubIcon size={22} className="flex-none" />
           <span className={`flex min-w-0 flex-col leading-tight ${railHidden}`}>
@@ -89,7 +90,7 @@ export function SiteSettings() {
               {repository.replace("github.com/", "")}
             </span>
           </span>
-        </a>
+        </ExternalLink>
       </SettingsGroup>
     </div>
   );

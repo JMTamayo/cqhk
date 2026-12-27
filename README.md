@@ -59,7 +59,7 @@ scripts/postbuild.mjs         adapts the build output to GitHub Pages
 .github/workflows/            CI on every PR, deploy on merge to main
 ```
 
-Shared styles (buttons, segmented controls) live in `app/components/ui/classes.ts`; reuse them instead of copying classes. Tests sit next to the code they check, as `*.test.ts`.
+Shared styles (buttons, segmented controls) live in `app/components/ui/classes.ts`; reuse them instead of copying classes. Links to other sites use `ExternalLink`, which opens a new tab; links in MDX content get it on their own. Tests sit next to the code they check, as `*.test.ts` or `*.test.tsx`.
 
 ## Adding a module
 

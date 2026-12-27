@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router";
 import { PageHeader } from "~/components/layout/PageHeader";
 import { NotFound } from "~/components/NotFound";
+import { ContentLink } from "~/components/ui/ExternalLink";
 import { UnderConstruction } from "~/components/ui/UnderConstruction";
 import { site } from "~/config/site";
 import { localeOrDefault } from "~/i18n/config";
@@ -9,6 +10,8 @@ import { useLocale } from "~/i18n/locale";
 import { pageMeta } from "~/i18n/meta";
 import { getModule } from "~/modules/content";
 import type { Route } from "./+types/module";
+
+const contentComponents = { a: ContentLink };
 
 export function meta({ params }: Route.MetaArgs) {
   const locale = localeOrDefault(params.lang);
@@ -49,7 +52,7 @@ export default function ModulePage() {
 
       {entry.ready ? (
         <article className="prose prose-cqhk max-w-none">
-          <Content />
+          <Content components={contentComponents} />
         </article>
       ) : (
         <UnderConstruction message={t("construction.module")} />
