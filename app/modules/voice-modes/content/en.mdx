@@ -1,0 +1,137 @@
+import { AnalogLab } from "../components/AnalogLab";
+import { CompareLab } from "../components/CompareLab";
+import { DmrLab, SymbolLab, VocoderLab } from "../components/DigitalLabs";
+import { Block, Part, SectionLinks, Topic, VoiceModes } from "../components/layout";
+import { ModeHero } from "../components/ModeHero";
+import { ToneLab } from "../components/ToneLab";
+import { DialLab, MismatchLab, WidthLab } from "../components/WidthLabs";
+
+export const meta = {
+  title: "Voice modes",
+  summary: "AM, FM and digital: how your voice travels by radio, with animations and sound.",
+};
+
+Your voice does not get far on its own. The radio puts it on a wave that does travel, and the **mode** is the way it is put there: **AM**, **FM** or **digital**. Move the controls and watch what changes in each one.
+
+<VoiceModes>
+<ModeHero />
+<SectionLinks />
+
+<Part id="analog" title="Analog modes" color="orange">
+
+The wave copies the shape of your voice at every moment. There are two ways to copy it: changing the height of the wave, which is AM, or changing how close together the waves are, which is FM.
+
+</Part>
+
+<Topic id="am" title="AM: the height changes" lab={<AnalogLab mode="am" />}>
+
+AM is **amplitude modulation**. When the voice goes up, the wave grows; when it goes down, it shrinks. The spacing between waves is always the same.
+
+To read it, the radio joins the tips of the wave. That line is your voice.
+
+Turn up the noise: lightning or an engine changes the height too, and the radio cannot tell that from the voice. That is why AM crackles.
+
+Aircraft use it, between 118 and 137 MHz, and so do AM stations. On HF, radio amateurs use a trimmed version called SSB.
+
+</Topic>
+
+<Topic id="fm" title="FM: the spacing changes" lab={<AnalogLab mode="fm" />}>
+
+FM is **frequency modulation**. The wave keeps its height, but its crests bunch up when the voice goes up and spread out when it goes down.
+
+The radio measures how close together the crests arrive: here, the ticks at the bottom. It hardly cares about the height, so noise affects it much less.
+
+It is the most common voice mode on VHF and UHF, where the repeaters are.
+
+</Topic>
+
+<Topic id="dial" title="If the frequency changes, how does the radio follow it?" lab={<DialLab />}>
+
+When you tune to 100.0, your radio does not listen to one exact point: it listens to a **strip** around it. The signal moves inside it.
+
+That swing is the voice. With the signal still in the centre there is silence; the further it goes, the louder it sounds.
+
+The neighbouring station moves too, but inside its own strip.
+
+</Topic>
+
+<Topic id="widths" title="Wide and narrow FM" lab={<WidthLab />}>
+
+The difference is how much the signal moves. A music station moves up to 75 kHz to each side. A handheld radio moves 5 kHz on **Wide** and 2.5 kHz on **Narrow**.
+
+Narrow uses half the channel, so more conversations fit. In return, it stands up to noise a little less well.
+
+Mind the name: the Wide on your radio is narrow next to a broadcast station. Zoom in to see it.
+
+</Topic>
+
+<Topic id="mismatch" title="What if the two radios do not match?" lab={<MismatchLab />}>
+
+Wide and Narrow are chosen in each radio's menu, and it is easy to end up with different settings. Try it here.
+
+If everyone hears you quietly, or someone sounds broken even with a good signal, check this setting first.
+
+</Topic>
+
+<Topic id="tones" title="Tones: the key to the speaker" lab={<ToneLab />}>
+
+Many people can talk on one frequency. The tone tells your radio when to open the speaker: it only sounds if the expected one arrives. Repeaters also use it to know whom to repeat.
+
+**CTCSS** is a low tone that travels under your voice all the time. The radio filters it out so you do not hear it.
+
+**DCS** does the same job with a code of 23 ones and zeros that repeats. The code is digital, but the voice is still FM.
+
+No tone makes the conversation private: anyone with the tone turned off on their radio hears it just the same.
+
+</Topic>
+
+<Part id="digital" title="Digital modes" color="accent">
+
+Here the wave no longer copies your voice. The radio turns it into numbers, sends the numbers, and the other radio puts the voice back together from them.
+
+</Part>
+
+<Topic id="bits" title="First, the voice becomes bits" lab={<VocoderLab />}>
+
+The radio cuts your voice into pieces of 20 thousandths of a second. From each one it notes down the essentials, such as pitch and strength, in ones and zeros. That part is called a **vocoder**.
+
+In DMR each piece takes 49 bits, the little squares in the drawing. That is 2,450 per second; a simple uncompressed recording uses about 128,000.
+
+That is why digital voice sounds a bit metallic: the other radio rebuilds it from that summary.
+
+</Topic>
+
+<Topic id="symbols" title="Then, the bits travel as jumps" lab={<SymbolLab />}>
+
+To send the bits, the radio jumps between **four frequencies** that are very close together. Each one is worth two bits: 01, 00, 10 or 11.
+
+The other radio looks at the signal in the middle of each jump and picks the nearest frequency. If noise moved it a little, it still gets it right.
+
+Spare bits travel too, to fix errors. Turn up the noise little by little: the voice stays clean for a good while, and then suddenly breaks up.
+
+</Topic>
+
+<Topic id="dmr" title="DMR: color, slot and talkgroup" lab={<DmrLab />}>
+
+DMR is one of the digital modes radio amateurs use most. It fits two conversations on one frequency: they take turns every 30 thousandths of a second, too fast to notice.
+
+**Color:** a number from 0 to 15 that identifies the repeater. It does the job of the tone.
+
+**Slot:** the turn, 1 or 2.
+
+**Talkgroup:** the group you are talking to, like a chat room. It can be local or worldwide.
+
+To hear someone, all three must match.
+
+</Topic>
+
+<Block
+  id="compare"
+  title="Move away and compare"
+  intro="The same voice in all three modes, at the same distance. AM gets dirtier little by little. FM holds on and then fills with hiss. Digital stays perfect until it disappears."
+>
+<CompareLab />
+</Block>
+</VoiceModes>
+
+The drawings are very slow and out of scale so they can be understood. At 146 MHz, about 146,000 waves go by in a single thousandth of a second. The comparison by distance shows the trend; real range depends on the terrain, the antenna and the power. The sound is a simulation with a melody, not a recording off the air. In digital the melody changes in tone because the vocoder is made for voices, not for music.

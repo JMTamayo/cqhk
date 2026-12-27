@@ -46,6 +46,9 @@
   --color-purple: light-dark(#7522d3, #b78aff);
   --color-purple-soft: light-dark(#e4dcf4, #353454);
   --color-purple-text: light-dark(#7522d3, #b88bff);
+
+  /* Errors and things that do not match. */
+  --color-danger: light-dark(#b3261e, #ff738a);
 }
 
 /*

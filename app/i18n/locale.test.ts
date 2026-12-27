@@ -64,10 +64,10 @@ describe("localeOrDefault", () => {
 
 describe("switchLocaleInPath", () => {
   it.each([
-    ["/es/modules/x", "en", "/en/modules/x"],
+    ["/es/x", "en", "/en/x"],
     ["/es", "en", "/en"],
     ["/", "es", "/es"],
-    ["/modules/x", "en", "/en/modules/x"],
+    ["/x", "en", "/en/x"],
   ] as const)("%s in %s is %s", (path, locale, expected) => {
     expect(switchLocaleInPath(path, locale)).toBe(expected);
   });

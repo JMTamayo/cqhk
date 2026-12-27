@@ -5,7 +5,6 @@ import { NavLink } from "react-router";
 import { ExternalLink } from "~/components/ui/ExternalLink";
 import { GithubIcon } from "~/components/ui/icons";
 import { site } from "~/config/site";
-import { UtcWidget } from "~/features/clock/UtcWidget";
 import { useLocale } from "~/i18n/locale";
 import { moduleAccent } from "~/modules/accent";
 import { getModules } from "~/modules/content";
@@ -40,7 +39,7 @@ export function SiteNav() {
       {modules.map(({ number, slug, icon: ModuleIcon, meta }) => (
         <NavItem
           key={slug}
-          to={`/${locale}/modules/${slug}`}
+          to={`/${locale}/${slug}`}
           title={meta.title}
           badge={
             <span
@@ -55,16 +54,13 @@ export function SiteNav() {
   );
 }
 
-/** UTC clock, theme and language, and the repository link. */
+/** Theme and language, and the repository link. */
 export function SiteSettings() {
   const { t } = useTranslation();
   const repository = site.repository.replace("https://", "");
 
   return (
     <div className="flex flex-col gap-3.5">
-      <SettingsGroup title={t("sidebar.clock")}>
-        <UtcWidget />
-      </SettingsGroup>
       <SettingsGroup title={t("sidebar.preferences")}>
         <SettingRow icon={<SunMoon size={18} />} label={t("theme.label")}>
           <ThemeSwitcher />
@@ -96,7 +92,7 @@ export function SiteSettings() {
   );
 }
 
-/** A titled block of settings: clock, preferences or links. */
+/** A titled block of settings: preferences or links. */
 function SettingsGroup({
   title,
   children,

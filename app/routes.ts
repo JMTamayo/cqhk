@@ -6,6 +6,6 @@ export default [
   index("routes/root-redirect.tsx"),
   route(":lang", "routes/locale-layout.tsx", [
     index("routes/home.tsx"),
-    route("modules/:slug", "routes/module.tsx"),
+    route(":slug", "routes/module.tsx"),
   ]),
 ] satisfies RouteConfig;

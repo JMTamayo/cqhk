@@ -29,7 +29,8 @@ export const en = {
     moduleNumber: "Module {{number}}",
   },
   clock: {
-    utc: "UTC time",
+    title: "UTC date and time",
+    note: "The time radio amateurs around the world use in their logs. Colombia is five hours behind.",
   },
   construction: {
     title: "Under construction",
@@ -37,7 +38,6 @@ export const en = {
     page: "We are preparing more content for this page. Check back soon.",
   },
   sidebar: {
-    clock: "Date and time",
     preferences: "Preferences",
     links: "Links",
   },

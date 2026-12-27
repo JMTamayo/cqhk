@@ -19,7 +19,7 @@ export function meta({ params }: Route.MetaArgs) {
   if (!entry) return [];
   return pageMeta({
     locale,
-    path: `modules/${entry.slug}`,
+    path: entry.slug,
     title: entry.meta.title,
     description: entry.meta.summary,
   });

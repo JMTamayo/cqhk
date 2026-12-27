@@ -7,8 +7,9 @@
 //   2. Writes build/client/index.html: a tiny page that sends /cqhk/ to the
 //      visitor's last chosen language, or else the browser's.
 //   3. Writes build/client/404.html: a static page (no React) that adds the
-//      language to URLs that lack one (/cqhk/modules/x -> /cqhk/es/modules/x)
-//      and otherwise shows "not found" in the URL's language.
+//      language to URLs that lack one (/cqhk/x -> /cqhk/es/x), drops the old
+//      "modules/" segment (/cqhk/es/modules/x -> /cqhk/es/x) and otherwise
+//      shows "not found" in the URL's language.
 //
 // Every real page is prerendered, so React Router's SPA fallback is not used.
 // It is not reused as 404.html because it was rendered for "/" and would fail
@@ -84,7 +85,7 @@ if (!css) {
   process.exit(1);
 }
 
-const redirectOrLocalize = `(function(){var b=${JSON.stringify(basePath)},p=location.pathname;if(p.indexOf(b)!==0)return;var r=p.slice(b.length),m=r.match(/^(${locales.join("|")})(\\/|$)/);if(!m){location.replace(b+${preferredLocaleScript}+"/"+r+location.search+location.hash);return}document.documentElement.lang=m[1];document.addEventListener("DOMContentLoaded",function(){var s=document.querySelectorAll("[data-locale]");for(var i=0;i<s.length;i++)s[i].hidden=s[i].getAttribute("data-locale")!==m[1]})})()`;
+const redirectOrLocalize = `(function(){var b=${JSON.stringify(basePath)},p=location.pathname;if(p.indexOf(b)!==0)return;var r=p.slice(b.length),m=r.match(/^(${locales.join("|")})(\\/|$)/);var n=(m?r:${preferredLocaleScript}+"/"+r).replace(/^([^/]+\\/)modules\\/(?=.)/,"$1");if(n!==r){location.replace(b+n+location.search+location.hash);return}document.documentElement.lang=m[1];document.addEventListener("DOMContentLoaded",function(){var s=document.querySelectorAll("[data-locale]");for(var i=0;i<s.length;i++)s[i].hidden=s[i].getAttribute("data-locale")!==m[1]})})()`;
 
 const messages = locales
   .map(

@@ -36,7 +36,7 @@ Every page exists once per language:
 ```
 /cqhk/                       -> redirects to the last chosen language, else the browser's, else Spanish
 /cqhk/es/                    Spanish home
-/cqhk/en/modules/<slug>/     English module page
+/cqhk/en/<slug>/             English module page
 ```
 
 - **Interface text** (menus, buttons, labels) lives in `app/i18n/locales/es.ts` and `en.ts`. Spanish is the reference: if `en.ts` misses a key, the type check fails.
