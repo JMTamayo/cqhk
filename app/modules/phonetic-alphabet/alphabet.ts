@@ -164,6 +164,8 @@ export function spellText(text: string, locale: Locale): SpelledToken[] {
   const tokens: SpelledToken[] = [];
   const upper = text
     .toUpperCase()
+    // Pasted text may hold Ñ as N plus a tilde: join them first.
+    .normalize("NFC")
     // Park Ñ on a private-use character so stripping accents keeps it.
     .replace(/Ñ/g, "\uE000")
     .normalize("NFD")

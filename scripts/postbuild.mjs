@@ -5,7 +5,7 @@
 // /cqhk/. This script:
 //   1. Moves the prerendered pages from build/client/cqhk/ to the root.
 //   2. Writes build/client/index.html: a tiny page that sends /cqhk/ to the
-//      visitor's last chosen language, or Spanish by default.
+//      visitor's last chosen language, or else the browser's.
 //   3. Writes build/client/404.html: a static page (no React) that adds the
 //      language to URLs that lack one (/cqhk/modules/x -> /cqhk/es/modules/x)
 //      and otherwise shows "not found" in the URL's language.
@@ -14,8 +14,8 @@
 // It is not reused as 404.html because it was rendered for "/" and would fail
 // to hydrate on any other URL.
 //
-// Keep these values in sync with app/i18n/config.ts, app/config/site.ts and
-// the errors.* strings in app/i18n/locales.
+// Languages, texts and styles come from the app itself: Node runs those
+// TypeScript files directly (22.18 or later).
 import {
   cpSync,
   existsSync,
@@ -24,25 +24,19 @@ import {
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
+import { primaryButton } from "../app/components/ui/classes.ts";
+import { site } from "../app/config/site.ts";
+import { themeInitScript } from "../app/features/theme/theme.ts";
+import {
+  defaultLocale,
+  locales,
+  preferredLocaleScript,
+} from "../app/i18n/config.ts";
+import { en } from "../app/i18n/locales/en.ts";
+import { es } from "../app/i18n/locales/es.ts";
 
-const basePath = "/cqhk/";
-const origin = "https://jmtamayo.github.io";
-const locales = ["es", "en"];
-const defaultLocale = "es";
-const storageKey = "cqhk.locale";
-const notFound = {
-  es: {
-    title: "404 · Sin señal",
-    detail:
-      "No encontramos esta página. Revisa la dirección o vuelve al inicio.",
-    home: "Inicio",
-  },
-  en: {
-    title: "404 · No signal",
-    detail: "We couldn't find this page. Check the address or go back home.",
-    home: "Home",
-  },
-};
+const { basePath, origin } = site;
+const messagesByLocale = { es, en };
 
 const clientDir = "build/client";
 const prerenderedDir = join(clientDir, basePath);
@@ -55,9 +49,6 @@ if (!existsSync(prerenderedDir)) {
 // 1. Prerendered pages to the root. The SPA fallback (index.html) is replaced.
 cpSync(prerenderedDir, clientDir, { recursive: true });
 rmSync(prerenderedDir, { recursive: true });
-
-// The stored language, or the default, in variable `l`.
-const preferredLocale = `var l;try{l=localStorage.getItem(${JSON.stringify(storageKey)})}catch(e){}if(${JSON.stringify(locales)}.indexOf(l)<0)l=${JSON.stringify(defaultLocale)};`;
 
 // 2. Root redirect page.
 const alternates = [
@@ -76,7 +67,7 @@ writeFileSync(
 <meta charset="utf-8">
 <title>CQHK</title>
 ${alternates}
-<script>(function(){${preferredLocale}location.replace(${JSON.stringify(basePath)}+l+"/")})()</script>
+<script>(function(){location.replace(${JSON.stringify(basePath)}+${preferredLocaleScript}+"/")})()</script>
 <noscript><meta http-equiv="refresh" content="0; url=${basePath}${defaultLocale}/"></noscript>
 </head>
 <body><a href="${basePath}${defaultLocale}/">CQHK</a></body>
@@ -93,18 +84,14 @@ if (!css) {
   process.exit(1);
 }
 
-const redirectOrLocalize = `(function(){var b=${JSON.stringify(basePath)},p=location.pathname;if(p.indexOf(b)!==0)return;var r=p.slice(b.length),m=r.match(/^(${locales.join("|")})(\\/|$)/);if(!m){${preferredLocale}location.replace(b+l+"/"+r+location.search+location.hash);return}document.documentElement.lang=m[1];document.addEventListener("DOMContentLoaded",function(){var s=document.querySelectorAll("[data-locale]");for(var i=0;i<s.length;i++)s[i].hidden=s[i].getAttribute("data-locale")!==m[1]})})()`;
-
-// Same as themeInitScript in app/features/theme/theme.ts: honors a stored
-// light/dark choice before first paint.
-const themeInit = `try{var t=localStorage.getItem("cqhk.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}`;
+const redirectOrLocalize = `(function(){var b=${JSON.stringify(basePath)},p=location.pathname;if(p.indexOf(b)!==0)return;var r=p.slice(b.length),m=r.match(/^(${locales.join("|")})(\\/|$)/);if(!m){location.replace(b+${preferredLocaleScript}+"/"+r+location.search+location.hash);return}document.documentElement.lang=m[1];document.addEventListener("DOMContentLoaded",function(){var s=document.querySelectorAll("[data-locale]");for(var i=0;i<s.length;i++)s[i].hidden=s[i].getAttribute("data-locale")!==m[1]})})()`;
 
 const messages = locales
   .map(
     (l) => `<div data-locale="${l}"${l === defaultLocale ? "" : " hidden"}>
-<h1 class="text-3xl font-bold tracking-tight text-heading">${notFound[l].title}</h1>
-<p class="mt-2 text-muted">${notFound[l].detail}</p>
-<a class="mt-6 inline-flex h-11 items-center bg-accent px-5 text-sm font-bold text-on-accent hover:brightness-110" href="${basePath}${l}/">${notFound[l].home}</a>
+<h1 class="text-3xl font-bold tracking-tight text-heading">${messagesByLocale[l].errors.notFoundTitle}</h1>
+<p class="mt-2 text-muted">${messagesByLocale[l].errors.notFoundDetail}</p>
+<a class="mt-6 ${primaryButton}" href="${basePath}${l}/">${messagesByLocale[l].nav.home}</a>
 </div>`,
   )
   .join("\n");
@@ -121,7 +108,7 @@ writeFileSync(
 <link rel="icon" href="${basePath}favicon.ico">
 <link rel="stylesheet" href="${basePath}assets/${css}">
 <meta name="color-scheme" content="light dark">
-<script>${themeInit}</script>
+<script>${themeInitScript}</script>
 <script>${redirectOrLocalize}</script>
 </head>
 <body>

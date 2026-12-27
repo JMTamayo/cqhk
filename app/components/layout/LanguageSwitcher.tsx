@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router";
-import { segmentedGroup, segmentedItem } from "~/components/ui/Segmented";
+import { segmentedGroup, segmentedItem } from "~/components/ui/classes";
 import { localeNames, locales } from "~/i18n/config";
 import { storeLocale, switchLocaleInPath, useLocale } from "~/i18n/locale";
 

@@ -1,14 +1,14 @@
 import { useTranslation } from "react-i18next";
 import { useLocale } from "~/i18n/locale";
-import { phoneticNumbers } from "./alphabet";
+import { phoneticNumbers } from "../alphabet";
+import type { Speech } from "../useSpeech";
 import { PhoneticTile } from "./PhoneticTile";
-import type { Speech } from "./useSpeech";
 
 type Props = { used: Set<string>; speech: Speech };
 
 /** Digits in the page language, with the ITU pronunciation underneath. */
 export function NumberGrid({ used, speech }: Props) {
-  const { t } = useTranslation();
+  const { t } = useTranslation("phonetic-alphabet");
   const locale = useLocale();
 
   return (
@@ -18,11 +18,9 @@ export function NumberGrid({ used, speech }: Props) {
           id="numbers-title"
           className="text-[22px] font-extrabold text-heading sm:text-[26px]"
         >
-          {t("phoneticAlphabet.numbersTitle")}
+          {t("numbersTitle")}
         </h2>
-        <p className="text-sm leading-relaxed text-muted">
-          {t("phoneticAlphabet.numbersHint")}
-        </p>
+        <p className="text-sm leading-relaxed text-muted">{t("numbersHint")}</p>
       </div>
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-2 sm:grid-cols-[repeat(auto-fill,minmax(8rem,1fr))]">
         {phoneticNumbers.map(({ digit, word, itu }) => {
@@ -33,8 +31,8 @@ export function NumberGrid({ used, speech }: Props) {
               <PhoneticTile
                 symbol={digit}
                 word={word[locale]}
-                detail={`${t("phoneticAlphabet.itu")} · ${itu}`}
-                label={`${digit}, ${word[locale]}${marked ? `, ${t("phoneticAlphabet.inYourText")}` : ""}`}
+                detail={`${t("itu")} · ${itu}`}
+                label={`${digit}, ${word[locale]}${marked ? `, ${t("inYourText")}` : ""}`}
                 symbolClass="text-heading"
                 marked={marked}
                 active={speech.current === id}

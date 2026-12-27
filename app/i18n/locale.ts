@@ -3,13 +3,13 @@ import {
   defaultLocale,
   isLocale,
   type Locale,
+  localeOrDefault,
   localeStorageKey,
 } from "./config";
 
 /** Locale from the URL (/:lang/...), or the default when missing or invalid. */
 export function useLocale(): Locale {
-  const { lang } = useParams();
-  return isLocale(lang) ? lang : defaultLocale;
+  return localeOrDefault(useParams().lang);
 }
 
 /** The visitor's last explicit language choice, if any. */
@@ -20,6 +20,24 @@ export function readStoredLocale(): Locale | undefined {
   } catch {
     return undefined; // Storage can be blocked (private mode, policies).
   }
+}
+
+/**
+ * The first browser language the site speaks, such as "en" for "en-US", or
+ * Spanish when there is none. Only for the browser: prerendered pages take
+ * their language from the URL.
+ */
+export function systemLocale(): Locale {
+  for (const language of navigator.languages ?? []) {
+    const base = language.split("-")[0].toLowerCase();
+    if (isLocale(base)) return base;
+  }
+  return defaultLocale;
+}
+
+/** Where "/" leads: the last language chosen, else the browser's. */
+export function preferredLocale(): Locale {
+  return readStoredLocale() ?? systemLocale();
 }
 
 export function storeLocale(locale: Locale): void {

@@ -1,6 +1,6 @@
 import type { Config } from "@react-router/dev/config";
-import { moduleCatalog } from "./app/features/modules/catalog";
 import { locales } from "./app/i18n/config";
+import { siteModules } from "./app/modules/registry";
 
 export default {
   // GitHub Pages only serves static files: there is no server.
@@ -13,6 +13,6 @@ export default {
   prerender: () =>
     locales.flatMap((locale) => [
       `/${locale}`,
-      ...moduleCatalog.map(({ slug }) => `/${locale}/modules/${slug}`),
+      ...siteModules.map(({ slug }) => `/${locale}/modules/${slug}`),
     ]),
 } satisfies Config;

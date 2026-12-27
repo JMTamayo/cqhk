@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
 import { useLocale } from "~/i18n/locale";
-import { onAirPhrase, spellText } from "./alphabet";
+import { onAirPhrase, spellText } from "../alphabet";
+import { useSpeech } from "../useSpeech";
 import { LetterGrid } from "./LetterGrid";
 import { NumberGrid } from "./NumberGrid";
 import { Speller } from "./Speller";
-import { useSpeech } from "./useSpeech";
 
 /**
  * The interactive part of the module: the speller, then the letters and the

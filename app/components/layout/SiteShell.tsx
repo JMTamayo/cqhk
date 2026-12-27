@@ -1,22 +1,10 @@
 import type { ReactNode } from "react";
-import { I18nextProvider, useTranslation } from "react-i18next";
-import type { Locale } from "~/i18n/config";
-import { getI18n } from "~/i18n/i18n";
+import { useTranslation } from "react-i18next";
 import { MobileNav } from "./MobileNav";
 import { Sidebar } from "./Sidebar";
 
-type Props = { locale: Locale; children: ReactNode };
-
-/** Translations for `locale` plus the page frame: sidebar and content. */
-export function SiteShell({ locale, children }: Props) {
-  return (
-    <I18nextProvider i18n={getI18n(locale)}>
-      <Frame>{children}</Frame>
-    </I18nextProvider>
-  );
-}
-
-function Frame({ children }: { children: ReactNode }) {
+/** The page frame: navigation and content. */
+export function SiteShell({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
 
   return (
@@ -29,7 +17,7 @@ function Frame({ children }: { children: ReactNode }) {
       </a>
       <MobileNav />
       <Sidebar />
-      <div
+      <main
         id="content"
         className="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-8 md:px-12 md:py-10 2xl:px-16 2xl:py-12"
       >
@@ -37,7 +25,7 @@ function Frame({ children }: { children: ReactNode }) {
         <div className="mx-auto flex max-w-[1600px] flex-col gap-7 2xl:gap-10">
           {children}
         </div>
-      </div>
+      </main>
     </div>
   );
 }

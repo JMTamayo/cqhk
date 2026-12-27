@@ -3,16 +3,15 @@ import { PageHeader } from "~/components/layout/PageHeader";
 import { UnderConstruction } from "~/components/ui/UnderConstruction";
 import { site } from "~/config/site";
 import { Hero } from "~/features/home/Hero";
-import { defaultLocale, isLocale } from "~/i18n/config";
-import { getI18n } from "~/i18n/i18n";
+import { localeOrDefault } from "~/i18n/config";
+import { i18nFor } from "~/i18n/i18n";
 import { pageMeta } from "~/i18n/meta";
 import type { Route } from "./+types/home";
 
 export function meta({ params }: Route.MetaArgs) {
-  const locale = isLocale(params.lang) ? params.lang : defaultLocale;
-  const { t } = getI18n(locale);
+  const { t } = i18nFor(params.lang);
   return pageMeta({
-    locale,
+    locale: localeOrDefault(params.lang),
     path: "",
     description: t("site.description"),
   });

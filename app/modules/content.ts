@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import type { Locale } from "~/i18n/config";
-import { type ModuleSlug, moduleCatalog } from "./catalog";
+import type { AnyModule } from "./module";
+import { siteModules } from "./registry";
 
 /** Metadata each module MDX file exports as `export const meta = {...}`. */
 export type ModuleMeta = {
@@ -13,32 +14,37 @@ type MdxModule = {
   meta: ModuleMeta;
 };
 
-export type ModuleEntry = {
+export type ModuleEntry = Pick<AnyModule, "slug" | "icon" | "ready"> & {
+  /** Position in the registry, starting at 1. */
   number: number;
-  slug: ModuleSlug;
-  /** False while the module is being written: its page shows a notice. */
-  ready: boolean;
   meta: ModuleMeta;
   Content: ComponentType;
 };
 
 // Eager so module content is in the prerendered HTML, not loaded later.
-const files = import.meta.glob<MdxModule>("../../content/modules/*/*.mdx", {
+const files = import.meta.glob<MdxModule>("./*/content/*.mdx", {
   eager: true,
 });
 
 function load(slug: string, locale: Locale): MdxModule {
-  const file = files[`../../content/modules/${slug}/${locale}.mdx`];
+  const file = files[`./${slug}/content/${locale}.mdx`];
   if (!file) {
-    throw new Error(`Missing content: content/modules/${slug}/${locale}.mdx`);
+    throw new Error(`Missing content: modules/${slug}/content/${locale}.mdx`);
   }
   return file;
 }
 
 export function getModules(locale: Locale): ModuleEntry[] {
-  return moduleCatalog.map(({ number, slug, ready }) => {
+  return siteModules.map(({ slug, icon, ready }, index) => {
     const file = load(slug, locale);
-    return { number, slug, ready, meta: file.meta, Content: file.default };
+    return {
+      slug,
+      icon,
+      ready,
+      number: index + 1,
+      meta: file.meta,
+      Content: file.default,
+    };
   });
 }
 

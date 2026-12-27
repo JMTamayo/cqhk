@@ -4,14 +4,14 @@ import { PageHeader } from "~/components/layout/PageHeader";
 import { NotFound } from "~/components/NotFound";
 import { UnderConstruction } from "~/components/ui/UnderConstruction";
 import { site } from "~/config/site";
-import { getModule } from "~/features/modules/content";
-import { defaultLocale, isLocale } from "~/i18n/config";
+import { localeOrDefault } from "~/i18n/config";
 import { useLocale } from "~/i18n/locale";
 import { pageMeta } from "~/i18n/meta";
+import { getModule } from "~/modules/content";
 import type { Route } from "./+types/module";
 
 export function meta({ params }: Route.MetaArgs) {
-  const locale = isLocale(params.lang) ? params.lang : defaultLocale;
+  const locale = localeOrDefault(params.lang);
   const entry = getModule(locale, params.slug);
   if (!entry) return [];
   return pageMeta({
