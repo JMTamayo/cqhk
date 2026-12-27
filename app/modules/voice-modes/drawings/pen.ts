@@ -6,6 +6,7 @@ export type Palette = {
   panelMuted: string;
   faint: string;
   surface: string;
+  panel: string;
   am: string;
   fm: string;
   digital: string;
@@ -17,6 +18,7 @@ const tokens = {
   muted: "--color-muted",
   panelMuted: "--color-on-panel-soft",
   surface: "--color-surface",
+  panel: "--color-panel",
   am: "--color-orange",
   fm: "--color-purple",
   digital: "--color-accent",
@@ -38,6 +40,7 @@ export function readPalette(probe: HTMLElement): Palette {
     faint: muted.replace(/^rgb\((.*)\)$/, "rgba($1, 0.4)"),
     panelMuted: color(tokens.panelMuted),
     surface: color(tokens.surface),
+    panel: color(tokens.panel),
     am: color(tokens.am),
     fm: color(tokens.fm),
     digital: color(tokens.digital),
@@ -163,6 +166,24 @@ export class Pen {
     c.beginPath();
     c.arc(x, y, radius, 0, 2 * Math.PI);
     c.fill();
+  }
+
+  ring(
+    x: number,
+    y: number,
+    radius: number,
+    color: string,
+    { width = 1, alpha = 1 } = {},
+  ) {
+    const c = this.context;
+    c.save();
+    c.globalAlpha = alpha;
+    c.strokeStyle = color;
+    c.lineWidth = width;
+    c.beginPath();
+    c.arc(x, y, radius, 0, 2 * Math.PI);
+    c.stroke();
+    c.restore();
   }
 
   text(

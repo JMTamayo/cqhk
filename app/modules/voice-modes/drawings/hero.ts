@@ -7,6 +7,7 @@ import {
   type Wave,
   wavePhase,
 } from "../signal";
+import { drawHandheld, handheld } from "./handheld";
 import type { Pen } from "./pen";
 
 type Labels = { voice: string; air: string; output: string };
@@ -16,9 +17,10 @@ export function drawHero(pen: Pen, time: number, mode: Mode, labels: Labels) {
   const { width, height, colors } = pen;
   const color = colors[mode];
   const wide = width > 620;
-  const radio = wide ? { w: 58, h: 104 } : { w: 40, h: 74 };
+  const scale = wide ? 1 : 0.7;
+  const radio = { w: handheld.width * scale, h: handheld.height * scale };
   const middle = height / 2 + 12;
-  const left = wide ? width * 0.25 : radio.w / 2 + 2;
+  const left = wide ? width * 0.25 : radio.w / 2 + handheld.button * scale + 2;
   const right = width - left;
   const start = left + radio.w / 2 + 14;
   const end = right - radio.w / 2 - 14;
@@ -28,41 +30,28 @@ export function drawHero(pen: Pen, time: number, mode: Mode, labels: Labels) {
   const rate = voiceRate(90);
   const delay = rate * (end - start) * units;
 
-  const drawRadio = (centre: number, from: number, sending: boolean) => {
-    const x = centre - radio.w / 2;
-    const y = middle - radio.h / 2;
-    const screen = radio.h * 0.3;
-    pen.outline(x, y, radio.w, radio.h, colors.ink, { width: 2 });
-    pen.line(x + 10, y, x + 10, y - 30, colors.ink, { width: 3 });
-    if (sending) pen.dot(x + 10, y - 34, 4, color);
-    pen.outline(
-      x + 8,
-      y + 12,
-      radio.w - 16,
-      screen,
-      sending ? color : colors.ink,
-      { width: 1.5 },
-    );
-    const bar = (radio.w - 24) / 5;
-    for (let i = 0; i < 5; i++) {
-      const level = 0.18 + 0.82 * Math.abs(voice(from - i * 0.5));
-      const tall = level * (screen - 8);
-      const foot = y + 8 + screen;
-      pen.fill(x + 12 + i * bar, foot - tall, bar - 2, tall, color, 0.95);
-    }
-    for (let i = 0; i < 3; i++) {
-      const row = y + radio.h * 0.62 + i * 9;
-      pen.line(x + 14, row, x + radio.w - 14, row, colors.panelMuted, {
-        width: 1.5,
-      });
-    }
-  };
-  drawRadio(left, phase, true);
-  drawRadio(right, phase - delay, false);
+  const drawRadio = (centre: number, from: number, side: "left" | "right") =>
+    drawHandheld(pen, {
+      x: centre,
+      bottom: middle + radio.h / 2,
+      scale,
+      side,
+      color,
+      back: colors.panel,
+      level: (bar) => 0.18 + 0.82 * Math.abs(voice(from - bar * 0.5)),
+    });
+  const tip = drawRadio(left, phase, "left");
+  drawRadio(right, phase - delay, "right");
+  // The one that transmits sends rings from its antenna, as on the home page.
+  const ring = (time / 1.4) % 1;
+  pen.ring(tip.x, tip.y, (6 + 14 * ring) * scale, color, {
+    width: 2.5 * scale,
+    alpha: 1 - ring,
+  });
 
   if (wide) {
-    const stop = left - radio.w / 2 - 12;
-    const resume = right + radio.w / 2 + 12;
+    const stop = left - radio.w / 2 - 18;
+    const resume = right + radio.w / 2 + 18;
     pen.curve(
       (x) => middle - 30 * voice(phase + rate * (stop - x) * units),
       colors.ink,

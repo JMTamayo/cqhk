@@ -9,6 +9,7 @@ import {
   voicePhase,
   voiceRate,
 } from "../signal";
+import { drawHandheld } from "./handheld";
 import { type Pen, unitsPerPixel } from "./pen";
 
 /** Your radio moving away from the one that transmits. */
@@ -24,6 +25,17 @@ export function drawRange(
   const receiver = sender + 30 + ((width - 100) * distance) / 100;
   pen.line(0, ground, width, ground, colors.faint, { width: 1.5 });
 
+  const drawRadio = (x: number, side: "left" | "right") =>
+    drawHandheld(pen, {
+      x,
+      bottom: ground,
+      scale: 0.4,
+      side,
+      color: colors.digital,
+      back: colors.surface,
+    });
+  // The waves leave from the antenna and pass behind your radio.
+  const tip = drawRadio(sender, "left");
   const rings = 9;
   const shift = (position(time) / 60) % 1;
   for (let i = 0; i < rings; i++) {
@@ -33,18 +45,11 @@ export function drawRange(
     context.strokeStyle = colors.digital;
     context.lineWidth = 2;
     context.beginPath();
-    context.arc(sender, ground - 46, radius, -0.42, 0.28);
+    context.arc(tip.x, tip.y, radius, -0.42, 0.28);
     context.stroke();
     context.restore();
   }
-  for (const x of [sender, receiver]) {
-    pen.fill(x - 11, ground - 40, 22, 40, colors.surface);
-    pen.outline(x - 11, ground - 40, 22, 40, colors.ink, { width: 2 });
-    pen.line(x - 5, ground - 40, x - 5, ground - 58, colors.ink, {
-      width: 2.5,
-    });
-    pen.fill(x - 6, ground - 34, 12, 9, colors.digital, 0.9);
-  }
+  drawRadio(receiver, "right");
   pen.text(labels.sender, 0, ground + 13, colors.muted, { align: "left" });
   if (receiver > 150) {
     const x = Math.min(width, receiver + 32);
