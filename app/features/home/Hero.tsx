@@ -10,7 +10,7 @@ const p2 =
 
 /**
  * Home hero: a short QSO on loop. HK4ABC calls CQ (orange), the repeater
- * relays it, HK3XYZ answers (sky) and the reply travels back, while the log
+ * relays it, HK3XYZ answers (blue) and the reply travels back, while the log
  * types out what each station says. The `qso-*` animations live in hero.css,
  * share one 12 s timeline and stop for visitors who prefer reduced motion.
  */
@@ -20,7 +20,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="flex flex-wrap items-center gap-x-10 gap-y-7 overflow-hidden bg-primary px-[clamp(1.5rem,3.6vw,5rem)] py-[clamp(2rem,3.4vw,4.5rem)] text-on-primary"
+      className="flex flex-wrap items-center gap-x-10 gap-y-7 overflow-hidden border border-border bg-panel px-[clamp(1.5rem,3.6vw,5rem)] py-[clamp(2rem,3.4vw,4.5rem)] text-heading"
     >
       <div className="min-w-0 flex-[1_1_360px]">
         <h2
@@ -30,21 +30,21 @@ export function Hero() {
           {t("home.titleLead")}
           <br />
           {t("home.titleIn")}{" "}
-          <span className="text-accent-on-primary">{t("home.place")}</span>
+          <span className="text-orange">{t("home.place")}</span>
         </h2>
-        <div className="mt-6 flex min-h-[52px] flex-col gap-2 border border-on-primary/20 px-4 py-3.5 font-mono text-[clamp(0.875rem,0.95vw,1.125rem)] leading-normal">
+        <div className="mt-6 flex min-h-[52px] flex-col gap-2 border border-heading/20 px-4 py-3.5 font-mono text-[clamp(0.875rem,0.95vw,1.125rem)] leading-normal">
           <LogLine
             className="qso-l1"
             typeClass="qso-t1"
             station="HK4ABC"
-            stationClass="text-accent-on-primary"
+            stationClass="text-orange-text"
             text={t("home.call")}
           />
           <LogLine
             className="qso-l2"
             typeClass="qso-t2"
             station="HK3XYZ"
-            stationClass="text-sky-on-primary"
+            stationClass="text-accent-text"
             text={t("home.answer")}
           />
         </div>
@@ -91,29 +91,29 @@ function QsoScene() {
     >
       <g fill="none" strokeLinecap="round" strokeLinejoin="round">
         <path
-          className="stroke-on-primary-soft"
+          className="stroke-on-panel-soft"
           d={p1}
           strokeDasharray="3 6"
           opacity=".35"
           strokeWidth={2}
         />
         <path
-          className="stroke-on-primary-soft"
+          className="stroke-on-panel-soft"
           d={p2}
           strokeDasharray="3 6"
           opacity=".35"
           strokeWidth={2}
         />
-        <path className="stroke-on-primary" d="M44 140 V96" strokeWidth={3.5} />
+        <path className="stroke-heading" d="M44 140 V96" strokeWidth={3.5} />
         <circle
-          className="stroke-on-primary fill-on-primary"
+          className="stroke-heading fill-heading"
           cx={44}
           cy={94}
           r={3.5}
           strokeWidth={2}
         />
         <rect
-          className="stroke-on-primary"
+          className="stroke-heading"
           x={30}
           y={140}
           width={70}
@@ -122,7 +122,7 @@ function QsoScene() {
           strokeWidth={3.5}
         />
         <rect
-          className="stroke-on-primary"
+          className="stroke-heading"
           x={25}
           y={166}
           width={5}
@@ -131,7 +131,7 @@ function QsoScene() {
           strokeWidth={2}
         />
         <rect
-          className="stroke-on-primary"
+          className="stroke-heading"
           x={40}
           y={152}
           width={50}
@@ -140,7 +140,7 @@ function QsoScene() {
           strokeWidth={2.5}
         />
         <rect
-          className="qso-glow qso-sa fill-accent-on-primary"
+          className="qso-glow qso-sa fill-orange"
           x={41.5}
           y={153.5}
           width={47}
@@ -148,7 +148,7 @@ function QsoScene() {
           rx={2}
         />
         <rect
-          className="qso-glow qso-sa2 fill-sky-on-primary"
+          className="qso-glow qso-sa2 fill-accent"
           x={41.5}
           y={153.5}
           width={47}
@@ -157,7 +157,7 @@ function QsoScene() {
         />
         <g className="qso-vu qso-va">
           <rect
-            className="qso-bar fill-primary"
+            className="qso-bar fill-panel"
             x={47}
             y={158}
             width={4}
@@ -165,7 +165,7 @@ function QsoScene() {
             rx={1}
           />
           <rect
-            className="qso-bar fill-primary"
+            className="qso-bar fill-panel"
             x={55}
             y={158}
             width={4}
@@ -173,7 +173,7 @@ function QsoScene() {
             rx={1}
           />
           <rect
-            className="qso-bar fill-primary"
+            className="qso-bar fill-panel"
             x={63}
             y={158}
             width={4}
@@ -181,7 +181,7 @@ function QsoScene() {
             rx={1}
           />
           <rect
-            className="qso-bar fill-primary"
+            className="qso-bar fill-panel"
             x={71}
             y={158}
             width={4}
@@ -189,7 +189,7 @@ function QsoScene() {
             rx={1}
           />
           <rect
-            className="qso-bar fill-primary"
+            className="qso-bar fill-panel"
             x={79}
             y={158}
             width={4}
@@ -197,22 +197,18 @@ function QsoScene() {
             rx={1}
           />
         </g>
-        <path className="stroke-on-primary" d="M46 204 H84" strokeWidth={3} />
-        <path className="stroke-on-primary" d="M46 218 H84" strokeWidth={3} />
-        <path
-          className="stroke-on-primary"
-          d="M596 140 V96"
-          strokeWidth={3.5}
-        />
+        <path className="stroke-heading" d="M46 204 H84" strokeWidth={3} />
+        <path className="stroke-heading" d="M46 218 H84" strokeWidth={3} />
+        <path className="stroke-heading" d="M596 140 V96" strokeWidth={3.5} />
         <circle
-          className="stroke-on-primary fill-on-primary"
+          className="stroke-heading fill-heading"
           cx={596}
           cy={94}
           r={3.5}
           strokeWidth={2}
         />
         <rect
-          className="stroke-on-primary"
+          className="stroke-heading"
           x={540}
           y={140}
           width={70}
@@ -221,7 +217,7 @@ function QsoScene() {
           strokeWidth={3.5}
         />
         <rect
-          className="stroke-on-primary"
+          className="stroke-heading"
           x={610}
           y={166}
           width={5}
@@ -230,7 +226,7 @@ function QsoScene() {
           strokeWidth={2}
         />
         <rect
-          className="stroke-on-primary"
+          className="stroke-heading"
           x={550}
           y={152}
           width={50}
@@ -239,7 +235,7 @@ function QsoScene() {
           strokeWidth={2.5}
         />
         <rect
-          className="qso-glow qso-sb fill-sky-on-primary"
+          className="qso-glow qso-sb fill-accent"
           x={551.5}
           y={153.5}
           width={47}
@@ -247,7 +243,7 @@ function QsoScene() {
           rx={2}
         />
         <rect
-          className="qso-glow qso-sb2 fill-accent-on-primary"
+          className="qso-glow qso-sb2 fill-orange"
           x={551.5}
           y={153.5}
           width={47}
@@ -256,7 +252,7 @@ function QsoScene() {
         />
         <g className="qso-vu qso-vb">
           <rect
-            className="qso-bar fill-primary"
+            className="qso-bar fill-panel"
             x={557}
             y={158}
             width={4}
@@ -264,7 +260,7 @@ function QsoScene() {
             rx={1}
           />
           <rect
-            className="qso-bar fill-primary"
+            className="qso-bar fill-panel"
             x={565}
             y={158}
             width={4}
@@ -272,7 +268,7 @@ function QsoScene() {
             rx={1}
           />
           <rect
-            className="qso-bar fill-primary"
+            className="qso-bar fill-panel"
             x={573}
             y={158}
             width={4}
@@ -280,7 +276,7 @@ function QsoScene() {
             rx={1}
           />
           <rect
-            className="qso-bar fill-primary"
+            className="qso-bar fill-panel"
             x={581}
             y={158}
             width={4}
@@ -288,7 +284,7 @@ function QsoScene() {
             rx={1}
           />
           <rect
-            className="qso-bar fill-primary"
+            className="qso-bar fill-panel"
             x={589}
             y={158}
             width={4}
@@ -296,111 +292,99 @@ function QsoScene() {
             rx={1}
           />
         </g>
-        <path className="stroke-on-primary" d="M556 204 H594" strokeWidth={3} />
-        <path className="stroke-on-primary" d="M556 218 H594" strokeWidth={3} />
+        <path className="stroke-heading" d="M556 204 H594" strokeWidth={3} />
+        <path className="stroke-heading" d="M556 218 H594" strokeWidth={3} />
         <path
-          className="stroke-on-primary"
+          className="stroke-heading"
           d="M282 246 L320 76 L358 246"
           strokeWidth={3.5}
         />
+        <path className="stroke-heading" d="M300 160 H340" strokeWidth={2.5} />
+        <path className="stroke-heading" d="M292 194 H348" strokeWidth={2.5} />
+        <path className="stroke-heading" d="M286 222 H354" strokeWidth={2.5} />
         <path
-          className="stroke-on-primary"
-          d="M300 160 H340"
-          strokeWidth={2.5}
-        />
-        <path
-          className="stroke-on-primary"
-          d="M292 194 H348"
-          strokeWidth={2.5}
-        />
-        <path
-          className="stroke-on-primary"
-          d="M286 222 H354"
-          strokeWidth={2.5}
-        />
-        <path
-          className="stroke-on-primary"
+          className="stroke-heading"
           d="M300 160 L348 194"
           strokeWidth={2.5}
         />
         <path
-          className="stroke-on-primary"
+          className="stroke-heading"
           d="M340 160 L292 194"
           strokeWidth={2.5}
         />
-        <path className="stroke-on-primary" d="M320 76 V70" strokeWidth={3.5} />
+        <path className="stroke-heading" d="M320 76 V70" strokeWidth={3.5} />
         <circle
-          className="stroke-on-primary"
+          className="stroke-heading"
           cx={320}
           cy={62}
           r={8}
           strokeWidth={3.5}
         />
         <circle
-          className="qso-ring qso-ea stroke-accent-on-primary"
+          className="qso-ring qso-ea stroke-orange"
           cx={44}
           cy={94}
           r={18}
           strokeWidth={2.5}
         />
         <circle
-          className="qso-ring qso-ra stroke-sky-on-primary"
+          className="qso-ring qso-ra stroke-accent"
           cx={44}
           cy={94}
           r={18}
           strokeWidth={2.5}
         />
         <circle
-          className="qso-ring qso-ta stroke-accent-on-primary"
+          className="qso-ring qso-ta stroke-orange"
           cx={320}
           cy={62}
           r={22}
           strokeWidth={2.5}
         />
         <circle
-          className="qso-ring qso-tb stroke-sky-on-primary"
+          className="qso-ring qso-tb stroke-accent"
           cx={320}
           cy={62}
           r={22}
           strokeWidth={2.5}
         />
         <circle
-          className="qso-ring qso-rb stroke-accent-on-primary"
+          className="qso-ring qso-rb stroke-orange"
           cx={596}
           cy={94}
           r={18}
           strokeWidth={2.5}
         />
         <circle
-          className="qso-ring qso-eb stroke-sky-on-primary"
+          className="qso-ring qso-eb stroke-accent"
           cx={596}
           cy={94}
           r={18}
           strokeWidth={2.5}
         />
         <path
-          className="qso-pulse qso-a1 stroke-accent-on-primary"
+          className="qso-pulse qso-a1 stroke-orange"
           d={p1}
           pathLength={100}
           strokeDasharray="22 200"
           strokeWidth={4.5}
         />
         <path
-          className="qso-pulse qso-a2 stroke-accent-on-primary"
+          className="qso-pulse qso-a2 stroke-orange"
           d={p2}
           pathLength={100}
           strokeDasharray="22 200"
           strokeWidth={4.5}
         />
         <path
-          className="qso-pulse qso-b2 stroke-sky-on-primary"
+          className="qso-pulse qso-b2 stroke-accent"
           d={p2}
           pathLength={100}
           strokeDasharray="22 200"
           strokeWidth={4.5}
         />
         <path
-          className="qso-pulse qso-b1 stroke-sky-on-primary"
+          className="qso-pulse qso-b1 stroke-accent"
           d={p1}
           pathLength={100}
           strokeDasharray="22 200"

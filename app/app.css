@@ -25,12 +25,16 @@
   --color-border: light-dark(#d2d9e3, #11161f);
   --color-border-strong: light-dark(#b7bec9, #2e333d);
 
-  /* Highlighted blocks, such as the home page hero. */
+  /* Home page panels: light or dark with the theme, a step above surface. */
+  --color-panel: light-dark(#f3f5f8, #253043);
+  --color-on-panel-soft: light-dark(#596983, #869ab8);
+
+  /* Blocks that stay dark in both themes, such as the speller. */
   --color-primary: light-dark(#1c2433, #253043);
   --color-on-primary: #e0e5ed;
   --color-on-primary-soft: light-dark(#a5abb5, #869ab8);
   --color-accent-on-primary: #ff955c;
-  /* Second signal colour on the dark hero (the answering station). */
+  /* Second signal colour on dark blocks. */
   --color-sky-on-primary: #69c3ff;
 
   /* Main accent: buttons, active navigation, highlighted letters. */

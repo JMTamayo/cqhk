@@ -35,10 +35,28 @@ export function formatTime(
   }).format(date);
 }
 
-/** ISO date in UTC, e.g. "2026-12-10": the form used in radio logs. */
-export function formatUtcIsoDate(date: Date): string {
-  return date.toISOString().slice(0, 10);
+/**
+ * ISO date, e.g. "2026-12-10": the form used in radio logs. `timeZone`
+ * undefined = the device's zone.
+ */
+export function formatIsoDate(date: Date, timeZone?: string): string {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    timeZone,
+  }).formatToParts(date);
+  return (["year", "month", "day"] as const)
+    .map((type) => parts.find((part) => part.type === type)?.value)
+    .join("-");
 }
 
-/** Shown before the first tick, with the same width as a real time. */
+/** How much of the day has gone by at "HH:MM:SS", from 0 to 1. */
+export function dayFraction(time: string): number {
+  const [hours, minutes, seconds] = time.split(":").map(Number);
+  return (hours * 3600 + minutes * 60 + seconds) / 86400;
+}
+
+/** Shown before the first tick, with the same width as the real ones. */
 export const timePlaceholder = "--:--:--";
+export const datePlaceholder = "----------";

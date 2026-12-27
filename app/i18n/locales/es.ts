@@ -34,8 +34,11 @@ export const es = {
     moduleNumber: "Módulo {{number}}",
   },
   clock: {
-    title: "Fecha y hora UTC",
-    note: "La hora que usan los radioaficionados de todo el mundo en sus registros. En Colombia son cinco horas menos.",
+    title: "Fecha y hora",
+    date: "Fecha",
+    time: "Hora",
+    zone: "Zona horaria",
+    zones: { utc: "UTC", local: "Local" },
   },
   construction: {
     title: "En construcción",
