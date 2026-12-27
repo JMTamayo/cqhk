@@ -48,7 +48,7 @@ export function storeLocale(locale: Locale): void {
   }
 }
 
-/** Same page in another language: "/es/modules/x" -> "/en/modules/x". */
+/** Same page in another language: "/es/x" -> "/en/x". */
 export function switchLocaleInPath(pathname: string, locale: Locale): string {
   const [, first, ...rest] = pathname.split("/");
   const tail = isLocale(first) ? rest : [first, ...rest];

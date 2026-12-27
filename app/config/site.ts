@@ -11,7 +11,7 @@ export const site = {
   repository: "https://github.com/JMTamayo/cqhk",
 } as const;
 
-/** Absolute URL for a path relative to the site root, e.g. "es/modules/x". */
+/** Absolute URL for a path relative to the site root, e.g. "es/x". */
 export function absoluteUrl(path = ""): string {
   return `${site.origin}${site.basePath}${path}`;
 }

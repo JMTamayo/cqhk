@@ -40,23 +40,5 @@ export function formatUtcIsoDate(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
 
-/** Compact day and month, e.g. "10 DIC" / "DEC 10", for tight spaces. */
-export function formatShortDate(
-  date: Date,
-  locale: Locale,
-  timeZone?: string,
-): string {
-  return new Intl.DateTimeFormat(intlLocale[locale], {
-    day: "numeric",
-    month: "short",
-    timeZone,
-  })
-    .formatToParts(date)
-    .filter((part) => part.type === "day" || part.type === "month")
-    .map((part) => part.value.replace(".", ""))
-    .join(" ")
-    .toUpperCase();
-}
-
 /** Shown before the first tick, with the same width as a real time. */
 export const timePlaceholder = "--:--:--";

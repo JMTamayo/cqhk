@@ -4,7 +4,7 @@ import { type Locale, locales } from "./config";
 
 type PageMetaOptions = {
   locale: Locale;
-  /** Page path after the locale, e.g. "" for home or "modules/phonetic-alphabet". */
+  /** Page path after the locale, e.g. "" for home or "phonetic-alphabet". */
   path: string;
   title?: string;
   description: string;

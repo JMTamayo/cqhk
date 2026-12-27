@@ -13,6 +13,6 @@ export default {
   prerender: () =>
     locales.flatMap((locale) => [
       `/${locale}`,
-      ...siteModules.map(({ slug }) => `/${locale}/modules/${slug}`),
+      ...siteModules.map(({ slug }) => `/${locale}/${slug}`),
     ]),
 } satisfies Config;

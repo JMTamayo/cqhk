@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { PageHeader } from "~/components/layout/PageHeader";
 import { UnderConstruction } from "~/components/ui/UnderConstruction";
 import { site } from "~/config/site";
+import { UtcClock } from "~/features/clock/UtcClock";
 import { Hero } from "~/features/home/Hero";
 import { localeOrDefault } from "~/i18n/config";
 import { i18nFor } from "~/i18n/i18n";
@@ -28,6 +29,8 @@ export default function Home() {
       />
 
       <Hero />
+
+      <UtcClock />
 
       <UnderConstruction message={t("construction.page")} />
     </>
