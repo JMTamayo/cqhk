@@ -2,6 +2,8 @@
 export type Palette = {
   ink: string;
   muted: string;
+  /** `muted` for drawings on a panel, which is lighter in the dark theme. */
+  panelMuted: string;
   faint: string;
   surface: string;
   am: string;
@@ -13,6 +15,7 @@ export type Palette = {
 const tokens = {
   ink: "--color-heading",
   muted: "--color-muted",
+  panelMuted: "--color-on-panel-soft",
   surface: "--color-surface",
   am: "--color-orange",
   fm: "--color-purple",
@@ -33,6 +36,7 @@ export function readPalette(probe: HTMLElement): Palette {
   const palette = {
     muted,
     faint: muted.replace(/^rgb\((.*)\)$/, "rgba($1, 0.4)"),
+    panelMuted: color(tokens.panelMuted),
     surface: color(tokens.surface),
     am: color(tokens.am),
     fm: color(tokens.fm),

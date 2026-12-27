@@ -15,7 +15,7 @@ type Props = {
 const tokenId = (index: number) => `token-${index}`;
 
 const ghostButton =
-  "inline-flex h-11 items-center gap-2 border px-4 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-on-primary";
+  "inline-flex h-11 items-center gap-2 border px-4 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange";
 
 /**
  * Type any word or call sign and see it spelled, tile by tile, with the
@@ -59,17 +59,17 @@ export function Speller({ text, onTextChange, tokens, phrase, speech }: Props) {
   return (
     <section
       aria-labelledby={`${id}-label`}
-      className="flex flex-col gap-6 bg-primary p-5 text-on-primary sm:gap-7 sm:p-[clamp(1.75rem,3vw,3.5rem)]"
+      className="flex flex-col gap-6 border border-border bg-panel p-5 text-heading sm:gap-7 sm:p-[clamp(1.75rem,3vw,3.5rem)]"
     >
       <div className="flex flex-col gap-3">
         <label
           id={`${id}-label`}
           htmlFor={id}
-          className="font-mono text-[11px] font-bold tracking-[0.15em] text-accent-on-primary uppercase"
+          className="font-mono text-[11px] font-bold tracking-[0.15em] text-orange-text uppercase"
         >
           {t("speller.label")}
         </label>
-        <div className="flex items-center gap-2 border-2 border-accent-on-primary bg-on-primary/5 pr-1 pl-4 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent-on-primary sm:pl-5">
+        <div className="flex items-center gap-2 border-2 border-orange bg-heading/5 pr-1 pl-4 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-orange sm:pl-5">
           <input
             id={id}
             value={text}
@@ -81,7 +81,7 @@ export function Speller({ text, onTextChange, tokens, phrase, speech }: Props) {
             autoCapitalize="characters"
             spellCheck={false}
             placeholder={t("speller.placeholder")}
-            className="h-14 min-w-0 flex-1 bg-transparent font-mono text-[28px] font-bold tracking-[0.15em] text-on-primary uppercase outline-none placeholder:tracking-normal placeholder:text-on-primary-soft placeholder:normal-case sm:h-20 sm:text-[clamp(2rem,3.2vw,3.5rem)]"
+            className="h-14 min-w-0 flex-1 bg-transparent font-mono text-[28px] font-bold tracking-[0.15em] text-heading uppercase outline-none placeholder:tracking-normal placeholder:text-on-panel-soft placeholder:normal-case sm:h-20 sm:text-[clamp(2rem,3.2vw,3.5rem)]"
           />
           {text && (
             <button
@@ -89,7 +89,7 @@ export function Speller({ text, onTextChange, tokens, phrase, speech }: Props) {
               onClick={() => onTextChange("")}
               aria-label={t("speller.clear")}
               title={t("speller.clear")}
-              className="grid size-10 flex-none place-items-center text-on-primary-soft hover:bg-on-primary/10 hover:text-on-primary focus-visible:outline-2 focus-visible:outline-accent-on-primary"
+              className="grid size-10 flex-none place-items-center text-on-panel-soft hover:bg-heading/10 hover:text-heading focus-visible:outline-2 focus-visible:outline-orange"
             >
               <X size={20} />
             </button>
@@ -98,7 +98,7 @@ export function Speller({ text, onTextChange, tokens, phrase, speech }: Props) {
       </div>
 
       {tokens.length === 0 ? (
-        <p className="text-[15px] text-on-primary-soft">{t("speller.empty")}</p>
+        <p className="text-[15px] text-on-panel-soft">{t("speller.empty")}</p>
       ) : (
         <>
           <ol
@@ -115,9 +115,9 @@ export function Speller({ text, onTextChange, tokens, phrase, speech }: Props) {
             ))}
           </ol>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-on-primary/20 pt-5">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-heading/20 pt-5">
             <div className="min-w-0 flex-[1_1_20rem]">
-              <p className="font-mono text-[11px] font-bold tracking-[0.15em] text-on-primary-soft uppercase">
+              <p className="font-mono text-[11px] font-bold tracking-[0.15em] text-on-panel-soft uppercase">
                 {t("speller.onAir")}
               </p>
               <output
@@ -134,7 +134,7 @@ export function Speller({ text, onTextChange, tokens, phrase, speech }: Props) {
                   type="button"
                   onClick={listen}
                   aria-pressed={speaking}
-                  className={`${ghostButton} border-accent-on-primary bg-accent-on-primary text-primary hover:brightness-110`}
+                  className={`${ghostButton} border-orange-text bg-orange-text text-on-accent hover:brightness-110`}
                 >
                   {speaking ? <Square size={16} /> : <Volume2 size={16} />}
                   {t(speaking ? "speller.stop" : "speller.listen")}
@@ -143,7 +143,7 @@ export function Speller({ text, onTextChange, tokens, phrase, speech }: Props) {
               <button
                 type="button"
                 onClick={copy}
-                className={`${ghostButton} border-on-primary/30 text-on-primary hover:border-on-primary/60 hover:bg-on-primary/10`}
+                className={`${ghostButton} border-heading/30 text-heading hover:border-heading/60 hover:bg-heading/10`}
               >
                 {copied ? <Check size={16} /> : <Copy size={16} />}
                 {t(copied ? "speller.copied" : "speller.copy")}
@@ -169,7 +169,7 @@ function TokenTile({
     return (
       <li
         aria-hidden="true"
-        className="mx-3 min-h-6 w-0 border-l-2 border-dashed border-on-primary/30"
+        className="mx-3 min-h-6 w-0 border-l-2 border-dashed border-heading/30"
       />
     );
   }
@@ -179,13 +179,13 @@ function TokenTile({
     <li
       className={`flex flex-col gap-2 border p-3.5 transition-colors ${
         active
-          ? "border-accent-on-primary bg-accent-on-primary text-primary"
-          : "border-on-primary/20"
+          ? "border-orange-text bg-orange-text text-on-accent"
+          : "border-heading/20"
       } ${unknown ? "border-dashed" : ""}`}
     >
       <span
         className={`font-mono text-[26px] leading-none font-bold sm:text-[32px] ${
-          active || token.kind !== "letter" ? "" : "text-accent-on-primary"
+          active || token.kind !== "letter" ? "" : "text-orange-text"
         }`}
       >
         {token.char}
@@ -194,7 +194,7 @@ function TokenTile({
         {unknown ? t("speller.unknownWord") : token.word}
       </span>
       <span
-        className={`font-mono text-[11px] tracking-wide ${active ? "" : "text-on-primary-soft"}`}
+        className={`font-mono text-[11px] tracking-wide ${active ? "" : "text-on-panel-soft"}`}
       >
         {unknown ? t("speller.unknown") : token.pronunciation}
       </span>

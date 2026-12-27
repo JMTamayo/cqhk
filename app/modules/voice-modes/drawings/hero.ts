@@ -9,20 +9,11 @@ import {
 } from "../signal";
 import type { Pen } from "./pen";
 
-/** The hero block is dark in both themes, so its colors are fixed. */
-const colors = {
-  am: "#ff955c",
-  fm: "#b78aff",
-  digital: "#69c3ff",
-  ink: "#e0e5ed",
-  muted: "#869ab8",
-};
-
 type Labels = { voice: string; air: string; output: string };
 
 /** A voice goes into one radio, crosses the air and comes out of another. */
 export function drawHero(pen: Pen, time: number, mode: Mode, labels: Labels) {
-  const { width, height } = pen;
+  const { width, height, colors } = pen;
   const color = colors[mode];
   const wide = width > 620;
   const radio = wide ? { w: 58, h: 104 } : { w: 40, h: 74 };
@@ -61,7 +52,7 @@ export function drawHero(pen: Pen, time: number, mode: Mode, labels: Labels) {
     }
     for (let i = 0; i < 3; i++) {
       const row = y + radio.h * 0.62 + i * 9;
-      pen.line(x + 14, row, x + radio.w - 14, row, colors.muted, {
+      pen.line(x + 14, row, x + radio.w - 14, row, colors.panelMuted, {
         width: 1.5,
       });
     }
@@ -82,14 +73,19 @@ export function drawHero(pen: Pen, time: number, mode: Mode, labels: Labels) {
       colors.ink,
       { from: resume },
     );
-    pen.text(labels.voice, stop / 2, middle + 72, colors.muted);
-    pen.text(labels.output, (resume + width) / 2, middle + 72, colors.muted);
+    pen.text(labels.voice, stop / 2, middle + 72, colors.panelMuted);
+    pen.text(
+      labels.output,
+      (resume + width) / 2,
+      middle + 72,
+      colors.panelMuted,
+    );
   }
   pen.text(
     labels.air,
     (start + end) / 2,
     wide ? middle + 72 : height - 8,
-    colors.muted,
+    colors.panelMuted,
   );
 
   const envelope = (x: number) =>
