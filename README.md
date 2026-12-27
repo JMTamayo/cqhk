@@ -68,7 +68,7 @@ Everything a module needs lives in `app/modules/<slug>/`:
 ```
 app/modules/<slug>/
 ├── module.ts          slug, sidebar icon, strings and whether it is ready
-├── content/es.mdx     the page in Spanish, exporting `meta = { title, summary }`
+├── content/es.mdx     the page in Spanish, exporting `meta = { title, summary, step }`
 ├── content/en.mdx     the page in English
 ├── i18n/es.ts, en.ts  text of the interactive parts (`en` must match `es`)
 └── components/        the module's own React components
@@ -78,7 +78,7 @@ app/modules/<slug>/
 2. Add the module to the list in `app/modules/registry.ts`; its position is its number.
 3. Set `ready: true` once the content is done; until then the page shows an "under construction" notice.
 
-The sidebar, prerendering and translations pick it up from there. In a component, `useTranslation("<slug>")` gives type-checked access to the module's strings.
+The sidebar, the steps on the home page (`meta.step`, once it is ready), prerendering and translations pick it up from there. In a component, `useTranslation("<slug>")` gives type-checked access to the module's strings.
 
 ## Contributing
 

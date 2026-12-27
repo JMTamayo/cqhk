@@ -29,6 +29,11 @@ export const es = {
     place: "Colombia",
     call: "CQ CQ CQ, aquí HK4ABC. Adelante.",
     answer: "HK4ABC, aquí HK3XYZ. Lo copio 5-9. Adelante.",
+    start: {
+      title: "Empieza aquí",
+      step: "Paso {{number}}",
+      more: "Estamos preparando más pasos.",
+    },
   },
   modules: {
     moduleNumber: "Módulo {{number}}",
@@ -62,7 +67,6 @@ export const es = {
   construction: {
     title: "En construcción",
     module: "Estamos preparando el contenido de este módulo. Vuelve pronto.",
-    page: "Estamos preparando más contenido para esta página. Vuelve pronto.",
   },
   sidebar: {
     preferences: "Preferencias",

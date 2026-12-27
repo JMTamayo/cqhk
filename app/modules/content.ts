@@ -7,6 +7,8 @@ import { siteModules } from "./registry";
 export type ModuleMeta = {
   title: string;
   summary: string;
+  /** What the visitor learns, for the steps on the home page. */
+  step: { title: string; text: string };
 };
 
 /** MDX content; `components` replaces the elements it renders, such as `a`. */
