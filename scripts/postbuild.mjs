@@ -5,11 +5,13 @@
 // /cqhk/. This script:
 //   1. Moves the prerendered pages from build/client/cqhk/ to the root.
 //   2. Writes build/client/index.html: a tiny page that sends /cqhk/ to the
-//      visitor's last chosen language, or else the browser's.
+//      visitor's last chosen language, or else the browser's. Chats read it
+//      without running it, so it carries the preview of the Spanish home.
 //   3. Writes build/client/404.html: a static page (no React) that adds the
 //      language to URLs that lack one (/cqhk/x -> /cqhk/es/x), drops the old
 //      "modules/" segment (/cqhk/es/modules/x -> /cqhk/es/x) and otherwise
 //      shows "not found" in the URL's language.
+//   4. Writes build/client/sitemap.xml, for search engines, with every page.
 //
 // Every real page is prerendered, so React Router's SPA fallback is not used.
 // It is not reused as 404.html because it was rendered for "/" and would fail
@@ -21,10 +23,11 @@ import {
   cpSync,
   existsSync,
   readdirSync,
+  readFileSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { primaryButton } from "../app/components/ui/classes.ts";
 import { site } from "../app/config/site.ts";
 import { themeInitScript } from "../app/features/theme/theme.ts";
@@ -52,6 +55,15 @@ cpSync(prerenderedDir, clientDir, { recursive: true });
 rmSync(prerenderedDir, { recursive: true });
 
 // 2. Root redirect page.
+const home = readFileSync(join(clientDir, defaultLocale, "index.html"), "utf8");
+const preview = home.match(
+  /<title>[^<]*<\/title>|<meta (?:name="(?:description|twitter:)|property="og:)[^>]*>/g,
+);
+if (!preview?.some((tag) => tag.includes("og:image"))) {
+  console.error("postbuild: the home page has no preview tags to copy.");
+  process.exit(1);
+}
+
 const alternates = [
   ...locales.map(
     (l) =>
@@ -66,7 +78,7 @@ writeFileSync(
 <html lang="${defaultLocale}">
 <head>
 <meta charset="utf-8">
-<title>CQHK</title>
+${preview.join("\n")}
 ${alternates}
 <script>(function(){location.replace(${JSON.stringify(basePath)}+${preferredLocaleScript}+"/")})()</script>
 <noscript><meta http-equiv="refresh" content="0; url=${basePath}${defaultLocale}/"></noscript>
@@ -121,6 +133,43 @@ ${messages}
 </main>
 </body>
 </html>
+`,
+);
+
+// 4. Sitemap, from the canonical and alternate links of each page.
+const pages = locales.flatMap((locale) =>
+  readdirSync(join(clientDir, locale), { recursive: true })
+    .filter((file) => basename(file) === "index.html")
+    .sort()
+    .map((file) => join(clientDir, locale, file)),
+);
+const urls = pages.map((page) => {
+  const links = readFileSync(page, "utf8").match(/<link [^>]*>/g) ?? [];
+  const attribute = (tag, name) =>
+    tag.match(new RegExp(`\\b${name}="([^"]*)"`, "i"))?.[1];
+  const canonical = links.find((tag) => attribute(tag, "rel") === "canonical");
+  if (!canonical) {
+    console.error(`postbuild: ${page} has no canonical link.`);
+    process.exit(1);
+  }
+  const versions = links
+    .filter((tag) => attribute(tag, "hreflang"))
+    .map(
+      (tag) =>
+        `<xhtml:link rel="alternate" hreflang="${attribute(tag, "hreflang")}" href="${attribute(tag, "href")}"/>`,
+    );
+  return `<url>
+<loc>${attribute(canonical, "href")}</loc>
+${versions.join("\n")}
+</url>`;
+});
+
+writeFileSync(
+  join(clientDir, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.join("\n")}
+</urlset>
 `,
 );
 

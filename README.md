@@ -43,6 +43,7 @@ Every page exists once per language:
 - **Interface text** (menus, buttons, labels) lives in `app/i18n/locales/es.ts` and `en.ts`. Spanish is the reference: if `en.ts` misses a key, the type check fails.
 - **Module content** lives in `app/modules/<slug>/content/es.mdx` and `en.mdx`, and the text of its interactive parts in `app/modules/<slug>/i18n/`.
 - The language switcher links to the same page in the other language and remembers the choice in `localStorage`.
+- **Titles, descriptions and the preview shown when a page is shared** come from `pageMeta` in `app/i18n/meta.ts`, with the pictures in `public/share/`. The build writes `sitemap.xml` from the same tags, so new pages are included on their own.
 
 ## Project structure
 
