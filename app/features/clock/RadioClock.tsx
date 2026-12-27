@@ -99,7 +99,7 @@ export function RadioClock() {
         />
         <Clock
           name={t("clock.utc")}
-          tone="text-heading"
+          tone="text-purple-text"
           now={now}
           timeZone="UTC"
           note={t("clock.utcNote")}

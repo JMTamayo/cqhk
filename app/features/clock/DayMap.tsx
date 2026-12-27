@@ -145,11 +145,10 @@ export const DayMap = memo(function DayMap({ now, sun, local, place }: Props) {
           <rect width={mapWidth} height={mapHeight} className="fill-map-day" />
           <path d={night} className="fill-map-night" />
         </g>
-        {/* The wide one sets the line apart from the land, almost the same color.
-            On a small map both are thinner, not to hide Great Britain and Spain. */}
+        {/* The wide one sets the line apart from the land. */}
         {[
-          "stroke-panel stroke-[4px] @3xl:stroke-[9px]",
-          "stroke-heading stroke-2 @3xl:stroke-3",
+          "stroke-panel stroke-[3px] @3xl:stroke-[5px]",
+          "stroke-purple-text stroke-[1.5px]",
         ].map((stroke) => (
           <line
             key={stroke}
@@ -166,21 +165,21 @@ export const DayMap = memo(function DayMap({ now, sun, local, place }: Props) {
           fill="none"
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
-          className="stroke-panel stroke-[5px]"
+          className="stroke-panel stroke-4"
         />
         <path
           d={way}
           fill="none"
           strokeLinecap="round"
-          strokeDasharray="2 6"
+          strokeDasharray="2 5"
           vectorEffect="non-scaling-stroke"
-          className="stroke-accent stroke-[2.5px]"
+          className="stroke-accent stroke-[1.5px]"
         />
       </svg>
       {/* The clocks above say the same: this is only for the eyes. */}
       <div aria-hidden="true">
         <span
-          className={`${label} bottom-0 left-1/2 -ml-px @3xl:-ml-[1.5px] bg-heading`}
+          className={`${label} bottom-0 left-1/2 -ml-[0.75px] bg-purple-text`}
         >
           <Digits>{utc}</Digits>
         </span>
@@ -198,7 +197,7 @@ export const DayMap = memo(function DayMap({ now, sun, local, place }: Props) {
           marks.map(({ text, fill }, i) => (
             <span
               key={fill}
-              className={`${label} ring-2 ring-panel ${fill}`}
+              className={`${label} ring-1 ring-panel ${fill}`}
               style={{ left: boxes[i].left, top: boxes[i].top }}
             >
               <Digits>{text}</Digits>
