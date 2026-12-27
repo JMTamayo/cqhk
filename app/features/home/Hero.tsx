@@ -22,7 +22,8 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="flex flex-wrap items-center gap-x-10 gap-y-7 overflow-hidden border border-border bg-panel px-[clamp(1.5rem,3.6vw,5rem)] py-[clamp(2rem,3.4vw,4.5rem)] text-heading"
     >
-      <div className="min-w-0 flex-[1_1_360px]">
+      {/* 424px is what the longest line of the log needs, see hero.css. */}
+      <div className="@container/log min-w-0 flex-[1_1_424px]">
         <h2
           id="hero-title"
           className="text-[clamp(2.5rem,4.6vw,6rem)] leading-[1.02] font-extrabold tracking-tight"
@@ -87,7 +88,7 @@ function QsoScene() {
     <svg
       viewBox="0 0 640 260"
       aria-hidden="true"
-      className="h-auto max-w-[960px] min-w-0 flex-[1.3_1_420px] overflow-visible max-md:order-first"
+      className="h-auto max-w-[960px] min-w-0 flex-[1.3_1_360px] overflow-visible max-md:order-first"
     >
       <g fill="none" strokeLinecap="round" strokeLinejoin="round">
         <path

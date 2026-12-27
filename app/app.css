@@ -51,7 +51,7 @@
   --color-purple-soft: light-dark(#e4dcf4, #353454);
   --color-purple-text: light-dark(#7522d3, #b88bff);
 
-  /* Dots of the day and night map: night is the darker one in both themes. */
+  /* Land on the day and night map: night is the darker one in both themes. */
   --color-map-day: light-dark(#b0b9c7, #c4cfe0);
   --color-map-night: light-dark(#2f394b, #50617e);
 

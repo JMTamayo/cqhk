@@ -49,7 +49,7 @@ export const en = {
     noMatch: "No place matches.",
     map: {
       drawing:
-        "World map made of dots. The dark ones are where it is night. The vertical line is the Greenwich meridian, the reference for UTC. A dotted line joins your zone and the place you add.",
+        "World map. The dark part is where it is night. The vertical line is the Greenwich meridian, the reference for UTC. A dotted line joins your zone and the place you add.",
       day: "daytime",
       night: "night",
     },

@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { land } from "./land";
 import { places } from "./places";
-import { isDaytime, overheadSun } from "./sun";
+import { isDaytime, nightEdge, overheadSun } from "./sun";
 
 const spotOf = (zone: string) => {
   const [latitude, longitude] = places.find((each) => each.zone === zone)
@@ -46,20 +45,21 @@ describe("the sun", () => {
   });
 });
 
-describe("the map", () => {
-  // Islands smaller than a dot, or cities on the shore, may miss it.
-  it("has land near every city on the mainland", () => {
-    const islands = ["Pacific/", "Atlantic/", "America/Puerto_Rico"];
-    const lost = places
-      .filter(({ zone }) => !islands.some((each) => zone.startsWith(each)))
-      .filter(
-        ({ at: [latitude, longitude] }) =>
-          !land.some(
-            (dot) =>
-              Math.abs(dot.latitude - latitude) <= 4.5 &&
-              Math.abs(dot.longitude - longitude) <= 4.5,
-          ),
-      );
-    expect(lost.map(({ zone }) => zone)).toEqual([]);
+describe("the edge of the night", () => {
+  it.each([
+    "2026-06-21T08:24Z",
+    "2026-12-21T20:50Z",
+    "2026-03-20T09:00Z",
+    "2026-09-23T03:00Z",
+    "2026-11-03T12:00Z",
+  ])("has day on one side and night on the other on %s", (time) => {
+    const sun = overheadSun(new Date(time));
+    const winter = sun.latitude < 0 ? 1 : -1;
+    for (let longitude = -180; longitude <= 180; longitude += 5) {
+      const edge = nightEdge(longitude, sun);
+      const at = (latitude: number) => isDaytime({ latitude, longitude }, sun);
+      if (Math.abs(edge + winter) < 90) expect(at(edge + winter)).toBe(false);
+      if (Math.abs(edge - winter) < 90) expect(at(edge - winter)).toBe(true);
+    }
   });
 });

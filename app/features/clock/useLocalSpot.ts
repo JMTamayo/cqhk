@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { matchZone } from "./clock";
-import type { Spot } from "./land";
+import type { Spot } from "./geo";
 import { places, spotOf } from "./places";
 
 /**

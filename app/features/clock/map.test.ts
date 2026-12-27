@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { distanceBetween, shortestWay } from "./geo";
+import { distanceBetween, type Spot, shortestWay } from "./geo";
 import { overlap, placeLabels } from "./labels";
-import type { Spot } from "./land";
+import { landPoints } from "./land";
 import { namePlaces, places, spotOf } from "./places";
+import { mapHeight, mapWidth, x, y } from "./projection";
 
 const spotIn = (zone: string): Spot => {
   const place = places.find((each) => each.zone === zone);
@@ -40,10 +41,10 @@ describe("the labels", () => {
     [309, 0],
     [886, 6],
   ])("never cover each other nor leave a map %i px wide", (width, time) => {
-    const map = { width, height: (width * 44) / 120 };
-    const dotAt = ({ latitude, longitude }: Spot, name: string) => ({
-      x: ((longitude + 180) / 360) * width,
-      y: ((76.5 - latitude) / 132) * map.height,
+    const map = { width, height: (width * mapHeight) / mapWidth };
+    const dotAt = (spot: Spot, name: string) => ({
+      x: (x(spot) / mapWidth) * width,
+      y: (y(spot) / mapHeight) * map.height,
       width: Math.ceil((name.length + time) * 7.9) + 14,
       height: 24,
     });
@@ -78,5 +79,34 @@ describe("the labels", () => {
         .map(({ label }) => label),
     );
     expect(wrong).toEqual([]);
+  });
+});
+
+describe("the coasts", () => {
+  // Small islands are left out, and a narrow one may lie between two points.
+  it("have land near every city on the mainland", () => {
+    const islands = ["Pacific/", "Atlantic/", "America/Puerto_Rico"];
+    const lost = places
+      .filter(({ zone }) => !islands.some((each) => zone.startsWith(each)))
+      .filter((place) => {
+        const spot = spotOf(place);
+        return !landPoints.some(
+          (point) =>
+            Math.abs(point.x - x(spot)) <= 20 &&
+            Math.abs(point.y - y(spot)) <= 20,
+        );
+      });
+    expect(lost.map(({ zone }) => zone)).toEqual([]);
+  });
+
+  it("leave the open ocean empty", () => {
+    const pacific = { latitude: 0, longitude: -130 };
+    expect(
+      landPoints.some(
+        (point) =>
+          Math.abs(point.x - x(pacific)) < 50 &&
+          Math.abs(point.y - y(pacific)) < 50,
+      ),
+    ).toBe(false);
   });
 });
