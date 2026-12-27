@@ -7,7 +7,7 @@ import { GithubIcon } from "~/components/ui/icons";
 import { site } from "~/config/site";
 import { useLocale } from "~/i18n/locale";
 import { moduleAccent } from "~/modules/accent";
-import { getModules } from "~/modules/content";
+import { getModules } from "~/modules/registry";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { railCenter, railFade, railHidden } from "./rail";
 import { ThemeSwitcher } from "./ThemeSwitcher";

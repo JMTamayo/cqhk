@@ -8,7 +8,7 @@ import { localeOrDefault } from "~/i18n/config";
 import { i18nFor } from "~/i18n/i18n";
 import { useLocale } from "~/i18n/locale";
 import { pageMeta } from "~/i18n/meta";
-import { getModules } from "~/modules/content";
+import { getModules } from "~/modules/registry";
 import type { Route } from "./+types/home";
 
 export function meta({ params }: Route.MetaArgs) {

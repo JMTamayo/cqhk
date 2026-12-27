@@ -1,4 +1,5 @@
 import { index, type RouteConfig, route } from "@react-router/dev/routes";
+import { siteModules } from "./modules/registry";
 
 export default [
   // "/" sends the visitor to their language. In production this is handled by
@@ -6,6 +7,8 @@ export default [
   index("routes/root-redirect.tsx"),
   route(":lang", "routes/locale-layout.tsx", [
     index("routes/home.tsx"),
-    route(":slug", "routes/module.tsx"),
+    // One route per module, so each page loads only its own module's code.
+    ...siteModules.map(({ slug }) => route(slug, `modules/${slug}/page.tsx`)),
+    route(":slug", "routes/not-found.tsx"),
   ]),
 ] satisfies RouteConfig;

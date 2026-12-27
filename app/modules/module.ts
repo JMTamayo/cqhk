@@ -1,28 +1,31 @@
 import type { LucideIcon } from "lucide-react";
-import type { Widen } from "../i18n/types";
+import type { Locale } from "../i18n/config";
 
-/** Interface strings of a module's interactive parts. */
-export type ModuleMessages = { readonly [key: string]: unknown };
+/** What the rest of the site shows of a module. */
+export type ModuleMeta = {
+  title: string;
+  summary: string;
+  /** What the visitor learns, for the steps on the home page. */
+  step: { title: string; text: string };
+};
 
-export type ModuleDefinition<
-  Slug extends string,
-  Messages extends ModuleMessages,
-> = {
+/**
+ * The part of a module that every page loads, for the navigation and the home
+ * page. Its content, strings and code belong in its `page.tsx`, which only its
+ * own page loads.
+ */
+export type ModuleDefinition = {
   /** Folder name, URL segment and i18n namespace. */
-  slug: Slug;
+  slug: string;
   icon: LucideIcon;
   /** False while the module is being written: its page shows a notice. */
   ready: boolean;
-  /** `es` is the reference: `en` must have the same keys. */
-  messages: { es: Messages; en: Widen<Messages> };
+  meta: Record<Locale, ModuleMeta>;
 };
 
-export type AnyModule = ModuleDefinition<string, ModuleMessages>;
-
-/** Keeps the slug and the strings' types, which typed translations use. */
-export function defineModule<
-  const Slug extends string,
-  const Messages extends ModuleMessages,
->(module: ModuleDefinition<Slug, Messages>): ModuleDefinition<Slug, Messages> {
+/** Checks the definition and keeps its exact slug. */
+export function defineModule<const Slug extends string>(
+  module: ModuleDefinition & { slug: Slug },
+): ModuleDefinition & { slug: Slug } {
   return module;
 }
