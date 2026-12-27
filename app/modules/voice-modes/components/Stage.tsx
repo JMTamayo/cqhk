@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useRemembered } from "~/features/memory/useRemembered";
 import { type Palette, readPalette } from "../drawings/pen";
 
 /** Called on every frame with the seconds the animations have run. */
@@ -32,6 +33,8 @@ export function useStage(): StageValue {
   return stage;
 }
 
+type Motion = "auto" | "paused" | "running";
+
 /**
  * Runs every animation of the module with one clock, so they can be paused
  * together. They start paused for visitors who prefer reduced motion.
@@ -41,7 +44,14 @@ export function Stage({ children }: { children: ReactNode }) {
   const frames = useRef(new Set<Frame>());
   const time = useRef(0);
   const stale = useRef(true);
-  const [paused, setPaused] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  // "auto" until the visitor presses the button.
+  const [motion, setMotion] = useRemembered<Motion>(
+    "voice-modes.motion",
+    "auto",
+    { valid: (value) => ["auto", "paused", "running"].includes(value) },
+  );
+  const paused = motion === "auto" ? reduced : motion === "paused";
 
   const now = useCallback(() => time.current, []);
   const redraw = useCallback(() => {
@@ -57,7 +67,7 @@ export function Stage({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setPaused(true);
+      setReduced(true);
     }
   }, []);
 
@@ -94,12 +104,12 @@ export function Stage({ children }: { children: ReactNode }) {
   const value = useMemo(
     () => ({
       paused,
-      togglePaused: () => setPaused((current) => !current),
+      togglePaused: () => setMotion(paused ? "running" : "paused"),
       now,
       add,
       redraw,
     }),
-    [paused, now, add, redraw],
+    [paused, setMotion, now, add, redraw],
   );
 
   return (

@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useRemembered } from "~/features/memory/useRemembered";
 import { useLocale } from "~/i18n/locale";
-import { onAirPhrase, spellText } from "../alphabet";
+import { maxSpellLength, onAirPhrase, spellText } from "../alphabet";
 import { useSpeech } from "../useSpeech";
 import { LetterGrid } from "./LetterGrid";
 import { NumberGrid } from "./NumberGrid";
@@ -14,7 +15,9 @@ import { Speller } from "./Speller";
 export function PhoneticAlphabet({ initialText = "HK4ABC" }) {
   const locale = useLocale();
   const speech = useSpeech(locale);
-  const [text, setText] = useState(initialText);
+  const [text, setText] = useRemembered("phonetic-alphabet.text", initialText, {
+    valid: (value) => value.length <= maxSpellLength,
+  });
   const tokens = useMemo(() => spellText(text, locale), [text, locale]);
   const used = useMemo(
     () =>

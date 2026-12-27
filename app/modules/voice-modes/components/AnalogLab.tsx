@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { between, useRemembered } from "~/features/memory/useRemembered";
 import {
   type AnalogSignal,
   analogReading,
@@ -16,25 +17,40 @@ import { useStage } from "./Stage";
 export function AnalogLab({ mode }: { mode: "am" | "fm" }) {
   const { t } = useTranslation("voice-modes");
   const { now } = useStage();
-  const [volume, setVolume] = useState(85);
-  const [noise, setNoise] = useState(15);
-  // `shift` keeps the voice where it was when the pitch changes.
-  const [voice, setVoice] = useState({ pitch: 90, shift: 0 });
+  const [volume, setVolume] = useRemembered<number>(
+    `voice-modes.${mode}.volume`,
+    85,
+    {
+      valid: between(10, 100),
+    },
+  );
+  const [noise, setNoise] = useRemembered<number>(
+    `voice-modes.${mode}.noise`,
+    15,
+    {
+      valid: between(0, 100),
+    },
+  );
+  const [pitch, setPitch] = useRemembered<number>(
+    `voice-modes.${mode}.pitch`,
+    90,
+    {
+      valid: between(50, 180),
+    },
+  );
+  /** Keeps the voice where it was when the pitch changes. */
+  const [shift, setShift] = useState(0);
 
-  const setPitch = (pitch: number) =>
-    setVoice((current) => ({
-      pitch,
-      shift:
-        current.shift +
-        voicePhase(now(), current.pitch) -
-        voicePhase(now(), pitch),
-    }));
+  const changePitch = (next: number) => {
+    setShift(shift + voicePhase(now(), pitch) - voicePhase(now(), next));
+    setPitch(next);
+  };
 
   const signalAt = (time: number): AnalogSignal => ({
     mode,
     newest: position(time),
-    phase: voicePhase(time, voice.pitch) + voice.shift,
-    rate: voiceRate(voice.pitch),
+    phase: voicePhase(time, pitch) + shift,
+    rate: voiceRate(pitch),
     volume: volume / 100,
     noise: noise / 100,
   });
@@ -52,8 +68,8 @@ export function AnalogLab({ mode }: { mode: "am" | "fm" }) {
           label={t("analog.pitch")}
           min={50}
           max={180}
-          value={voice.pitch}
-          onChange={setPitch}
+          value={pitch}
+          onChange={changePitch}
         />
         <Slider label={t("analog.noise")} value={noise} onChange={setNoise} />
       </Row>

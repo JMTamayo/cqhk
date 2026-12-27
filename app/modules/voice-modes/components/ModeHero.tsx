@@ -1,5 +1,6 @@
-import { useId, useState } from "react";
+import { useId } from "react";
 import { useTranslation } from "react-i18next";
+import { useRemembered } from "~/features/memory/useRemembered";
 import { drawHero } from "../drawings/hero";
 import { type Mode, modes } from "../signal";
 import { Scene } from "./Scene";
@@ -14,7 +15,9 @@ const selected: Record<Mode, string> = {
 export function ModeHero() {
   const { t } = useTranslation("voice-modes");
   const id = useId();
-  const [mode, setMode] = useState<Mode>("am");
+  const [mode, setMode] = useRemembered<Mode>("voice-modes.mode", "am", {
+    valid: (value) => modes.includes(value),
+  });
   const labels = {
     voice: t("hero.voice"),
     air: t("hero.air"),

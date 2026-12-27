@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useRemembered } from "~/features/memory/useRemembered";
 import { useLocale } from "~/i18n/locale";
 import {
   drawKeyedVoice,
@@ -17,6 +18,14 @@ const tones = ["67.0", "100.0", "141.3", "203.5"] as const;
 
 type Tone = (typeof tones)[number];
 
+/** What one radio sends and what the other waits for. */
+type Pair<T> = { sent: T; expected: T };
+
+const bothIn =
+  <T,>(options: readonly T[]) =>
+  ({ sent, expected }: Pair<T>) =>
+    options.includes(sent) && options.includes(expected);
+
 /** Bits of a DCS code read per second, slow enough to follow. */
 const readingSpeed = 5;
 
@@ -25,15 +34,21 @@ export function ToneLab() {
   const { t } = useTranslation("voice-modes");
   const locale = useLocale();
   const { now, paused } = useStage();
-  const [kind, setKind] = useState<ToneKey["kind"]>("ctcss");
-  const [tone, setTone] = useState<{ sent: Tone; expected: Tone }>({
-    sent: "100.0",
-    expected: "100.0",
-  });
-  const [code, setCode] = useState<{ sent: DcsCode; expected: DcsCode }>({
-    sent: "023",
-    expected: "023",
-  });
+  const [kind, setKind] = useRemembered<ToneKey["kind"]>(
+    "voice-modes.tone.kind",
+    "ctcss",
+    { valid: (value) => value === "ctcss" || value === "dcs" },
+  );
+  const [tone, setTone] = useRemembered<Pair<Tone>>(
+    "voice-modes.tone.ctcss",
+    { sent: "100.0", expected: "100.0" },
+    { valid: bothIn(tones) },
+  );
+  const [code, setCode] = useRemembered<Pair<DcsCode>>(
+    "voice-modes.tone.dcs",
+    { sent: "023", expected: "023" },
+    { valid: bothIn(dcsCodes) },
+  );
   /** When the radio began reading the current code. */
   const [since, setSince] = useState(0);
 

@@ -1,6 +1,7 @@
 import { Check, X } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { between, useRemembered } from "~/features/memory/useRemembered";
 import { useLocale } from "~/i18n/locale";
 import {
   type DmrSettings,
@@ -35,7 +36,13 @@ export function VocoderLab() {
 export function SymbolLab() {
   const { t } = useTranslation("voice-modes");
   const locale = useLocale();
-  const [noise, setNoise] = useState(12);
+  const [noise, setNoise] = useRemembered<number>(
+    "voice-modes.symbols.noise",
+    12,
+    {
+      valid: between(0, 100),
+    },
+  );
   const errors = useMemo(() => bitErrorRate(noise / 100), [noise]);
   const verdict =
     errors < 0.002 ? "clean" : errors <= 0.05 ? "corrected" : "broken";
@@ -80,11 +87,16 @@ export function SymbolLab() {
 /** DMR: color code, slot and talkgroup must all match. */
 export function DmrLab() {
   const { t } = useTranslation("voice-modes");
-  const [settings, setSettings] = useState<DmrSettings>({
-    color: 1,
-    slot: 1,
-    talkgroup: 10,
-  });
+  const [settings, setSettings] = useRemembered<DmrSettings>(
+    "voice-modes.dmr",
+    { color: 1, slot: 1, talkgroup: 10 },
+    {
+      valid: ({ color, slot, talkgroup }) =>
+        [1, 2].includes(color) &&
+        slot in slotTalkgroups &&
+        [10, 20].includes(talkgroup),
+    },
+  );
   const speaking = slotTalkgroups[settings.slot];
   const colorMatches = settings.color === repeaterColor;
   const groupMatches = settings.talkgroup === speaking;
