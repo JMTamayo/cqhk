@@ -53,7 +53,7 @@ app/
 ├── routes/                   one file per page
 ├── components/               shared components (layout, switchers, UI pieces)
 ├── features/                 one folder per site feature (home, clock, theme, memory)
-├── modules/                  one folder per module, plus registry.ts listing them
+├── modules/                  one folder per module with its page, plus registry.ts listing them
 ├── i18n/                     languages, UI strings and per-page SEO tags
 └── config/site.ts            site-wide constants
 scripts/postbuild.mjs         adapts the build output to GitHub Pages
@@ -71,18 +71,21 @@ Everything a module needs lives in `app/modules/<slug>/`:
 
 ```
 app/modules/<slug>/
-├── module.ts          slug, sidebar icon, strings and whether it is ready
-├── content/es.mdx     the page in Spanish, exporting `meta = { title, summary, step }`
+├── module.ts          slug, icon, whether it is ready, and `meta`: title, summary and step
+├── page.tsx           its route: brings together the content and strings below
+├── content/es.mdx     the page in Spanish
 ├── content/en.mdx     the page in English
 ├── i18n/es.ts, en.ts  text of the interactive parts (`en` must match `es`)
 └── components/        the module's own React components
 ```
 
 1. Create the folder, using `phonetic-alphabet` as a model.
-2. Add the module to the list in `app/modules/registry.ts`; its position is its number.
+2. Add the module to the list in `app/modules/registry.ts`, where its position is its number, and its strings to the `Strings` type below it.
 3. Set `ready: true` once the content is done; until then the page shows an "under construction" notice.
 
-The sidebar, the steps on the home page (`meta.step`, once it is ready), prerendering and translations pick it up from there. In a component, `useTranslation("<slug>")` gives type-checked access to the module's strings.
+The sidebar, the steps on the home page (`meta.step`, once it is ready), prerendering and routes pick it up from there. In a component, `useTranslation("<slug>")` gives type-checked access to the module's strings.
+
+Every page loads `module.ts`, so keep it light: anything else a module needs goes through its `page.tsx`, which only its own page loads.
 
 ## Contributing
 

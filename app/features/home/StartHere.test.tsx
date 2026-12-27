@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { describe, expect, it } from "vitest";
 import { LocaleProvider } from "~/i18n/LocaleProvider";
-import type { ModuleEntry } from "~/modules/content";
+import type { ModuleEntry } from "~/modules/registry";
 import { StartHere } from "./StartHere";
 
 const entry = (slug: string, number: number, ready = true): ModuleEntry => ({
@@ -16,7 +16,6 @@ const entry = (slug: string, number: number, ready = true): ModuleEntry => ({
     summary: "",
     step: { title: `Learn ${slug}`, text: "" },
   },
-  Content: () => null,
 });
 
 const render = (modules: ModuleEntry[]) =>

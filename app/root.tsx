@@ -16,9 +16,6 @@ import { themeInitScript } from "~/features/theme/theme";
 import { getI18n } from "~/i18n/i18n";
 import { LocaleProvider } from "~/i18n/LocaleProvider";
 import { useLocale } from "~/i18n/locale";
-import { registerModuleMessages } from "~/modules/i18n";
-
-registerModuleMessages();
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const locale = useLocale();

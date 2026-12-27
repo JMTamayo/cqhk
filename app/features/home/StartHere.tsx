@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { useLocale } from "~/i18n/locale";
 import { moduleAccent } from "~/modules/accent";
-import type { ModuleEntry } from "~/modules/content";
+import type { ModuleEntry } from "~/modules/registry";
 
 /** The modules that are ready, as the steps to follow, on the home page. */
 export function StartHere({ modules }: { modules: readonly ModuleEntry[] }) {
