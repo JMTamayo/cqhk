@@ -1,9 +1,9 @@
-import type { Spot } from "./land";
+import type { Spot } from "./geo";
 
 const degree = Math.PI / 180;
 
 /**
- * Where the sun is overhead, within half a degree: plenty for a map of dots.
+ * Where the sun is overhead, within half a degree: plenty for a map this size.
  * Low precision formulas of the Astronomical Almanac.
  */
 export function overheadSun(date: Date): Spot {
@@ -34,4 +34,22 @@ export function isDaytime({ latitude, longitude }: Spot, sun: Spot): boolean {
       Math.cos(sun.latitude * degree) *
       Math.cos((longitude - sun.longitude) * degree);
   return height > horizon;
+}
+
+/**
+ * The latitude where day turns into night at a longitude. Night is on the side
+ * of the pole that is in winter: north of it while the sun is over the south.
+ */
+export function nightEdge(longitude: number, sun: Spot): number {
+  // The height of the sun is `most` times the cosine of the distance, along the
+  // meridian, to the `top`, where it is highest.
+  const up = Math.sin(sun.latitude * degree);
+  const across =
+    Math.cos(sun.latitude * degree) *
+    Math.cos((longitude - sun.longitude) * degree);
+  const most = Math.hypot(up, across);
+  const top = Math.atan2(up, across) / degree;
+  const reach = Math.acos(Math.max(-1, horizon / most)) / degree;
+  const edge = up < 0 ? top + reach : top - reach;
+  return Math.min(90, Math.max(-90, edge));
 }

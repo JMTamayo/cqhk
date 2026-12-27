@@ -22,8 +22,8 @@ import {
 } from "./clock";
 import { DayMap } from "./DayMap";
 import { Digits } from "./Digits";
+import type { Spot } from "./geo";
 import { distanceBetween } from "./geo";
-import type { Spot } from "./land";
 import { PlacePicker } from "./PlacePicker";
 import { type NamedPlace, spotOf } from "./places";
 import { isDaytime, overheadSun } from "./sun";
@@ -99,7 +99,7 @@ export function RadioClock() {
         />
         <Clock
           name={t("clock.utc")}
-          tone="text-heading"
+          tone="text-purple-text"
           now={now}
           timeZone="UTC"
           note={t("clock.utcNote")}

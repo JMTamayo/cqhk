@@ -414,9 +414,9 @@
   }
 }
 
-/* Phones: the log is too narrow for a one-line typewriter, so lines wrap
-   and appear whole instead of being typed. */
-@media (max-width: 639px) {
+/* Where the log is too narrow for a one-line typewriter, as on phones, lines
+   wrap and appear whole instead of being typed. */
+@container log (width < 36em) {
   .qso-type.qso-t1,
   .qso-type.qso-t2 {
     width: auto;

@@ -23,7 +23,7 @@ export const en = {
     titleIn: "in",
     place: "Colombia",
     call: "CQ CQ CQ, this is HK4ABC. Over.",
-    answer: "HK4ABC, this is HK3XYZ. You are 5-9.",
+    answer: "HK4ABC, this is HK3XYZ. You are 5-9. Over.",
   },
   modules: {
     moduleNumber: "Module {{number}}",
@@ -49,7 +49,7 @@ export const en = {
     noMatch: "No place matches.",
     map: {
       drawing:
-        "World map made of dots. The dark ones are where it is night. The vertical line is the Greenwich meridian, the reference for UTC. A dotted line joins your zone and the place you add.",
+        "World map. The dark part is where it is night. The vertical line is the Greenwich meridian, the reference for UTC. A dotted line joins your zone and the place you add.",
       day: "daytime",
       night: "night",
     },

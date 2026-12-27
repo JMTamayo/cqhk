@@ -41,14 +41,14 @@ function sides({ x, y, width, height }: Dot): Box[] {
 /**
  * Puts a label next to each dot, inside the map and away from the other dots,
  * the other labels, whatever is `taken` and, if it can, the line at `lineX`.
- * Among the sides that are left, it takes the one that hides less `land`.
+ * Among the sides that are left, it takes the one that hides fewer of the points to `keep`: land and the way.
  */
 export function placeLabels(
   dots: Dot[],
   map: { width: number; height: number },
   taken: Box[],
   lineX: number,
-  land: { x: number; y: number }[] = [],
+  keep: { x: number; y: number }[] = [],
 ): Box[] {
   const busy = [
     ...taken,
@@ -69,7 +69,7 @@ export function placeLabels(
         : 0) +
       busy.filter((each) => overlap(box, each)).length * 10 +
       (box.left < lineX && box.left + box.width > lineX ? 1 : 0) +
-      land.filter(
+      keep.filter(
         ({ x, y }) =>
           x > box.left &&
           x < box.left + box.width &&

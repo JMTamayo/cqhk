@@ -27,8 +27,8 @@ export const es = {
     titleLead: "Radioafición",
     titleIn: "en",
     place: "Colombia",
-    call: "CQ CQ CQ, aquí HK4ABC. Cambio.",
-    answer: "HK4ABC, aquí HK3XYZ. Lo copio 5-9.",
+    call: "CQ CQ CQ, aquí HK4ABC. Adelante.",
+    answer: "HK4ABC, aquí HK3XYZ. Lo copio 5-9. Adelante.",
   },
   modules: {
     moduleNumber: "Módulo {{number}}",
@@ -54,7 +54,7 @@ export const es = {
     noMatch: "Ningún lugar coincide.",
     map: {
       drawing:
-        "Mapa del mundo en puntos. Los oscuros son los lugares donde es de noche. La línea vertical es el meridiano de Greenwich, la referencia de UTC. Una línea punteada une tu zona con el lugar que agregues.",
+        "Mapa del mundo. La parte oscura es donde es de noche. La línea vertical es el meridiano de Greenwich, la referencia de UTC. Una línea punteada une tu zona con el lugar que agregues.",
       day: "de día",
       night: "de noche",
     },

@@ -1,4 +1,4 @@
-import type { Spot } from "./land";
+export type Spot = { latitude: number; longitude: number };
 
 const degree = Math.PI / 180;
 /** Mean radius of the Earth, in kilometres. */

@@ -1,4 +1,4 @@
-import type { Spot } from "./land";
+import type { Spot } from "./geo";
 
 /**
  * The city that stands for each time zone, as latitude and longitude. From

@@ -1,6 +1,6 @@
 import type { Locale } from "~/i18n/config";
 import { intlLocale } from "./clock";
-import type { Spot } from "./land";
+import type { Spot } from "./geo";
 
 /**
  * Places whose time can be looked up on the home clock, by country, city or

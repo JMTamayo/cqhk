@@ -22,7 +22,9 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="flex flex-wrap items-center gap-x-10 gap-y-7 overflow-hidden border border-border bg-panel px-[clamp(1.5rem,3.6vw,5rem)] py-[clamp(2rem,3.4vw,4.5rem)] text-heading"
     >
-      <div className="min-w-0 flex-[1_1_360px]">
+      {/* The type size of the log is set here, so that 36em is what its longest
+          line needs at any size. hero.css uses the same measure. */}
+      <div className="@container/log min-w-0 flex-[1_1_36em] text-[clamp(0.8125rem,0.95vw,1.125rem)]">
         <h2
           id="hero-title"
           className="text-[clamp(2.5rem,4.6vw,6rem)] leading-[1.02] font-extrabold tracking-tight"
@@ -32,7 +34,7 @@ export function Hero() {
           {t("home.titleIn")}{" "}
           <span className="text-orange">{t("home.place")}</span>
         </h2>
-        <div className="mt-6 flex min-h-[52px] flex-col gap-2 border border-heading/20 px-4 py-3.5 font-mono text-[clamp(0.875rem,0.95vw,1.125rem)] leading-normal">
+        <div className="mt-6 flex min-h-[52px] flex-col gap-2 border border-heading/20 px-4 py-3.5 font-mono leading-normal">
           <LogLine
             className="qso-l1"
             typeClass="qso-t1"
@@ -87,7 +89,7 @@ function QsoScene() {
     <svg
       viewBox="0 0 640 260"
       aria-hidden="true"
-      className="h-auto max-w-[960px] min-w-0 flex-[1.3_1_420px] overflow-visible max-md:order-first"
+      className="h-auto max-w-[960px] min-w-0 flex-[1.3_1_320px] overflow-visible max-md:order-first"
     >
       <g fill="none" strokeLinecap="round" strokeLinejoin="round">
         <path
