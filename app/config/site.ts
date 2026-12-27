@@ -15,3 +15,8 @@ export const site = {
 export function absoluteUrl(path = ""): string {
   return `${site.origin}${site.basePath}${path}`;
 }
+
+/** Whether a link leaves the site, whatever way it is written. */
+export function isExternalUrl(href: string): boolean {
+  return /^(https?:)?\/\//i.test(href) && !href.startsWith(absoluteUrl());
+}

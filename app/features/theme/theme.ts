@@ -35,9 +35,20 @@ function applyTheme(theme: ThemePreference): void {
 
 const listeners = new Set<() => void>();
 
+/** Follows changes made here and in other tabs. */
 function subscribe(listener: () => void): () => void {
+  const onStorage = (event: StorageEvent) => {
+    // The key is null when another tab clears the whole storage.
+    if (event.key !== themeStorageKey && event.key !== null) return;
+    applyTheme(readTheme());
+    listener();
+  };
   listeners.add(listener);
-  return () => listeners.delete(listener);
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+  };
 }
 
 /** Current preference and a setter that applies and remembers it. */

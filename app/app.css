@@ -70,6 +70,11 @@ body {
   @apply bg-bg font-sans text-text antialiased;
 }
 
+/* Tailwind leaves the arrow cursor on buttons; links already have the hand. */
+button:not(:disabled) {
+  cursor: pointer;
+}
+
 /* Long-form module content (MDX) drawn with the site tokens. */
 @utility prose-cqhk {
   --tw-prose-body: var(--color-text);
@@ -96,4 +101,30 @@ body {
 /* Keep the page still behind the open mobile menu. */
 html:has(dialog[open]) {
   overflow: hidden;
+}
+
+/*
+ * Sidebar settings: their layout differs between the full sidebar and the
+ * rail, so they swap at once and fade in. One animation per direction, so it
+ * restarts on every toggle; none runs until the first one.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-collapsed="true"] > .rail-swap {
+    animation: rail-swap-narrow 160ms ease-out 80ms both;
+  }
+  [data-collapsed="false"] > .rail-swap {
+    animation: rail-swap-wide 160ms ease-out 80ms both;
+  }
+}
+
+@keyframes rail-swap-narrow {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rail-swap-wide {
+  from {
+    opacity: 0;
+  }
 }

@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { HandheldRadioIcon } from "~/components/ui/icons";
 import { site } from "~/config/site";
 import { useLocale } from "~/i18n/locale";
-import { railHidden } from "./SiteNav";
+import { railFade } from "./rail";
 
 /** Handheld-radio mark and the CQHK wordmark, linking home. */
 export function SiteLogo({ compact = false }: { compact?: boolean }) {
@@ -22,7 +22,7 @@ export function SiteLogo({ compact = false }: { compact?: boolean }) {
         <HandheldRadioIcon size={compact ? 24 : 30} />
       </span>
       <span
-        className={`leading-none font-bold tracking-tighter text-heading ${compact ? "text-[30px]" : "text-[40px]"} ${railHidden}`}
+        className={`leading-none font-bold tracking-tighter text-heading ${compact ? "text-[30px]" : "text-[40px]"} ${railFade}`}
       >
         CQ<span className="text-accent-text">HK</span>
       </span>

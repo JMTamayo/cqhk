@@ -1,7 +1,7 @@
 import { Monitor, Moon, Sun } from "lucide-react";
 import type { ComponentType } from "react";
 import { useTranslation } from "react-i18next";
-import { segmentedGroup, segmentedItem } from "~/components/ui/Segmented";
+import { segmentedGroup, segmentedItem } from "~/components/ui/classes";
 import { type ThemePreference, useTheme } from "~/features/theme/theme";
 
 const options: {

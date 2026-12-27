@@ -2,14 +2,15 @@ import { House, Languages, SunMoon } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { NavLink } from "react-router";
+import { ExternalLink } from "~/components/ui/ExternalLink";
 import { GithubIcon } from "~/components/ui/icons";
 import { site } from "~/config/site";
 import { UtcWidget } from "~/features/clock/UtcWidget";
-import { moduleAccent } from "~/features/modules/accent";
-import { getModules } from "~/features/modules/content";
-import { moduleIcons } from "~/features/modules/icons";
 import { useLocale } from "~/i18n/locale";
+import { moduleAccent } from "~/modules/accent";
+import { getModules } from "~/modules/content";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { railCenter, railFade, railHidden } from "./rail";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 
 /*
@@ -17,11 +18,6 @@ import { ThemeSwitcher } from "./ThemeSwitcher";
  * Inside the sidebar (`group/side`) they shrink to icons when it collapses;
  * anywhere else they always show their labels.
  */
-
-/** Hidden while the sidebar is collapsed to a rail. */
-export const railHidden = "group-data-[collapsed=true]/side:hidden";
-/** Centred while the sidebar is collapsed to a rail. */
-const railCenter = "group-data-[collapsed=true]/side:justify-center";
 
 /** Home and one link per module. */
 export function SiteNav() {
@@ -41,23 +37,20 @@ export function SiteNav() {
           </span>
         }
       />
-      {modules.map(({ number, slug, meta }) => {
-        const ModuleIcon = moduleIcons[slug];
-        return (
-          <NavItem
-            key={slug}
-            to={`/${locale}/modules/${slug}`}
-            title={meta.title}
-            badge={
-              <span
-                className={`grid size-8 flex-none place-items-center ${moduleAccent(number).solid}`}
-              >
-                <ModuleIcon size={18} />
-              </span>
-            }
-          />
-        );
-      })}
+      {modules.map(({ number, slug, icon: ModuleIcon, meta }) => (
+        <NavItem
+          key={slug}
+          to={`/${locale}/modules/${slug}`}
+          title={meta.title}
+          badge={
+            <span
+              className={`grid size-8 flex-none place-items-center ${moduleAccent(number).solid}`}
+            >
+              <ModuleIcon size={18} />
+            </span>
+          }
+        />
+      ))}
     </nav>
   );
 }
@@ -84,11 +77,11 @@ export function SiteSettings() {
         </SettingRow>
       </SettingsGroup>
       <SettingsGroup title={t("sidebar.links")}>
-        <a
+        <ExternalLink
           href={site.repository}
-          aria-label={repository}
+          label={repository}
           title={repository}
-          className={`flex items-center gap-3 px-3 py-2.5 text-muted-strong hover:text-heading ${railCenter}`}
+          className={`flex items-center gap-3 px-3 py-2.5 text-muted-strong hover:bg-bg hover:text-heading ${railCenter}`}
         >
           <GithubIcon size={22} className="flex-none" />
           <span className={`flex min-w-0 flex-col leading-tight ${railHidden}`}>
@@ -97,7 +90,7 @@ export function SiteSettings() {
               {repository.replace("github.com/", "")}
             </span>
           </span>
-        </a>
+        </ExternalLink>
       </SettingsGroup>
     </div>
   );
@@ -147,7 +140,6 @@ function NavItem({
       className={({ isActive }) =>
         [
           "flex items-center gap-3 border border-transparent p-1.5 text-[15px]",
-          railCenter,
           isActive
             ? "border-border border-l-accent border-l-2 bg-bg font-bold text-heading"
             : "text-muted-strong hover:bg-bg hover:text-heading",
@@ -155,7 +147,12 @@ function NavItem({
       }
     >
       {badge}
-      <span className={`min-w-0 leading-snug ${railHidden}`}>{title}</span>
+      {/* Fixed width in the sidebar, so the text does not rewrap as it narrows. */}
+      <span
+        className={`min-w-0 leading-snug md:w-[157px] md:flex-none ${railFade}`}
+      >
+        {title}
+      </span>
     </NavLink>
   );
 }

@@ -2,11 +2,11 @@ import { Menu, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router";
+import { iconButton } from "~/components/ui/classes";
 import { SiteLogo } from "./SiteLogo";
 import { SiteNav, SiteSettings } from "./SiteNav";
 
-const iconButton =
-  "grid size-11 flex-none place-items-center border border-border bg-surface text-heading hover:border-border-strong focus-visible:outline-2 focus-visible:outline-accent";
+const menuButton = `size-11 ${iconButton}`;
 
 /**
  * Small-screen navigation: a top bar with the logo and a menu button that
@@ -33,7 +33,7 @@ export function MobileNav() {
         aria-haspopup="dialog"
         aria-controls="mobile-menu"
         aria-label={t("nav.openMenu")}
-        className={iconButton}
+        className={menuButton}
       >
         <Menu size={22} />
       </button>
@@ -53,7 +53,7 @@ export function MobileNav() {
               type="button"
               onClick={() => dialog.current?.close()}
               aria-label={t("nav.closeMenu")}
-              className={iconButton}
+              className={menuButton}
             >
               <X size={20} />
             </button>

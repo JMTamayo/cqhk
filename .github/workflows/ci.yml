@@ -8,7 +8,9 @@ permissions:
   contents: read
 
 jobs:
-  verificar:
+  check:
+    # The "Proteger main" ruleset requires a check with this exact name: rename
+    # it there at the same time, or no pull request can be merged.
     name: Lint, tipos y build
     runs-on: ubuntu-latest
     steps:
@@ -20,4 +22,5 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm test
       - run: npm run build

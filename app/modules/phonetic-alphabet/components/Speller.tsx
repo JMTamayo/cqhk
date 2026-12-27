@@ -1,8 +1,8 @@
 import { Check, Copy, Square, Volume2, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { maxSpellLength, type SpelledToken } from "./alphabet";
-import type { Speech } from "./useSpeech";
+import { maxSpellLength, type SpelledToken } from "../alphabet";
+import type { Speech } from "../useSpeech";
 
 type Props = {
   text: string;
@@ -22,7 +22,7 @@ const ghostButton =
  * phrase to say on the air. Listening lights up each tile as it is read.
  */
 export function Speller({ text, onTextChange, tokens, phrase, speech }: Props) {
-  const { t } = useTranslation();
+  const { t } = useTranslation("phonetic-alphabet");
   const id = useId();
   const [copied, setCopied] = useState(false);
   const copiedTimer = useRef<number | undefined>(undefined);
@@ -89,7 +89,7 @@ export function Speller({ text, onTextChange, tokens, phrase, speech }: Props) {
               onClick={() => onTextChange("")}
               aria-label={t("speller.clear")}
               title={t("speller.clear")}
-              className="grid size-10 flex-none place-items-center text-on-primary-soft hover:text-on-primary focus-visible:outline-2 focus-visible:outline-accent-on-primary"
+              className="grid size-10 flex-none place-items-center text-on-primary-soft hover:bg-on-primary/10 hover:text-on-primary focus-visible:outline-2 focus-visible:outline-accent-on-primary"
             >
               <X size={20} />
             </button>
@@ -134,7 +134,7 @@ export function Speller({ text, onTextChange, tokens, phrase, speech }: Props) {
                   type="button"
                   onClick={listen}
                   aria-pressed={speaking}
-                  className={`${ghostButton} border-accent-on-primary bg-accent-on-primary text-primary`}
+                  className={`${ghostButton} border-accent-on-primary bg-accent-on-primary text-primary hover:brightness-110`}
                 >
                   {speaking ? <Square size={16} /> : <Volume2 size={16} />}
                   {t(speaking ? "speller.stop" : "speller.listen")}
@@ -143,7 +143,7 @@ export function Speller({ text, onTextChange, tokens, phrase, speech }: Props) {
               <button
                 type="button"
                 onClick={copy}
-                className={`${ghostButton} border-on-primary/30 text-on-primary hover:border-on-primary/60`}
+                className={`${ghostButton} border-on-primary/30 text-on-primary hover:border-on-primary/60 hover:bg-on-primary/10`}
               >
                 {copied ? <Check size={16} /> : <Copy size={16} />}
                 {t(copied ? "speller.copied" : "speller.copy")}
@@ -163,7 +163,7 @@ function TokenTile({
   token: SpelledToken;
   active: boolean;
 }) {
-  const { t } = useTranslation();
+  const { t } = useTranslation("phonetic-alphabet");
 
   if (token.kind === "space") {
     return (

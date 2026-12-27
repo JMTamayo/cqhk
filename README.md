@@ -14,16 +14,17 @@ Published with GitHub Pages at https://jmtamayo.github.io/cqhk/.
 - **i18next + react-i18next** for interface text, with type-checked keys.
 - **MDX** for module content: Markdown that can embed React components.
 - **Lucide** (`lucide-react`) for icons. The few it lacks (the handheld radio logo, the GitHub mark) are drawn in the same style in `app/components/ui/icons.tsx`.
-- **Biome** for linting and formatting.
+- **Biome** for linting and formatting, and **Vitest** for unit tests.
 
 ## Development
 
-Requires Node 22 or later (see `.nvmrc`). Run `make` to list the shortcuts:
+Requires Node 22.18 or later (see `.nvmrc`). Run `make` to list the shortcuts:
 
 ```bash
 make install    # install dependencies
 make dev        # dev server with live reload
-make check      # lint, types and build (what CI runs)
+make test       # unit tests
+make check      # lint, types, tests and build (what CI runs)
 make preview    # build and serve the production site at http://localhost:4173/cqhk/
 make format     # fix formatting
 ```
@@ -33,13 +34,13 @@ make format     # fix formatting
 Every page exists once per language:
 
 ```
-/cqhk/                       -> redirects to the last chosen language, or /cqhk/es/
+/cqhk/                       -> redirects to the last chosen language, else the browser's, else Spanish
 /cqhk/es/                    Spanish home
 /cqhk/en/modules/<slug>/     English module page
 ```
 
 - **Interface text** (menus, buttons, labels) lives in `app/i18n/locales/es.ts` and `en.ts`. Spanish is the reference: if `en.ts` misses a key, the type check fails.
-- **Module content** lives in `app/content/modules/<slug>/es.mdx` and `en.mdx`.
+- **Module content** lives in `app/modules/<slug>/content/es.mdx` and `en.mdx`, and the text of its interactive parts in `app/modules/<slug>/i18n/`.
 - The language switcher links to the same page in the other language and remembers the choice in `localStorage`.
 
 ## Project structure
@@ -50,22 +51,34 @@ app/
 ├── routes.ts                 route list
 ├── routes/                   one file per page
 ├── components/               shared components (layout, switchers, UI pieces)
-├── features/                 one folder per feature (home, clock, modules, phonetic alphabet)
-├── content/modules/          module content, one MDX file per language
+├── features/                 one folder per site feature (home, clock, theme)
+├── modules/                  one folder per module, plus registry.ts listing them
 ├── i18n/                     languages, UI strings and per-page SEO tags
 └── config/site.ts            site-wide constants
 scripts/postbuild.mjs         adapts the build output to GitHub Pages
 .github/workflows/            CI on every PR, deploy on merge to main
 ```
 
+Shared styles (buttons, segmented controls) live in `app/components/ui/classes.ts`; reuse them instead of copying classes. Links to other sites use `ExternalLink`, which opens a new tab; links in MDX content get it on their own. Tests sit next to the code they check, as `*.test.ts` or `*.test.tsx`.
+
 ## Adding a module
 
-1. Add `{ number, slug, ready: false }` to `app/features/modules/catalog.ts`.
-2. Create `app/content/modules/<slug>/es.mdx` and `en.mdx`, each exporting `meta = { title, summary }`.
-3. Give it a sidebar icon in `app/features/modules/icons.ts`.
-4. Set `ready: true` once the content is done; until then the page shows an "under construction" notice.
+Everything a module needs lives in `app/modules/<slug>/`:
 
-The sidebar and prerendering pick it up automatically.
+```
+app/modules/<slug>/
+├── module.ts          slug, sidebar icon, strings and whether it is ready
+├── content/es.mdx     the page in Spanish, exporting `meta = { title, summary }`
+├── content/en.mdx     the page in English
+├── i18n/es.ts, en.ts  text of the interactive parts (`en` must match `es`)
+└── components/        the module's own React components
+```
+
+1. Create the folder, using `phonetic-alphabet` as a model.
+2. Add the module to the list in `app/modules/registry.ts`; its position is its number.
+3. Set `ready: true` once the content is done; until then the page shows an "under construction" notice.
+
+The sidebar, prerendering and translations pick it up from there. In a component, `useTranslation("<slug>")` gives type-checked access to the module's strings.
 
 ## Contributing
 

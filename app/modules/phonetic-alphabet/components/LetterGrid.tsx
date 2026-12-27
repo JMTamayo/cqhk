@@ -1,15 +1,15 @@
 import { useTranslation } from "react-i18next";
-import { moduleAccent } from "~/features/modules/accent";
 import { useLocale } from "~/i18n/locale";
-import { phoneticAlphabet } from "./alphabet";
+import { moduleAccent } from "~/modules/accent";
+import { phoneticAlphabet } from "../alphabet";
+import type { Speech } from "../useSpeech";
 import { PhoneticTile } from "./PhoneticTile";
-import type { Speech } from "./useSpeech";
 
 type Props = { used: Set<string>; speech: Speech };
 
 /** The 26 letters. Tap one to hear it; letters in the visitor's text are marked. */
 export function LetterGrid({ used, speech }: Props) {
-  const { t } = useTranslation();
+  const { t } = useTranslation("phonetic-alphabet");
   const locale = useLocale();
 
   return (
@@ -19,14 +19,10 @@ export function LetterGrid({ used, speech }: Props) {
           id="letters-title"
           className="text-[22px] font-extrabold text-heading sm:text-[26px]"
         >
-          {t("phoneticAlphabet.lettersTitle")}
+          {t("lettersTitle")}
         </h2>
         <p className="text-sm text-muted">
-          {t(
-            speech.supported
-              ? "phoneticAlphabet.lettersHint"
-              : "phoneticAlphabet.lettersHintSilent",
-          )}
+          {t(speech.supported ? "lettersHint" : "lettersHintSilent")}
         </p>
       </div>
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-2 sm:grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))]">
@@ -39,7 +35,7 @@ export function LetterGrid({ used, speech }: Props) {
                 symbol={letter}
                 word={word}
                 detail={pronunciation[locale]}
-                label={`${letter}, ${word}${marked ? `, ${t("phoneticAlphabet.inYourText")}` : ""}`}
+                label={`${letter}, ${word}${marked ? `, ${t("inYourText")}` : ""}`}
                 symbolClass={moduleAccent(1).text}
                 marked={marked}
                 active={speech.current === id}

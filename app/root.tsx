@@ -14,7 +14,11 @@ import { SiteShell } from "~/components/layout/SiteShell";
 import { NotFound } from "~/components/NotFound";
 import { themeInitScript } from "~/features/theme/theme";
 import { getI18n } from "~/i18n/i18n";
+import { LocaleProvider } from "~/i18n/LocaleProvider";
 import { useLocale } from "~/i18n/locale";
+import { registerModuleMessages } from "~/modules/i18n";
+
+registerModuleMessages();
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const locale = useLocale();
@@ -53,9 +57,11 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 
   if (isRouteErrorResponse(error) && error.status === 404) {
     return (
-      <SiteShell locale={locale}>
-        <NotFound />
-      </SiteShell>
+      <LocaleProvider locale={locale}>
+        <SiteShell>
+          <NotFound />
+        </SiteShell>
+      </LocaleProvider>
     );
   }
 
@@ -68,14 +74,16 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
     import.meta.env.DEV && error instanceof Error ? error.stack : undefined;
 
   return (
-    <SiteShell locale={locale}>
-      <PageHeader title={t("errors.genericTitle")} />
-      <p className="text-muted">{detail}</p>
-      {stack && (
-        <pre className="w-full overflow-x-auto border border-border bg-surface p-4 text-sm">
-          <code>{stack}</code>
-        </pre>
-      )}
-    </SiteShell>
+    <LocaleProvider locale={locale}>
+      <SiteShell>
+        <PageHeader title={t("errors.genericTitle")} />
+        <p className="text-muted">{detail}</p>
+        {stack && (
+          <pre className="w-full overflow-x-auto border border-border bg-surface p-4 text-sm">
+            <code>{stack}</code>
+          </pre>
+        )}
+      </SiteShell>
+    </LocaleProvider>
   );
 }
