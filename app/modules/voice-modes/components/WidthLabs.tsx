@@ -1,5 +1,5 @@
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { between, useRemembered } from "~/features/memory/useRemembered";
 import { useLocale } from "~/i18n/locale";
 import {
   dialFrequency,
@@ -35,7 +35,9 @@ export function DialLab() {
 export function WidthLab() {
   const { t } = useTranslation("voice-modes");
   const locale = useLocale();
-  const [zoom, setZoom] = useState(0);
+  const [zoom, setZoom] = useRemembered<number>("voice-modes.widths.zoom", 0, {
+    valid: between(0, 100),
+  });
   const labels = {
     centre: t("widths.centre"),
     rows: fmWidths.map(({ id, channel }) => ({
@@ -67,11 +69,21 @@ const widthOptions = [
   { value: "narrow", label: "Narrow" },
 ] as const;
 
+const isWidth = (value: Width) => value === "wide" || value === "narrow";
+
 /** What happens when two radios are set to different widths. */
 export function MismatchLab() {
   const { t } = useTranslation("voice-modes");
-  const [sent, setSent] = useState<Width>("wide");
-  const [set, setSet] = useState<Width>("narrow");
+  const [sent, setSent] = useRemembered<Width>(
+    "voice-modes.mismatch.sent",
+    "wide",
+    { valid: isWidth },
+  );
+  const [set, setSet] = useRemembered<Width>(
+    "voice-modes.mismatch.set",
+    "narrow",
+    { valid: isWidth },
+  );
   const result = sent === set ? "good" : sent === "wide" ? "broken" : "quiet";
   return (
     <Card>

@@ -1,6 +1,7 @@
 import { Play, Square } from "lucide-react";
-import { useId, useState } from "react";
+import { useId } from "react";
 import { useTranslation } from "react-i18next";
+import { between, useRemembered } from "~/features/memory/useRemembered";
 import { drawRange, drawReception } from "../drawings/compare";
 import { type Mode, modes, reception } from "../signal";
 import { useModeSound } from "../sound/useModeSound";
@@ -17,7 +18,13 @@ const cardBorder: Record<Mode, string> = {
 export function CompareLab() {
   const { t } = useTranslation("voice-modes");
   const id = useId();
-  const [distance, setDistance] = useState(62);
+  const [distance, setDistance] = useRemembered<number>(
+    "voice-modes.distance",
+    62,
+    {
+      valid: between(0, 100),
+    },
+  );
   const { playing, toggle } = useModeSound(distance);
   const stateOf = (mode: Mode) =>
     t(`compare.${mode}.${reception(mode, distance)}`);

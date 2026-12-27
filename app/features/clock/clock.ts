@@ -18,7 +18,7 @@ export function useNow(): Date | null {
   return now;
 }
 
-const intlLocale: Record<Locale, string> = { es: "es-CO", en: "en-US" };
+export const intlLocale: Record<Locale, string> = { es: "es-CO", en: "en-US" };
 
 /** "HH:MM:SS" in 24-hour time. `timeZone` undefined = the device's zone. */
 export function formatTime(
@@ -51,10 +51,50 @@ export function formatIsoDate(date: Date, timeZone?: string): string {
     .join("-");
 }
 
-/** How much of the day has gone by at "HH:MM:SS", from 0 to 1. */
-export function dayFraction(time: string): number {
-  const [hours, minutes, seconds] = time.split(":").map(Number);
-  return (hours * 3600 + minutes * 60 + seconds) / 86400;
+/**
+ * Difference with UTC on that date, e.g. "UTC−5" or "UTC+5:30". `timeZone`
+ * undefined = the device's zone.
+ */
+export function formatUtcOffset(date: Date, timeZone?: string): string {
+  const name = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    timeZoneName: "shortOffset",
+  })
+    .formatToParts(date)
+    .find((part) => part.type === "timeZoneName")?.value;
+  // Browsers differ on the zero: "GMT" or "GMT+0".
+  if (name === "GMT") return "UTC+0";
+  return (name ?? "").replace("GMT", "UTC").replace("-", "−");
+}
+
+/** The same difference as a number of minutes. */
+export function offsetMinutes(date: Date, timeZone?: string): number {
+  const [, sign, hours, minutes = "0"] =
+    formatUtcOffset(date, timeZone).match(/([+−])(\d+)(?::(\d+))?/) ?? [];
+  if (!sign) return 0;
+  return (sign === "−" ? -1 : 1) * (Number(hours) * 60 + Number(minutes));
+}
+
+/**
+ * The one of `zones` that is `timeZone`. Browsers differ on a few names, such
+ * as "Asia/Calcutta" and "Asia/Kolkata", so each is read as this browser does.
+ */
+export function matchZone(
+  zones: string[],
+  timeZone: string,
+): string | undefined {
+  if (zones.includes(timeZone)) return timeZone;
+  const nameOf = (zone: string) => {
+    try {
+      return new Intl.DateTimeFormat("en-US", {
+        timeZone: zone,
+      }).resolvedOptions().timeZone;
+    } catch {
+      return undefined; // A zone newer than the browser.
+    }
+  };
+  const wanted = nameOf(timeZone);
+  return wanted && zones.find((zone) => nameOf(zone) === wanted);
 }
 
 /** Shown before the first tick, with the same width as the real ones. */

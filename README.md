@@ -51,7 +51,7 @@ app/
 ├── routes.ts                 route list
 ├── routes/                   one file per page
 ├── components/               shared components (layout, switchers, UI pieces)
-├── features/                 one folder per site feature (home, clock, theme)
+├── features/                 one folder per site feature (home, clock, theme, memory)
 ├── modules/                  one folder per module, plus registry.ts listing them
 ├── i18n/                     languages, UI strings and per-page SEO tags
 └── config/site.ts            site-wide constants
