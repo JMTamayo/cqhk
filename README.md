@@ -83,3 +83,17 @@ The sidebar, the steps on the home page (`meta.step`, once it is ready), prerend
 ## Contributing
 
 `main` is protected: every change goes through a pull request that must pass CI, and merges are squashed. Code, comments, commits and pull requests are written in English.
+
+To report a security problem, see [SECURITY.md](SECURITY.md).
+
+## License
+
+- **Code:** [MIT](LICENSE).
+- **Texts** (module content and interface text, in `app/modules/*/content/`, `app/modules/*/i18n/` and `app/i18n/locales/`): [Creative Commons Attribution 4.0](LICENSE-CONTENT). Reuse them as you like, giving credit to CQHK with a link to https://jmtamayo.github.io/cqhk/.
+
+The site also builds on other people's work, which keeps its own license:
+
+- [B612 and B612 Mono](https://github.com/polarsys/b612) typefaces: SIL Open Font License 1.1.
+- [Lucide](https://lucide.dev) icons: ISC.
+- [Bearded Theme](https://github.com/BeardedBear/bearded-theme), whose "Arc" variant the colors start from: GPL-3.0.
+- [Natural Earth](https://www.naturalearthdata.com) coastlines for the world map: public domain, read from [world-atlas](https://github.com/topojson/world-atlas) (ISC).
