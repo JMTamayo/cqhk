@@ -1,4 +1,12 @@
-import { memo, useEffect, useId, useMemo, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  memo,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useTranslation } from "react-i18next";
 import { useLocale } from "~/i18n/locale";
 import { formatTime } from "./clock";
@@ -43,6 +51,15 @@ const labelHeight = 24;
 const labelWidth = (text: string) => Math.ceil(text.length * 7.9) + 14;
 /** On narrower maps the labels only have room for the names. */
 const roomForTimes = 560;
+
+/**
+ * The map grows with the card, but only as far as the window is tall enough
+ * for the whole card. The lengths are what the rest of the card takes: with
+ * the clocks above the map, and with the clocks beside it.
+ */
+const fitWindow =
+  "mx-auto @3xl:max-w-[max(480px,(100svh-310px)*var(--map-shape))] @min-[71.875rem]:max-w-[max(480px,(100svh-190px)*var(--map-shape))]";
+const mapShape = { "--map-shape": mapWidth / mapHeight } as CSSProperties;
 
 // The text is white on the dark fills of the light theme and dark on the others.
 const label =
@@ -131,7 +148,7 @@ export const DayMap = memo(function DayMap({ now, sun, local, place }: Props) {
   );
 
   return (
-    <div ref={frame} className="relative">
+    <div ref={frame} className={`relative ${fitWindow}`} style={mapShape}>
       <svg
         role="img"
         aria-label={t("clock.map.drawing")}

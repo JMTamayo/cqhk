@@ -89,77 +89,81 @@ export function RadioClock() {
       >
         {t("clock.title")}
       </h2>
-      <div className="grid divide-y divide-heading/15 border-y border-heading/15 @3xl:grid-cols-3 @3xl:divide-x @3xl:divide-y-0">
-        <Clock
-          name={t("clock.local")}
-          tone="text-orange"
-          now={now}
-          isDay={isDay(local)}
-          note={now ? formatUtcOffset(now) : ""}
-        />
-        <Clock
-          name={t("clock.utc")}
-          tone="text-purple-text"
-          now={now}
-          timeZone="UTC"
-          note={t("clock.utcNote")}
-        />
-        <div className="relative min-w-0">
-          {place ? (
-            <Clock
-              name={place.label}
-              tone="text-accent-text"
-              now={now}
-              timeZone={place.zone}
-              isDay={isDay(spotOf(place))}
-              note={now ? formatUtcOffset(now, place.zone) : ""}
-            >
-              <button
-                {...opens}
-                aria-label={t("clock.change")}
-                className={iconButton}
-              >
-                <ChevronDown aria-hidden="true" size={18} />
-              </button>
-              <button
-                type="button"
-                aria-label={t("clock.remove", { place: place.label })}
-                onClick={() => pick(undefined)}
-                className={iconButton}
-              >
-                <X aria-hidden="true" size={18} />
-              </button>
-            </Clock>
-          ) : (
-            <div className="p-3 @3xl:h-full @3xl:p-4">
-              <button
-                {...opens}
-                className="flex min-h-14 w-full @3xl:h-full items-center justify-center gap-2 border border-dashed border-heading/35 font-bold text-accent-text hover:bg-heading/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heading"
-              >
-                <Plus aria-hidden="true" size={18} />
-                {t("clock.add")}
-              </button>
-            </div>
-          )}
-          {picking && now && (
-            // Narrow: the list takes its own row. Wide: it floats over the map.
-            <div className="px-3 pb-3 @3xl:absolute @3xl:top-14 @3xl:right-4 @3xl:z-10 @3xl:w-[370px] @3xl:p-0 @3xl:shadow-xl">
-              <PlacePicker
+      {/* The widest card puts the clocks beside the map, so that both fit the window. */}
+      <div className="border-t border-heading/15 @min-[71.875rem]:grid @min-[71.875rem]:grid-cols-[340px_minmax(0,1fr)]">
+        <div className="grid divide-y divide-heading/15 border-b border-heading/15 @3xl:grid-cols-3 @3xl:divide-x @3xl:divide-y-0 @min-[71.875rem]:grid-cols-1 @min-[71.875rem]:grid-rows-3 @min-[71.875rem]:divide-x-0 @min-[71.875rem]:divide-y @min-[71.875rem]:border-r @min-[71.875rem]:border-b-0">
+          <Clock
+            name={t("clock.local")}
+            tone="text-orange"
+            now={now}
+            isDay={isDay(local)}
+            note={now ? formatUtcOffset(now) : ""}
+          />
+          <Clock
+            name={t("clock.utc")}
+            tone="text-purple-text"
+            now={now}
+            timeZone="UTC"
+            note={t("clock.utcNote")}
+          />
+          <div className="relative min-w-0 @min-[71.875rem]:flex @min-[71.875rem]:flex-col @min-[71.875rem]:justify-center">
+            {place ? (
+              <Clock
+                name={place.label}
+                tone="text-accent-text"
                 now={now}
-                current={place}
-                opener={opener}
-                onPick={pick}
-                onClose={close}
-              />
-            </div>
+                timeZone={place.zone}
+                isDay={isDay(spotOf(place))}
+                note={now ? formatUtcOffset(now, place.zone) : ""}
+              >
+                <button
+                  {...opens}
+                  aria-label={t("clock.change")}
+                  className={iconButton}
+                >
+                  <ChevronDown aria-hidden="true" size={18} />
+                </button>
+                <button
+                  type="button"
+                  aria-label={t("clock.remove", { place: place.label })}
+                  onClick={() => pick(undefined)}
+                  className={iconButton}
+                >
+                  <X aria-hidden="true" size={18} />
+                </button>
+              </Clock>
+            ) : (
+              <div className="p-3 @3xl:h-full @3xl:p-4">
+                <button
+                  {...opens}
+                  className="flex min-h-14 w-full @3xl:h-full items-center justify-center gap-2 border border-dashed border-heading/35 font-bold text-accent-text hover:bg-heading/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heading"
+                >
+                  <Plus aria-hidden="true" size={18} />
+                  {t("clock.add")}
+                </button>
+              </div>
+            )}
+            {picking && now && (
+              // Narrow: the list takes its own row. Wide: it floats over the map,
+              // and beside the clocks when they are in a column.
+              <div className="px-3 pb-3 @3xl:absolute @3xl:top-14 @3xl:right-4 @3xl:z-10 @3xl:w-[370px] @3xl:p-0 @3xl:shadow-xl @min-[71.875rem]:top-auto @min-[71.875rem]:right-auto @min-[71.875rem]:bottom-4 @min-[71.875rem]:left-[calc(100%+1rem)]">
+                <PlacePicker
+                  now={now}
+                  current={place}
+                  opener={opener}
+                  onPick={pick}
+                  onClose={close}
+                />
+              </div>
+            )}
+          </div>
+        </div>
+        <div className="min-w-0 px-4 py-4 @3xl:p-5 @min-[71.875rem]:self-center">
+          <DayMap now={toMinute} sun={sun} local={local} place={place} />
+          {place && toMinute && (
+            <Comparison now={toMinute} local={local} place={place} />
           )}
         </div>
-      </div>
-      <div className="px-4 py-4 @3xl:p-5">
-        <DayMap now={toMinute} sun={sun} local={local} place={place} />
-        {place && toMinute && (
-          <Comparison now={toMinute} local={local} place={place} />
-        )}
       </div>
     </section>
   );
@@ -193,7 +197,7 @@ function Clock({
   const time = now ? formatTime(now, locale, timeZone) : timePlaceholder;
   const Icon = isDay ? Sun : Moon;
   return (
-    <div className="relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 px-4 py-2.5 @3xl:block @3xl:px-5 @3xl:pt-3 @3xl:pb-4">
+    <div className="relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 px-4 py-2.5 @3xl:block @3xl:px-5 @3xl:pt-3 @3xl:pb-4 @min-[71.875rem]:flex @min-[71.875rem]:flex-col @min-[71.875rem]:items-stretch @min-[71.875rem]:justify-center">
       <div
         className={`flex h-9 min-w-0 items-center ${children ? "@3xl:pr-16" : ""}`}
       >
