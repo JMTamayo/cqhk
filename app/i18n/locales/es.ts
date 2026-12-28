@@ -34,9 +34,6 @@ export const es = {
       more: "Estamos preparando más pasos.",
     },
   },
-  modules: {
-    moduleNumber: "Módulo {{number}}",
-  },
   clock: {
     title: "Fecha y hora",
     date: "Fecha",
