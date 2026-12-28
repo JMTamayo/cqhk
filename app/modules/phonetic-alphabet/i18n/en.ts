@@ -2,6 +2,12 @@ import type { Widen } from "../../../i18n/types";
 import type { es } from "./es";
 
 export const en = {
+  intro: {
+    lead: "Spell without",
+    accent: "confusion",
+    ask: "Say again your call sign, please. Over.",
+    over: "Over.",
+  },
   lettersTitle: "The 26 letters",
   lettersHint: "Tap a letter to hear it. Letters in your word are marked.",
   lettersHintSilent: "Letters in your word are marked.",

@@ -1,5 +1,3 @@
-import { useTranslation } from "react-i18next";
-import { PageHeader } from "~/components/layout/PageHeader";
 import { RadioClock } from "~/features/clock/RadioClock";
 import { Hero } from "~/features/home/Hero";
 import { StartHere } from "~/features/home/StartHere";
@@ -20,13 +18,10 @@ export function meta({ params }: Route.MetaArgs) {
 }
 
 export default function Home() {
-  const { t } = useTranslation();
   const locale = useLocale();
 
   return (
     <>
-      <PageHeader title={t("nav.home")} />
-
       <Hero />
 
       <RadioClock />

@@ -18,17 +18,14 @@ export const en = {
     play: "Play animations",
   },
   hero: {
-    title: "One voice, three ways to travel",
+    title: { lead: "Radio carries", rest: "your", accent: "voice" },
     mode: "Mode",
-    voice: "Your voice",
     air: "On the air",
-    output: "What comes out",
     drawing: "One radio sends the voice to another in the chosen mode",
     text: {
-      am: "The height of the wave rises and falls with your voice. The other radio follows the tips and draws it again.",
-      fm: "The height stays still. The waves bunch up and spread out with your voice, and the other radio measures that spacing.",
-      digital:
-        "The radio turns your voice into ones and zeros. On the air it jumps between four frequencies, each worth two bits.",
+      am: "The height of the wave rises and falls with your voice.",
+      fm: "The waves bunch up and spread out with your voice.",
+      digital: "Your voice travels as ones and zeros.",
     },
   },
   analog: {

@@ -82,7 +82,8 @@ app/modules/<slug>/
 
 1. Create the folder, using `phonetic-alphabet` as a model.
 2. Add the module to the list in `app/modules/registry.ts`, where its position is its number, and its strings to the `Strings` type below it.
-3. Set `ready: true` once the content is done; until then the page shows an "under construction" notice.
+3. Open `content/*.mdx` with a component of the module built on `IntroCard` (`app/components/intro/`): it holds the title of the page, a message instead of the name of the module, beside an animation.
+4. Set `ready: true` once the content is done; until then the page shows an "under construction" notice.
 
 The sidebar, the steps on the home page (`meta.step`, once it is ready), prerendering and routes pick it up from there. In a component, `useTranslation("<slug>")` gives type-checked access to the module's strings.
 

@@ -21,8 +21,8 @@ export const en = {
     titleLead: "Amateur radio",
     titleIn: "in",
     place: "Colombia",
-    call: "CQ CQ CQ, this is HK4ABC. Over.",
-    answer: "HK4ABC, this is HK3XYZ. You are 5-9. Over.",
+    call: "CQ CQ CQ, this is Hotel Kilo Four Alfa Bravo Charlie. Over.",
+    answer: "This is Hotel Kilo Three X-ray Yankee Zulu. You are 5-9. Over.",
     start: {
       title: "Start here",
       step: "Step {{number}}",
