@@ -9,7 +9,6 @@ export const en = {
   },
   nav: {
     home: "Home",
-    languageLabel: "Language",
     skipToContent: "Skip to content",
     menu: "Menu",
     openMenu: "Open menu",
@@ -63,18 +62,12 @@ export const en = {
     title: "Under construction",
     module: "We are preparing the content of this module. Check back soon.",
   },
-  sidebar: {
-    preferences: "Preferences",
-    links: "Links",
-  },
   links: {
     newTab: "opens in a new tab",
   },
   theme: {
-    label: "Theme",
-    system: "System",
-    light: "Light",
-    dark: "Dark",
+    light: "Light theme",
+    dark: "Dark theme",
   },
   errors: {
     notFoundTitle: "404 · No signal",

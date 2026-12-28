@@ -10,7 +10,7 @@ Published with GitHub Pages at https://jmtamayo.github.io/cqhk/.
 
 - **React 19 + TypeScript** with **React Router 8** in framework mode, prerendered with no server.
 - **Vite 8** to build.
-- **Tailwind CSS v4** for styling, with `@tailwindcss/typography` for module content. Design tokens live in `app/app.css`: colors from Bearded Theme "Arc" (dark) and "Arc claro" (light), each defined once with `light-dark()`. The theme follows the system by default; the sidebar switcher can pin light or dark.
+- **Tailwind CSS v4** for styling, with `@tailwindcss/typography` for module content. Design tokens live in `app/app.css`: colors from Bearded Theme "Arc" (dark) and "Arc claro" (light), each defined once with `light-dark()`. The theme follows the system until the visitor switches to the other one with the sidebar button; switching back follows the system again.
 - **i18next + react-i18next** for interface text, with type-checked keys.
 - **MDX** for module content: Markdown that can embed React components.
 - **Lucide** (`lucide-react`) for icons. The few it lacks (the handheld radio logo, the GitHub mark) are drawn in the same style in `app/components/ui/icons.tsx`.
@@ -62,7 +62,7 @@ e2e/                          browser tests, and a server that imitates GitHub P
 .github/workflows/            CI on every PR, deploy on merge to main
 ```
 
-Shared styles (buttons, segmented controls) live in `app/components/ui/classes.ts`; reuse them instead of copying classes. Links to other sites use `ExternalLink`, which opens a new tab; links in MDX content get it on their own. Unit tests sit next to the code they check, as `*.test.ts` or `*.test.tsx`.
+Shared styles (buttons) live in `app/components/ui/classes.ts`; reuse them instead of copying classes. Links to other sites use `ExternalLink`, which opens a new tab; links in MDX content get it on their own. Unit tests sit next to the code they check, as `*.test.ts` or `*.test.tsx`.
 
 The browser tests in `e2e/` run against the built site, on desktop and phone sizes. `make e2e` uses the Chrome installed on your computer; CI also runs them in WebKit, the engine of Safari. Every page of every module is opened there without adding anything.
 

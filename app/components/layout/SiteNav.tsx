@@ -1,7 +1,8 @@
-import { House, Languages, SunMoon } from "lucide-react";
+import { House } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { NavLink } from "react-router";
+import { quietButton } from "~/components/ui/classes";
 import { ExternalLink } from "~/components/ui/ExternalLink";
 import { GithubIcon } from "~/components/ui/icons";
 import { site } from "~/config/site";
@@ -9,7 +10,7 @@ import { useLocale } from "~/i18n/locale";
 import { moduleAccent } from "~/modules/accent";
 import { getModules } from "~/modules/registry";
 import { LanguageSwitcher } from "./LanguageSwitcher";
-import { railCenter, railFade, railHidden } from "./rail";
+import { railFade } from "./rail";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 
 /*
@@ -54,65 +55,23 @@ export function SiteNav() {
   );
 }
 
-/** Theme and language, and the repository link. */
+/** One row: theme, language and the repository. On the rail, a column. */
 export function SiteSettings() {
-  const { t } = useTranslation();
   const repository = site.repository.replace("https://", "");
 
   return (
-    <div className="flex flex-col gap-3.5">
-      <SettingsGroup title={t("sidebar.preferences")}>
-        <SettingRow icon={<SunMoon size={18} />} label={t("theme.label")}>
-          <ThemeSwitcher />
-        </SettingRow>
-        <SettingRow
-          icon={<Languages size={18} />}
-          label={t("nav.languageLabel")}
-        >
-          <LanguageSwitcher />
-        </SettingRow>
-      </SettingsGroup>
-      <SettingsGroup title={t("sidebar.links")}>
-        <ExternalLink
-          href={site.repository}
-          label={repository}
-          title={repository}
-          className={`flex items-center gap-3 px-3 py-2.5 text-muted-strong hover:bg-bg hover:text-heading ${railCenter}`}
-        >
-          <GithubIcon size={22} className="flex-none" />
-          <span className={`flex min-w-0 flex-col leading-tight ${railHidden}`}>
-            <span className="text-xs text-muted">github.com/</span>
-            <span className="truncate text-sm font-bold text-heading">
-              {repository.replace("github.com/", "")}
-            </span>
-          </span>
-        </ExternalLink>
-      </SettingsGroup>
-    </div>
-  );
-}
-
-/** A titled block of settings: preferences or links. */
-function SettingsGroup({
-  title,
-  children,
-}: {
-  title: string;
-  children: ReactNode;
-}) {
-  return (
-    <section
-      aria-label={title}
-      className="flex flex-col gap-0.5 border-t border-border pt-3"
-    >
-      <p
-        aria-hidden="true"
-        className={`mb-1.5 px-3 font-mono text-[10px] font-bold tracking-[0.15em] text-muted uppercase ${railHidden}`}
+    <div className="flex items-center gap-1 border-t border-border pt-3 group-data-[collapsed=true]/side:flex-col">
+      <ThemeSwitcher />
+      <LanguageSwitcher />
+      <ExternalLink
+        href={site.repository}
+        label={repository}
+        title={repository}
+        className={`ml-auto w-11 group-data-[collapsed=true]/side:ml-0 ${quietButton}`}
       >
-        {title}
-      </p>
-      {children}
-    </section>
+        <GithubIcon size={20} />
+      </ExternalLink>
+    </div>
   );
 }
 
@@ -150,29 +109,5 @@ function NavItem({
         {title}
       </span>
     </NavLink>
-  );
-}
-
-function SettingRow({
-  icon,
-  label,
-  children,
-}: {
-  icon: ReactNode;
-  label: string;
-  children: ReactNode;
-}) {
-  return (
-    <div
-      className={`flex items-center justify-between gap-3 px-3 py-2 ${railCenter}`}
-    >
-      <span
-        className={`flex items-center gap-3 text-sm font-semibold text-muted-strong ${railHidden}`}
-      >
-        {icon}
-        {label}
-      </span>
-      {children}
-    </div>
   );
 }
