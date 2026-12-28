@@ -2,6 +2,8 @@ import type { Locale } from "../i18n/config";
 import type { ModuleDefinition, ModuleMeta } from "./module";
 import type { es as phoneticAlphabetStrings } from "./phonetic-alphabet/i18n/es";
 import { phoneticAlphabet } from "./phonetic-alphabet/module";
+import type { es as spectrumStrings } from "./spectrum/i18n/es";
+import { spectrum } from "./spectrum/module";
 import type { es as voiceModesStrings } from "./voice-modes/i18n/es";
 import { voiceModes } from "./voice-modes/module";
 
@@ -15,12 +17,14 @@ import { voiceModes } from "./voice-modes/module";
  * strings are imported only as types.
  */
 export const siteModules = [
+  spectrum,
   voiceModes,
   phoneticAlphabet,
 ] as const satisfies readonly ModuleDefinition[];
 
 /** Each module's Spanish strings under its slug, for typed translations. */
 type Strings = {
+  spectrum: typeof spectrumStrings;
   "voice-modes": typeof voiceModesStrings;
   "phonetic-alphabet": typeof phoneticAlphabetStrings;
 };

@@ -1,0 +1,56 @@
+import { Lead, Note, Section, Spectrum } from "../components/layout";
+import { SignalReach } from "../components/SignalReach";
+import { SpectrumIntro } from "../components/SpectrumIntro";
+import { SpectrumMap } from "../components/SpectrumMap";
+import { WhereToTalk } from "../components/WhereToTalk";
+
+<Spectrum>
+<SpectrumIntro>
+
+Radio stations, planes and your radio share the air, each on its own frequency. Depending on the one you use, your voice crosses the city or crosses the ocean.
+
+</SpectrumIntro>
+
+<Section id="map" title="The spectrum in Colombia">
+<Lead>
+
+Colombia's National Spectrum Agency (ANE) decides what each frequency is used for. Here they go from the lowest to the highest, in eight ranges. Tap a range and then a use to find out what it is.
+
+</Lead>
+<SpectrumMap>
+
+Source: ANE, Cuadro Nacional de Atribución de Bandas de Frecuencias (April 2026) and [Resolución 105 de 2020](https://normograma.mintic.gov.co/mintic/compilacion/docs/resolucion_ane_0105_2020.htm). These are the main uses, not all of them.
+
+</SpectrumMap>
+</Section>
+
+<Section id="reach" title="How far your signal goes">
+<Lead>
+
+The **frequency** says how many times the wave vibrates in a second, and that changes how it travels. Choose a range and see who hears you.
+
+</Lead>
+<SignalReach />
+<Note>
+
+The drawing is not to scale. The real distance depends on your antenna, the power and the terrain.
+
+</Note>
+</Section>
+
+<Section id="talk" title="Where you can talk">
+<Lead>
+
+A **band** is a stretch of frequencies with its own rules. Choose your situation and tap one of the bands that light up.
+
+</Lead>
+<WhereToTalk />
+<Note>
+
+With a license you also have the 160, 60, 30, 17 and 12 meter bands, the 1.25 meter band and others higher up. They are on the map above. The 11 meter band needs its own permit, even if you have a license. The ANE may use the UHF itinerant channels for cell phone networks.
+
+This applies to Colombia. It comes from the ANE's [Resolución 105 de 2020](https://normograma.mintic.gov.co/mintic/compilacion/docs/resolucion_ane_0105_2020.htm), and from [Decreto 963 de 2009](https://normograma.mintic.gov.co/mintic/compilacion/docs/decreto_0963_2009.htm) and MinTIC's [Resolución 964 de 2019](https://normograma.mintic.gov.co/mintic/compilacion/docs/resolucion_mintic_0964_2019.htm), checked in December 2026. Rules change: confirm before you transmit.
+
+</Note>
+</Section>
+</Spectrum>

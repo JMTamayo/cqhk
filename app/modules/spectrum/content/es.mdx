@@ -1,0 +1,56 @@
+import { Lead, Note, Section, Spectrum } from "../components/layout";
+import { SignalReach } from "../components/SignalReach";
+import { SpectrumIntro } from "../components/SpectrumIntro";
+import { SpectrumMap } from "../components/SpectrumMap";
+import { WhereToTalk } from "../components/WhereToTalk";
+
+<Spectrum>
+<SpectrumIntro>
+
+Las emisoras, los aviones y tu radio comparten el aire, cada uno en su frecuencia. Según cuál uses, tu voz cruza la ciudad o cruza el océano.
+
+</SpectrumIntro>
+
+<Section id="map" title="El espectro en Colombia">
+<Lead>
+
+La Agencia Nacional del Espectro (ANE) decide para qué se usa cada frecuencia. Aquí van de la más baja a la más alta, en ocho grupos. Toca un grupo y luego un uso para saber de qué se trata.
+
+</Lead>
+<SpectrumMap>
+
+Fuente: ANE, Cuadro Nacional de Atribución de Bandas de Frecuencias (abril de 2026) y [Resolución 105 de 2020](https://normograma.mintic.gov.co/mintic/compilacion/docs/resolucion_ane_0105_2020.htm). Son los usos principales, no todos.
+
+</SpectrumMap>
+</Section>
+
+<Section id="reach" title="Hasta dónde llega tu señal">
+<Lead>
+
+La **frecuencia** dice cuántas veces vibra la onda en un segundo, y eso cambia cómo viaja. Elige un grupo y mira quién te oye.
+
+</Lead>
+<SignalReach />
+<Note>
+
+El dibujo no está a escala. El alcance real depende de tu antena, la potencia y el terreno.
+
+</Note>
+</Section>
+
+<Section id="talk" title="Dónde puedes hablar tú">
+<Lead>
+
+Una **banda** es un tramo de frecuencias con sus propias reglas. Elige tu situación y toca una de las bandas encendidas.
+
+</Lead>
+<WhereToTalk />
+<Note>
+
+Con licencia también tienes las bandas de 160, 60, 30, 17 y 12 metros, la de 1,25 metros y otras más altas. Están en el mapa de arriba. La de 11 metros pide su propio permiso, aunque tengas licencia. La ANE podría usar los canales itinerantes de UHF para redes celulares.
+
+Vale para Colombia. Sale de la [Resolución 105 de 2020](https://normograma.mintic.gov.co/mintic/compilacion/docs/resolucion_ane_0105_2020.htm) de la ANE, el [Decreto 963 de 2009](https://normograma.mintic.gov.co/mintic/compilacion/docs/decreto_0963_2009.htm) y la [Resolución 964 de 2019](https://normograma.mintic.gov.co/mintic/compilacion/docs/resolucion_mintic_0964_2019.htm) del MinTIC, revisados en diciembre de 2026. Las normas cambian: confirma antes de transmitir.
+
+</Note>
+</Section>
+</Spectrum>

@@ -1,0 +1,105 @@
+/*
+ * Animations of the module. In the drawing of who hears you, every piece runs
+ * on one loop, `--beat` long: a signal leaves you, and where there is a
+ * repeater it sends it on in the second half. Without motion only the dotted
+ * trails show.
+ */
+@keyframes reach-run {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 24;
+  }
+  66% {
+    opacity: 1;
+    stroke-dashoffset: -100;
+  }
+  67%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes reach-out {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 24;
+  }
+  36% {
+    opacity: 1;
+    stroke-dashoffset: -100;
+  }
+  37%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes reach-relayed {
+  0%,
+  41% {
+    opacity: 0;
+    stroke-dashoffset: 24;
+  }
+  42% {
+    opacity: 1;
+    stroke-dashoffset: 24;
+  }
+  78% {
+    opacity: 1;
+    stroke-dashoffset: -100;
+  }
+  79%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes reach-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  5% {
+    opacity: 0.9;
+  }
+  35%,
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+@keyframes spectrum-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.reach-pulse,
+.reach-ring {
+  opacity: 0;
+}
+.reach-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reach-trail {
+    opacity: 0.35;
+  }
+  .reach-pulse {
+    animation: reach-run var(--beat) linear infinite;
+  }
+  .reach-pulse.reach-out {
+    animation-name: reach-out;
+  }
+  .reach-pulse.reach-relayed {
+    animation-name: reach-relayed;
+  }
+  .reach-ring {
+    animation: reach-ring var(--beat) infinite;
+  }
+  .spectrum-grow {
+    animation: spectrum-grow 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
