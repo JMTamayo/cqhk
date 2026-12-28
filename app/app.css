@@ -58,7 +58,7 @@
 
 /*
  * Theme selection. By default the page follows the operating system. A choice
- * made in the theme switcher sets data-theme on <html> (see
+ * made with the theme button sets data-theme on <html> (see
  * app/features/theme), which pins the scheme.
  */
 :root {
@@ -71,6 +71,18 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
+}
+
+/* `dark:` follows the theme on screen, pinned or from the system. */
+@custom-variant dark {
+  &:where([data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
 }
 
 html,

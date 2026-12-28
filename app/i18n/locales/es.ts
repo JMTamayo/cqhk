@@ -14,7 +14,6 @@ export const es = {
   },
   nav: {
     home: "Inicio",
-    languageLabel: "Idioma",
     skipToContent: "Saltar al contenido",
     menu: "Menú",
     openMenu: "Abrir menú",
@@ -68,18 +67,12 @@ export const es = {
     title: "En construcción",
     module: "Estamos preparando el contenido de este módulo. Vuelve pronto.",
   },
-  sidebar: {
-    preferences: "Preferencias",
-    links: "Enlaces",
-  },
   links: {
     newTab: "se abre en una pestaña nueva",
   },
   theme: {
-    label: "Tema",
-    system: "Sistema",
-    light: "Claro",
-    dark: "Oscuro",
+    light: "Tema claro",
+    dark: "Tema oscuro",
   },
   errors: {
     notFoundTitle: "404 · Sin señal",

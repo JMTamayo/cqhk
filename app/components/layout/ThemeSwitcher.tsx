@@ -1,39 +1,25 @@
-import { Monitor, Moon, Sun } from "lucide-react";
-import type { ComponentType } from "react";
+import { Moon, Sun } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { segmentedGroup, segmentedItem } from "~/components/ui/classes";
-import { type ThemePreference, useTheme } from "~/features/theme/theme";
+import { quietButton } from "~/components/ui/classes";
+import { useTheme } from "~/features/theme/theme";
 
-const options: {
-  value: ThemePreference;
-  Icon: ComponentType<{ size?: number }>;
-}[] = [
-  { value: "system", Icon: Monitor },
-  { value: "light", Icon: Sun },
-  { value: "dark", Icon: Moon },
-];
-
-/** System / light / dark. "System" is the default and follows the OS. */
+/** One button to the other theme: its icon and name say which one. */
 export function ThemeSwitcher() {
   const { t } = useTranslation();
-  const [theme, setTheme] = useTheme();
+  const [theme, toggleTheme] = useTheme();
+  const label = t(theme === "dark" ? "theme.light" : "theme.dark");
 
   return (
-    <fieldset className={`m-0 min-w-0 p-0 ${segmentedGroup}`}>
-      <legend className="sr-only">{t("theme.label")}</legend>
-      {options.map(({ value, Icon }) => (
-        <button
-          key={value}
-          type="button"
-          aria-pressed={theme === value}
-          aria-label={t(`theme.${value}`)}
-          title={t(`theme.${value}`)}
-          onClick={() => setTheme(value)}
-          className={segmentedItem(theme === value)}
-        >
-          <Icon size={14} />
-        </button>
-      ))}
-    </fieldset>
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={label}
+      title={label}
+      className={`w-11 ${quietButton}`}
+    >
+      {/* CSS picks the icon, so the prerendered page already shows the right one. */}
+      <Sun size={18} className="hidden dark:block" />
+      <Moon size={18} className="dark:hidden" />
+    </button>
   );
 }

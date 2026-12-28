@@ -14,18 +14,5 @@ export const primaryButton = `inline-flex h-11 w-fit items-center gap-2 bg-accen
 export const iconButton =
   "grid flex-none place-items-center border border-border bg-surface text-heading hover:border-border-strong hover:bg-bg hover:text-accent-text focus-visible:outline-2 focus-visible:outline-accent";
 
-/**
- * Small segmented controls (theme and language). Stacked vertically when the
- * sidebar is a narrow rail.
- */
-export const segmentedGroup =
-  "inline-flex flex-none border border-border group-data-[collapsed=true]/side:flex-col";
-
-export function segmentedItem(active: boolean): string {
-  return [
-    `grid h-6 w-8 place-items-center font-mono text-[11px] tracking-wide transition-colors ${focusRing}`,
-    active
-      ? "bg-primary font-bold text-on-primary"
-      : "text-muted hover:text-heading",
-  ].join(" ");
-}
+/** Borderless control, 44px high; add a width such as `w-11`. */
+export const quietButton = `inline-flex h-11 flex-none items-center justify-center text-muted-strong hover:bg-bg hover:text-heading ${focusRing}`;

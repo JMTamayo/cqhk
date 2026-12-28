@@ -18,5 +18,5 @@ export const railFade =
 /** Removed on the rail, for content whose layout changes there. */
 export const railHidden = "group-data-[collapsed=true]/side:hidden";
 
-/** Centred on the rail. */
-export const railCenter = "group-data-[collapsed=true]/side:justify-center";
+/** Shown only on the rail, for a shorter version of what it hides. */
+export const railOnly = "hidden group-data-[collapsed=true]/side:inline";
