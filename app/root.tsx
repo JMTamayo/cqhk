@@ -32,7 +32,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
           // biome-ignore lint/security/noDangerouslySetInnerHtml: static, built from constants.
           dangerouslySetInnerHTML={{ __html: themeInitScript }}
         />
-        <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.ico`} />
+        {/* The .ico is for browsers that cannot show an SVG on the tab. */}
+        <link
+          rel="icon"
+          href={`${import.meta.env.BASE_URL}favicon.ico`}
+          sizes="32x32"
+        />
+        <link
+          rel="icon"
+          href={`${import.meta.env.BASE_URL}favicon.svg`}
+          type="image/svg+xml"
+        />
         <Meta />
         <Links />
       </head>
