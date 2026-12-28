@@ -16,6 +16,30 @@ test("every step opens its module", async ({ page }) => {
   }
 });
 
+test("the clock card fits in the window of a computer", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "on phones the clocks go one under the other");
+  await open(page, "es/");
+  await page.getByRole("button", { name: clock.add }).click();
+  await page.getByLabel(clock.search).fill("tokio");
+  await page.keyboard.press("Enter");
+  const card = page.getByRole("region", { name: clock.title });
+
+  for (const [width, height] of [
+    [1280, 720],
+    [1536, 730],
+    [1920, 960],
+    [3440, 1300],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await expect
+      .poll(async () => (await card.boundingBox())?.height)
+      .toBeLessThanOrEqual(height);
+  }
+});
+
 test("a place added to the clock is there on the next visit", async ({
   page,
 }) => {
