@@ -29,9 +29,6 @@ export const en = {
       more: "We are preparing more steps.",
     },
   },
-  modules: {
-    moduleNumber: "Module {{number}}",
-  },
   clock: {
     title: "Date and time",
     date: "Date",

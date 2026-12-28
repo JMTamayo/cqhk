@@ -1,6 +1,5 @@
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "~/components/layout/PageHeader";
-import { site } from "~/config/site";
 import { RadioClock } from "~/features/clock/RadioClock";
 import { Hero } from "~/features/home/Hero";
 import { StartHere } from "~/features/home/StartHere";
@@ -26,10 +25,7 @@ export default function Home() {
 
   return (
     <>
-      <PageHeader
-        title={t("nav.home")}
-        eyebrow={`${site.name} / ${t("site.tagline")}`}
-      />
+      <PageHeader title={t("nav.home")} />
 
       <Hero />
 
