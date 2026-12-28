@@ -118,7 +118,8 @@ writeFileSync(
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>404 · CQHK</title>
-<link rel="icon" href="${basePath}favicon.ico">
+<link rel="icon" href="${basePath}favicon.ico" sizes="32x32">
+<link rel="icon" href="${basePath}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${basePath}assets/${css}">
 <meta name="color-scheme" content="light dark">
 <script>${themeInitScript}</script>
