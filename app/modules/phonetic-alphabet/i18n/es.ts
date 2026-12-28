@@ -1,5 +1,11 @@
 /** Spanish strings of the module: the reference for the other languages. */
 export const es = {
+  intro: {
+    lead: "Deletrea sin",
+    accent: "confusiones",
+    ask: "¿Me repite su indicativo? Adelante.",
+    over: "Adelante.",
+  },
   lettersTitle: "Las 26 letras",
   lettersHint:
     "Toca una letra para escucharla. Las de tu palabra quedan marcadas.",

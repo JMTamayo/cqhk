@@ -26,8 +26,8 @@ export const es = {
     titleLead: "Radioafición",
     titleIn: "en",
     place: "Colombia",
-    call: "CQ CQ CQ, aquí HK4ABC. Adelante.",
-    answer: "HK4ABC, aquí HK3XYZ. Lo copio 5-9. Adelante.",
+    call: "CQ CQ CQ, aquí Hotel Kilo Cuatro Alfa Bravo Charlie. Adelante.",
+    answer: "Aquí Hotel Kilo Tres X-ray Yankee Zulu. Lo copio 5-9. Adelante.",
     start: {
       title: "Empieza aquí",
       step: "Paso {{number}}",

@@ -12,7 +12,7 @@ const prose =
 export function VoiceModes({ children }: { children: ReactNode }) {
   return (
     <Stage>
-      <div className="not-prose mt-8 flex flex-col gap-10 2xl:gap-14">
+      <div className="not-prose flex flex-col gap-10 2xl:gap-14">
         {children}
       </div>
     </Stage>

@@ -1,0 +1,152 @@
+/*
+ * Opening of the phonetic alphabet, on the 16 s loop of
+ * components/intro/signal.css. HK3XYZ asks for the call sign and HK4ABC spells
+ * it, a word about every second.
+ *
+ * `--spoken` counts the words said so far, with decimals while one is being
+ * said: 2.5 is half of the third. The letters, the words under them and the
+ * text of the log follow it, so they are always on the same word. Without
+ * motion it stays at its initial value, with everything said.
+ */
+@property --spoken {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 7;
+}
+@keyframes spelling-spoken {
+  0%,
+  31.25% {
+    --spoken: 0;
+  }
+  77%,
+  94% {
+    --spoken: 7;
+  }
+  95%,
+  100% {
+    --spoken: 0;
+  }
+}
+@keyframes spelling-ask-line {
+  0%,
+  0.62% {
+    opacity: 0;
+  }
+  1.25%,
+  91.25% {
+    opacity: 1;
+  }
+  96.25%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes spelling-answer-line {
+  0%,
+  29.38% {
+    opacity: 0;
+  }
+  30%,
+  91.25% {
+    opacity: 1;
+  }
+  96.25%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes spelling-ask-sent {
+  0%,
+  1.88% {
+    opacity: 0;
+  }
+  2.5%,
+  25.62% {
+    opacity: 1;
+  }
+  26.56%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes spelling-ask-heard {
+  0%,
+  15% {
+    opacity: 0;
+  }
+  15.62%,
+  27.5% {
+    opacity: 1;
+  }
+  28.44%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes spelling-answer-sent {
+  0%,
+  30% {
+    opacity: 0;
+  }
+  30.62%,
+  77.5% {
+    opacity: 1;
+  }
+  78.44%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes spelling-answer-heard {
+  0%,
+  42.5% {
+    opacity: 0;
+  }
+  43.12%,
+  83.75% {
+    opacity: 1;
+  }
+  84.69%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spelling-ask-line {
+    animation: spelling-ask-line 16s infinite;
+  }
+  .spelling-answer-line {
+    animation: spelling-answer-line 16s infinite;
+  }
+  .spelling-ask-sent {
+    animation: spelling-ask-sent 16s infinite;
+  }
+  .spelling-ask-heard {
+    animation: spelling-ask-heard 16s infinite;
+  }
+  .spelling-answer-sent {
+    animation: spelling-answer-sent 16s infinite;
+  }
+  .spelling-answer-heard {
+    animation: spelling-answer-heard 16s infinite;
+  }
+  .spelling {
+    animation: spelling-spoken 16s linear infinite;
+  }
+  /* Typed in the first half of its turn; the rest is a pause. */
+  .spelling .signal-word {
+    background-size: clamp(0%, (var(--spoken) - var(--i)) * 200%, 100%) 100%;
+  }
+}
+
+.spelling-letter {
+  opacity: clamp(0, (var(--spoken) - var(--i)) * 8, 1);
+}
+/* Only the word being said is on view, and the last one stays. */
+.spelling-word {
+  opacity: min(
+    clamp(0, (var(--spoken) - var(--i)) * 8, 1),
+    clamp(0, (var(--until) - var(--spoken)) * 8, 1)
+  );
+}

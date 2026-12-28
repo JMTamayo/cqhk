@@ -1,0 +1,129 @@
+/*
+ * What the animations of the opening cards share. Each one tells a
+ * conversation on a 16 s loop: every piece runs once per loop, starting at the
+ * second its `animation-delay` says, so all of them stay in step. Percentages
+ * are points on that loop: 1 s is 6.25%.
+ */
+@keyframes signal-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  1% {
+    opacity: 0.95;
+  }
+  7%,
+  100% {
+    opacity: 0;
+    transform: scale(2.3);
+  }
+}
+@keyframes signal-pulse {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 22;
+  }
+  12.5% {
+    opacity: 1;
+    stroke-dashoffset: -100;
+  }
+  12.6%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes signal-back {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: -100;
+  }
+  12.5% {
+    opacity: 1;
+    stroke-dashoffset: 22;
+  }
+  12.6%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 22;
+  }
+}
+@keyframes signal-typed {
+  0% {
+    background-size: 0% 100%;
+    animation-timing-function: steps(var(--n), end);
+  }
+  22.5%,
+  100% {
+    background-size: 100% 100%;
+  }
+}
+@keyframes signal-bounce {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.signal-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.signal-ring,
+.signal-glow,
+.signal-pulse {
+  opacity: 0;
+}
+.signal-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+
+/* Motion only for visitors who have not asked to reduce it; the others see
+   the end of the conversation, written whole. */
+@media (prefers-reduced-motion: no-preference) {
+  .signal-ring {
+    animation: signal-ring 16s infinite;
+  }
+  .signal-pulse {
+    animation: signal-pulse 16s linear infinite;
+  }
+  .signal-pulse.signal-back {
+    animation-name: signal-back;
+  }
+  .signal-bar {
+    animation: signal-bounce 0.42s ease-in-out infinite alternate;
+  }
+  .signal-bar:nth-child(2) {
+    animation-delay: -0.12s;
+  }
+  .signal-bar:nth-child(3) {
+    animation-delay: -0.3s;
+  }
+  .signal-bar:nth-child(4) {
+    animation-delay: -0.2s;
+  }
+  .signal-bar:nth-child(5) {
+    animation-delay: -0.36s;
+  }
+}
+
+/*
+ * The text is filled by a background that grows along it, which also works
+ * when it takes several lines. High contrast modes replace the backgrounds,
+ * so there it is written whole.
+ */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .signal-typed,
+  .signal-word {
+    background: linear-gradient(currentColor, currentColor) no-repeat;
+    background-size: 0% 100%;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .signal-typed {
+    animation: signal-typed 16s infinite;
+  }
+}

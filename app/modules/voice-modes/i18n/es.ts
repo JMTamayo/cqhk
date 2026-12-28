@@ -16,17 +16,14 @@ export const es = {
     play: "Reproducir animaciones",
   },
   hero: {
-    title: "La misma voz, tres maneras de viajar",
+    title: { lead: "Cómo viaja", rest: "tu", accent: "voz" },
     mode: "Modo",
-    voice: "Tu voz",
     air: "En el aire",
-    output: "La voz que sale",
     drawing: "Un radio transmite la voz a otro con el modo elegido",
     text: {
-      am: "La altura de la onda sube y baja con tu voz. El otro radio sigue las puntas y la vuelve a dibujar.",
-      fm: "La altura queda quieta. Las ondas se juntan y se separan con tu voz, y el otro radio mide esa separación.",
-      digital:
-        "El radio convierte tu voz en unos y ceros. Por el aire salta entre cuatro frecuencias, y cada una vale dos bits.",
+      am: "La altura de la onda sube y baja con tu voz.",
+      fm: "Las ondas se juntan y se separan con tu voz.",
+      digital: "Tu voz viaja convertida en unos y ceros.",
     },
   },
   analog: {

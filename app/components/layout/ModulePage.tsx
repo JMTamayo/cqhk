@@ -15,24 +15,27 @@ type Props = {
   content: Record<Locale, MDXContent>;
 };
 
-/** What the page of every module has in common, around its content. */
+/**
+ * What the page of every module has in common, around its content. The content
+ * opens with an `<IntroCard>`, which holds the title of the page.
+ */
 export function ModulePage({ module, content }: Props) {
   const { t } = useTranslation();
   const locale = useLocale();
   const { ready, meta } = module;
   const Content = content[locale];
 
-  return (
-    <>
-      <PageHeader title={meta[locale].title} />
-
-      {ready ? (
-        <article className="prose prose-cqhk max-w-none">
-          <Content components={contentComponents} />
-        </article>
-      ) : (
+  if (!ready) {
+    return (
+      <>
+        <PageHeader title={meta[locale].title} />
         <UnderConstruction message={t("construction.module")} />
-      )}
-    </>
+      </>
+    );
+  }
+  return (
+    <article className="prose prose-cqhk max-w-none">
+      <Content components={contentComponents} />
+    </article>
   );
 }

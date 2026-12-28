@@ -1,5 +1,4 @@
 import {
-  clamp,
   type Mode,
   position,
   voice,
@@ -11,20 +10,15 @@ import {
 import { drawHandheld, handheld } from "./handheld";
 import type { Pen } from "./pen";
 
-/** Of the labels, in pixels: they use a monospaced type. */
-const letterWidth = 7.9;
-
-type Labels = { voice: string; air: string; output: string };
-
-/** A voice goes into one radio, crosses the air and comes out of another. */
-export function drawHero(pen: Pen, time: number, mode: Mode, labels: Labels) {
+/** A voice crosses the air from one radio to another; `air` names the wave. */
+export function drawHero(pen: Pen, time: number, mode: Mode, air: string) {
   const { width, height, colors } = pen;
   const color = colors[mode];
-  const wide = width > 620;
+  const wide = width > 420;
   const scale = wide ? 1 : 0.7;
   const radio = { w: handheld.width * scale, h: handheld.height * scale };
   const middle = height / 2 + 12;
-  const left = wide ? width * 0.25 : radio.w / 2 + handheld.button * scale + 2;
+  const left = radio.w / 2 + handheld.button * scale + 2;
   const right = width - left;
   const start = left + radio.w / 2 + 14;
   const end = right - radio.w / 2 - 14;
@@ -53,39 +47,8 @@ export function drawHero(pen: Pen, time: number, mode: Mode, labels: Labels) {
     alpha: 1 - ring,
   });
 
-  if (wide) {
-    const stop = left - radio.w / 2 - 18;
-    const resume = right + radio.w / 2 + 18;
-    pen.curve(
-      (x) => middle - 30 * voice(phase + rate * (stop - x) * units),
-      colors.ink,
-      { to: stop },
-    );
-    pen.curve(
-      (x) => middle - 30 * voice(phase - delay - rate * (x - resume) * units),
-      colors.ink,
-      { from: resume },
-    );
-    // Centred under their waves, unless they would be cut at the edge.
-    const inside = (label: string, x: number) => {
-      const half = (label.length * letterWidth) / 2;
-      return clamp(x, half, width - half);
-    };
-    pen.text(
-      labels.voice,
-      inside(labels.voice, stop / 2),
-      middle + 72,
-      colors.panelMuted,
-    );
-    pen.text(
-      labels.output,
-      inside(labels.output, (resume + width) / 2),
-      middle + 72,
-      colors.panelMuted,
-    );
-  }
   pen.text(
-    labels.air,
+    air,
     (start + end) / 2,
     wide ? middle + 72 : height - 8,
     colors.panelMuted,

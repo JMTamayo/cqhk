@@ -2,9 +2,13 @@ import { es as speller } from "../app/modules/phonetic-alphabet/i18n/es";
 import { es as voice } from "../app/modules/voice-modes/i18n/es";
 import { expect, open, test } from "./site";
 
+const { lead, rest, accent } = voice.hero.title;
+
 test("voice modes: the opening changes with the mode", async ({ page }) => {
   await open(page, "es/voice-modes/");
-  const opening = page.getByRole("region", { name: voice.hero.title });
+  const opening = page.getByRole("region", {
+    name: `${lead} ${rest} ${accent}`,
+  });
 
   for (const mode of ["fm", "digital", "am"] as const) {
     const button = opening.getByRole("button", {
