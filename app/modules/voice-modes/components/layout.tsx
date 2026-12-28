@@ -1,9 +1,11 @@
-import type { ReactNode } from "react";
+import { Pause, Play } from "lucide-react";
+import { type ReactNode, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { useCurrentSection } from "../useCurrentSection";
 import { Stage, useStage } from "./Stage";
 
 /** Clears the phone's top bar and the section links when jumping to a part. */
-const anchor = "scroll-mt-20 md:scroll-mt-16";
+const anchor = "scroll-mt-32 md:scroll-mt-16";
 
 const prose =
   "flex flex-col gap-3 text-base leading-relaxed text-text [&_strong]:text-heading";
@@ -31,22 +33,49 @@ const sections = [
   { id: "compare", main: true },
 ] as const;
 
-/** Links to each part and the switch that pauses every animation. */
+const sectionIds = sections.map(({ id }) => id);
+
+/**
+ * Links to each part, always in view, with the one being read marked, and the
+ * switch that pauses every animation.
+ */
 export function SectionLinks() {
   const { t } = useTranslation("voice-modes");
   const { paused, togglePaused } = useStage();
+  const current = useCurrentSection(sectionIds);
+  const row = useRef<HTMLElement>(null);
+  const PauseIcon = paused ? Play : Pause;
+
+  // Where the links do not fit, as on phones, the row follows the reading.
+  useEffect(() => {
+    const nav = row.current;
+    const link = nav?.querySelector<HTMLElement>(`[href="#${current}"]`);
+    if (!nav) return;
+    const middle = link
+      ? link.offsetLeft + link.offsetWidth / 2 - nav.clientWidth / 2
+      : 0;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    nav.scrollTo({ left: middle, behavior: still ? "auto" : "smooth" });
+  }, [current]);
+
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-4 border-b border-border-strong bg-bg md:sticky md:top-0 md:z-[4]">
+    <div className="sticky top-16 z-[4] flex items-center gap-x-4 border-b border-border-strong bg-bg md:top-0">
       <nav
+        ref={row}
         aria-label={t("sections.label")}
-        className="-ml-2.5 flex min-w-0 flex-[1_1_300px] overflow-x-auto"
+        className="relative -mb-px -ml-2.5 flex min-w-0 flex-1 overflow-x-auto [scrollbar-width:none]"
       >
         {sections.map(({ id, main }) => (
           <a
             key={id}
             href={`#${id}`}
-            className={`flex-none px-2.5 py-3 text-sm hover:text-accent-text focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${
-              main ? "font-bold text-heading" : "text-muted-strong"
+            aria-current={id === current ? "location" : undefined}
+            className={`flex-none border-b-2 px-2.5 py-3 text-sm transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${
+              main ? "font-bold" : ""
+            } ${
+              id === current
+                ? "border-accent text-accent-text"
+                : `border-transparent ${main ? "text-heading" : "text-muted-strong"}`
             }`}
           >
             {t(`sections.${id}`)}
@@ -56,9 +85,12 @@ export function SectionLinks() {
       <button
         type="button"
         onClick={togglePaused}
-        className="min-h-11 text-sm font-bold text-accent-text hover:underline focus-visible:outline-2 focus-visible:outline-accent"
+        className="grid min-h-11 min-w-11 flex-none place-items-center text-sm font-bold text-accent-text hover:underline focus-visible:outline-2 focus-visible:outline-accent"
       >
-        {t(paused ? "sections.play" : "sections.pause")}
+        <PauseIcon size={18} aria-hidden="true" className="md:hidden" />
+        <span className="max-md:sr-only">
+          {t(paused ? "sections.play" : "sections.pause")}
+        </span>
       </button>
     </div>
   );

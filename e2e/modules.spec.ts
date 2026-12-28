@@ -42,6 +42,27 @@ test("voice modes: every animation is drawn", async ({ page }) => {
   }
 });
 
+test("voice modes: the menu marks the section being read", async ({ page }) => {
+  await open(page, "es/voice-modes/");
+  const menu = page.getByRole("navigation", { name: voice.sections.label });
+  const marked = menu.locator("[aria-current]");
+  await expect(marked).toHaveCount(0);
+
+  // Followed by its link, and by moving to it, as when reading.
+  for (const id of ["analog", "am", "tones", "digital", "compare"] as const) {
+    await menu
+      .getByRole("link", { name: voice.sections[id], exact: true })
+      .click();
+    await expect(marked).toHaveText(voice.sections[id]);
+    await expect(marked).toBeInViewport({ ratio: 1 });
+  }
+  await page.locator("#fm").evaluate((section) => section.scrollIntoView());
+  await expect(marked).toHaveText(voice.sections.fm);
+
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(marked).toHaveCount(0);
+});
+
 test("phonetic alphabet: spells a call sign", async ({ page }) => {
   await open(page, "es/phonetic-alphabet/");
   await page.getByLabel(speller.speller.label).last().fill("hk4abc");
