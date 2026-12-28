@@ -1,0 +1,360 @@
+/** Spanish strings of the module: the reference for the other languages. */
+export const es = {
+  range: "{{from}} a {{to}}",
+  rangeUnit: "{{from}} a {{to}} {{unit}}",
+  channels: "{{from}} y {{to}} {{unit}}",
+  hero: {
+    title: { lead: "Encuentra tu", accent: "frecuencia" },
+    hf: "Largo alcance",
+    vhf: "Alcance regional",
+    uhf: "Alcance local",
+  },
+  permissions: {
+    free: {
+      name: "Uso libre",
+      text: "Lo usas sin licencia ni permiso, con equipos de baja potencia.",
+    },
+    permit: {
+      name: "Con permiso",
+      text: "Necesitas un permiso del MinTIC para hablar.",
+    },
+    license: {
+      name: "Con licencia",
+      text: "Solo para radioaficionados con licencia del MinTIC.",
+    },
+    reserved: {
+      name: "Reservada",
+      text: "Solo transmiten servicios autorizados. Tú no puedes hablar aquí.",
+    },
+  },
+  map: {
+    ranges: "Grupos del espectro",
+    title: "{{range}}: {{name}}, en {{unit}}",
+    segments: "Tramos",
+    count_one: "{{count}} tramo",
+    count_other: "{{count}} tramos",
+    table: "Ver el cuadro oficial (PDF)",
+    names: {
+      vlf: "frecuencias muy bajas",
+      lf: "frecuencias bajas",
+      mf: "frecuencias medias",
+      hf: "frecuencias altas",
+      vhf: "frecuencias muy altas",
+      uhf: "frecuencias ultra altas",
+      shf: "frecuencias súper altas",
+      ehf: "frecuencias extra altas",
+    },
+  },
+  /** Each kind of service: its name, a shorter one and what it is. */
+  uses: {
+    shipsBelow: {
+      name: "Barcos",
+      short: "Barcos",
+      text: "Mensajes desde estaciones en tierra hacia barcos en alta mar. Estas ondas siguen la curva de la Tierra y recorren miles de kilómetros.",
+    },
+    shipsFar: {
+      name: "Barcos",
+      short: "Barcos",
+      text: "Voz y avisos de seguridad entre barcos y puertos, lejos de la costa, donde ya no alcanza el VHF.",
+    },
+    shipsNear: {
+      name: "Barcos",
+      short: "Barcos",
+      text: "Voz entre barcos, puertos y guardacostas cerca de la costa. La frecuencia 156,8 MHz es la de socorro y llamada.",
+    },
+    navigation: {
+      name: "Radionavegación",
+      short: "Navegación",
+      text: "Señales de estaciones en tierra con las que un barco o un avión calcula su posición. Hoy casi todo eso lo hace el GPS.",
+    },
+    time: {
+      name: "Señales horarias",
+      short: "Señal horaria",
+      text: "Estaciones que transmiten la hora exacta y una frecuencia de referencia. Sirven para ajustar relojes y calibrar equipos.",
+    },
+    beacons: {
+      name: "Radiofaros para aviones",
+      short: "Radiofaros",
+      text: "Transmisores en tierra que emiten su identificación en código Morse. El avión mide de dónde llega la señal y así se orienta.",
+    },
+    planesFar: {
+      name: "Aviones",
+      short: "Aviones",
+      text: "Voz entre aviones y control aéreo en rutas largas, sobre el mar o la selva.",
+    },
+    planesNear: {
+      name: "Aviones",
+      short: "Aviones",
+      text: "Voz entre pilotos y torres de control, y señales que guían el aterrizaje. En 121,5 MHz se atienden emergencias.",
+    },
+    am: {
+      name: "Emisoras AM",
+      short: "Emisoras AM",
+      text: "Radio en amplitud modulada. De día cubre una región. De noche llega mucho más lejos, porque la señal rebota en la ionosfera.",
+    },
+    fm: {
+      name: "Emisoras FM",
+      short: "Emisoras FM",
+      text: "Radio en frecuencia modulada. Suena mejor que la AM y cubre una ciudad o una región.",
+    },
+    shortwave: {
+      name: "Emisoras de onda corta",
+      short: "Onda corta",
+      text: "Radio internacional. La señal rebota en la ionosfera y cruza continentes sin satélites ni internet.",
+    },
+    tv: {
+      name: "Televisión",
+      short: "Televisión",
+      text: "Televisión abierta: se ve con una antena y sin pagar suscripción.",
+    },
+    satelliteTv: {
+      name: "Televisión satelital",
+      short: "TV satelital",
+      text: "Canales que bajan del satélite a la antena parabólica de la casa.",
+    },
+    companies: {
+      name: "Radios de empresas",
+      short: "Empresas",
+      text: "Radios de empresas de seguridad, transporte y servicios públicos. Cada red opera con su propio permiso.",
+    },
+    phones: {
+      name: "Celulares",
+      short: "Celulares",
+      text: "Voz e internet móvil. Cada operador tiene permiso para usar una parte de estos tramos.",
+    },
+    phones5g: {
+      name: "Celulares",
+      short: "Celulares",
+      text: "Internet móvil 5G. Tiene más capacidad que los tramos de UHF y menos alcance.",
+    },
+    gps: {
+      name: "GPS",
+      short: "GPS",
+      text: "Señales de satélites con las que el celular calcula dónde está. Galileo y GLONASS usan los mismos tramos.",
+    },
+    satellites: {
+      name: "Satélites",
+      short: "Satélites",
+      text: "Internet, televisión y datos que suben a un satélite y vuelven a bajar. Llegan donde no hay torres ni fibra.",
+    },
+    links: {
+      name: "Enlaces fijos",
+      short: "Enlaces fijos",
+      text: "Antenas fijas que se apuntan una a otra y llevan datos entre torres o edificios.",
+    },
+    radars: {
+      name: "Radares",
+      short: "Radares",
+      text: "Emiten una onda y miden el eco para ubicar aviones, barcos o lluvia.",
+    },
+    radarsShort: {
+      name: "Radares",
+      short: "Radares",
+      text: "Emiten una onda y miden el eco. Los radares de los carros trabajan cerca de 77 GHz.",
+    },
+    amateurs: {
+      name: "Radioaficionados",
+      short: "Aficionados",
+      text: "Personas con licencia que experimentan con radio, conversan con otros países y apoyan en emergencias.",
+    },
+    citizens: {
+      name: "Banda ciudadana",
+      short: "Banda ciudadana",
+      text: "Radio para uso cívico y recreativo, muy común entre camioneros. Tiene 40 canales y en Colombia necesita permiso.",
+    },
+    itinerant: {
+      name: "Radios itinerantes",
+      short: "Itinerantes",
+      text: "Radios de mano para hablar con tu grupo mientras se mueven. Se llaman itinerantes porque no tienen un lugar fijo: sirven en todo el país.",
+    },
+    wifi: {
+      name: "Wi-Fi y Bluetooth",
+      short: "Wi-Fi",
+      text: "Redes de la casa, audífonos y otros equipos de baja potencia. No piden licencia, pero comparten el tramo y pueden interferirse.",
+    },
+    wifiFast: {
+      name: "Wi-Fi",
+      short: "Wi-Fi",
+      text: "Más velocidad y menos alcance que el Wi-Fi de 2,4 GHz. En el tramo de 6 GHz solo se permite dentro de edificios.",
+    },
+    wifiShort: {
+      name: "Wi-Fi",
+      short: "Wi-Fi",
+      text: "Enlaces muy rápidos y de corto alcance. Una pared casi los bloquea.",
+    },
+  },
+  /** What some segments are known as. */
+  notes: {
+    tv2: "Canales 2 a 4",
+    tv5: "Canales 5 y 6",
+    tv7: "Canales 7 a 13",
+    tv14: "Canales 14 a 36",
+    tv38: "Canales 38 a 51",
+    landing: "Balizas de aterrizaje",
+    tower: "Aterrizaje y torre",
+    watts2: "Hasta 2 W",
+    channels7: "7 canales, 0,5 W",
+    band700: "Banda de 700",
+    band850: "Banda de 850",
+    bandAws: "Banda AWS",
+    band1900: "Banda de 1900",
+    band2600: "Banda de 2600",
+    band3500: "Banda de 3500",
+    gpsL2: "Señales L2 y L5",
+    gpsL1: "Señal L1",
+    wifi5: "Wi-Fi 5 GHz",
+    wifi6: "Wi-Fi 6 GHz",
+  },
+  reach: {
+    ranges: "Grupos de frecuencias",
+    listeners: "Quién te oye",
+    wave: "Onda",
+    distance: "Alcance",
+    yes: "Te oye",
+    sometimes: "A veces",
+    no: "No llega",
+    you: "Tú",
+    ionosphere: "Ionosfera",
+    repeater: "Repetidor",
+    /** In HF the hills do not matter: the wave comes from above. */
+    fromAbove: {
+      hill: "Detrás de un cerro",
+      building: "En un edificio",
+      repeater: "Detrás de otro cerro",
+      abroad: "Otro país",
+    },
+    straight: {
+      hill: "Cerro sin repetidor",
+      building: "En un edificio",
+      repeater: "Cerro con repetidor",
+      abroad: "Otro país",
+    },
+    hf: {
+      english: "High frequency",
+      name: "frecuencias altas",
+      title: "HF: propagación por la ionosfera",
+      text: "La onda rebota en la ionosfera, una capa alta de la atmósfera, y baja muy lejos. Cambia con la hora y con el Sol.",
+      wave: "100 a 10 metros",
+      distance: "Otros países y continentes",
+    },
+    vhf: {
+      english: "Very high frequency",
+      name: "frecuencias muy altas",
+      title: "VHF: propagación en línea de vista",
+      text: "La onda va casi en línea recta y un cerro la frena. El repetidor la recibe arriba y la reenvía al otro lado.",
+      wave: "10 a 1 metro",
+      distance: "Unos kilómetros. Con repetidor, la ciudad y sus alrededores",
+    },
+    uhf: {
+      english: "Ultra high frequency",
+      name: "frecuencias ultra altas",
+      title: "UHF: línea de vista y mejor penetración en interiores",
+      text: "También va en línea recta, pero su onda corta entra mejor por puertas y ventanas. Entre cerros llega menos lejos que VHF.",
+      wave: "1 metro a 10 cm",
+      distance: "Unas cuadras. Con repetidor, la ciudad",
+    },
+  },
+  talk: {
+    situation: "Tu situación",
+    bandsOf: "Bandas de {{range}}",
+    off: "apagada",
+    frequency: "Frecuencia",
+    distance: "Alcance",
+    limits: "Límites",
+    titleM: "Banda de {{size}} metros",
+    titleCm: "{{size}} centímetros",
+    itinerant: "Radios itinerantes",
+    itinerantShort: "Itinerantes",
+    needsPermit: "Para hablar aquí necesitas un permiso.",
+    needsLicense: "Para hablar aquí necesitas licencia.",
+    needsBoth:
+      "Tu licencia no cubre esta banda: pide también el permiso de banda ciudadana.",
+    drawing:
+      "La onda de esta banda al lado de cosas conocidas, a la misma escala",
+    size: "Una onda mide {{size}}",
+    nickname: "Por eso le dicen banda de {{size}} metros.",
+    things: {
+      field: "cancha, 105 m",
+      bus: "bus, 12 m",
+      bicycle: "bicicleta, 1,75 m",
+      shoe: "zapato, 30 cm",
+    },
+  },
+  situations: {
+    free: {
+      name: "Sin licencia ni permiso",
+      text: "Compras un radio itinerante y hablas.",
+    },
+    permit: {
+      name: "Con permiso de banda ciudadana",
+      text: "Se lo pides al MinTIC, sin examen técnico.",
+    },
+    license: {
+      name: "Con licencia de radioaficionado",
+      text: "La sacas en el MinTIC. Su categoría define qué partes de cada banda usas.",
+    },
+  },
+  bands: {
+    m80: {
+      who: "Radioaficionados, sobre todo de noche.",
+      distance: "De noche, a otros países. De día, más cerca",
+      like: "tres cuartos de una cancha de fútbol",
+    },
+    m40: {
+      who: "Radioaficionados que hablan por todo el país.",
+      distance: "Colombia y sus vecinos. De noche, más lejos",
+      like: "tres buses y medio",
+    },
+    m20: {
+      who: "Radioaficionados de todo el mundo.",
+      distance: "Otros continentes, sobre todo de día",
+      like: "casi dos buses",
+    },
+    m15: {
+      who: "Radioaficionados que buscan contactos lejanos.",
+      distance: "Otros continentes, de día",
+      like: "un bus y un poco más",
+    },
+    m11: {
+      who: "La banda ciudadana, muy común entre camioneros. Es para uso cívico y recreativo.",
+      distance: "Unos cuantos kilómetros",
+      like: "casi un bus",
+    },
+    m10: {
+      who: "Radioaficionados. Está al lado de la de 11, con otras reglas.",
+      distance: "Cerca y, cuando el Sol ayuda, otros continentes",
+      like: "casi un bus",
+    },
+    m6: {
+      who: "Radioaficionados. Le dicen la banda mágica.",
+      distance: "Cerca y, de vez en cuando, miles de kilómetros",
+      like: "tres bicicletas y un poco más",
+    },
+    m2: {
+      who: "Radioaficionados con radio de mano. Por aquí empiezan muchos.",
+      distance: "Toda la ciudad, con un repetidor en el cerro",
+      like: "una bicicleta y un poco más",
+    },
+    itinerantVhf: {
+      who: "Radios de mano para hablar con tu grupo mientras se mueven, como en un paseo o una caravana. Se llaman itinerantes porque no tienen un lugar fijo.",
+      distance: "Pocos kilómetros, menos entre montañas",
+      like: "una bicicleta y un poco más",
+    },
+    cm70: {
+      who: "Radioaficionados: repetidores y satélites.",
+      distance: "La ciudad, con un repetidor en el cerro",
+      like: "dos zapatos y un poco más",
+    },
+    itinerantUhf: {
+      who: "Radios de mano para hablar con tu grupo mientras se mueven, como en un paseo o una caravana. Se llaman itinerantes porque no tienen un lugar fijo.",
+      distance: "Un par de kilómetros a campo abierto",
+      like: "dos zapatos y un poco más",
+    },
+  },
+  /** Only the bands that do not need an amateur license have fixed limits. */
+  limits: {
+    m11: "40 canales, sin repetidor",
+    itinerantVhf: "2 canales, hasta 2 W, sin repetidor",
+    itinerantUhf: "14 canales, hasta 0,5 W, sin repetidor",
+  },
+} as const;
